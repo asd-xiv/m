@@ -95,7 +95,7 @@ jobs:
 
   # A job of its own, so a failed deploy re-runs without the release
   deploy-site:
-    name: Deploy the API site
+    name: Deploy docs
     needs: [release]
     runs-on: ubuntu-latest
     permissions:
