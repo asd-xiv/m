@@ -3,7 +3,8 @@ import type { PlainObject } from "./object.js"
 
 /**
  * A match condition applied to a single object key. Either:
- * - a literal value to compare with strict equality
+ * - a literal value, compared with SameValueZero, as `isEqual`, with the
+ *   input's value under the key, `undefined` when the input lacks it
  * - `null` for null-checking
  * - a predicate `(value: V) => boolean`
  * - a pipe chain ending in a predicate (`V → ... → boolean`)
@@ -17,7 +18,8 @@ type KeyMatcher<V> =
  * A map of key-level matchers. Each key maps to a value, predicate,
  * or predicate pipe chain. Supports negation keys prefixed with "!".
  *
- * Used by `isMatch` — tests whether an object satisfies all conditions.
+ * Used by `isMatch` and every `*With` function, eg. `filterWith`, the same way
+ * in each — tests whether an object satisfies all conditions.
  */
 type Matcher<T extends PlainObject> = {
   [K in keyof T]?: T[K] extends never ? unknown : KeyMatcher<T[K]>

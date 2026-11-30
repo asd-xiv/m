@@ -22,6 +22,10 @@ type IsMatchFn = {
  * a pipe of functions, never a value: match an array with a predicate. Reads
  * only the own keys of the input.
  *
+ * For each key of `match`, `isMatch` reads the input's value under that key,
+ * `undefined` when the input lacks it, and compares the two. So
+ * `{ ownerId: undefined }` matches an object that has no `ownerId`.
+ *
  * @param {Object} match - Subset of properties to test against
  * @param {Object} input - Object to test
  *
