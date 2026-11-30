@@ -120,11 +120,11 @@ expect<{ name: string }>().type.toBeAssignableTo<PlainObject>()
 ### `@ts-expect-error` must include the error message
 
 Put `// @ts-expect-error` on the line above the call that fails, followed by the
-expected TypeScript error. TSTyche matches it from the start of the message, and
-`...` skips any part. Keep the types and the counts, they say what went wrong.
-Skip the words around them, eg. `Argument of` and `parameter of`. The test
-breaks if the error changes, and it tells the user what error to expect when
-they misuse the API:
+expected TypeScript error. TSTyche matches it against the whole message, with
+every line under it, and `...` skips any part. Keep the types and the counts,
+they say what went wrong. Skip the words around them, eg. `Argument of` and
+`parameter of`. The test breaks if the error changes, and it tells the user what
+error to expect when they misuse the API:
 
 ```ts
 // Good — the types and the count, nothing else
@@ -137,6 +137,26 @@ write("name")
 // @ts-expect-error
 write("name", "bob", 42)
 ```
+
+TypeScript 6 and 7 can word one error differently. Keep only the types both
+name, and write both messages, and what the reader should do, in a comment
+above:
+
+```ts
+// A level flattens an array. To flatten an object, pass a separator,
+// eg. flatten("/")(user). TypeScript names only the types:
+//   TS 6: Argument of type '{ a: number; }' is not assignable to
+//         parameter of type 'readonly unknown[]'
+//   TS 7: Type '{ a: number; }' is missing the following properties
+//         from type 'readonly unknown[]': length, concat, join, slice,
+//         and 26 more
+// @ts-expect-error ... '{ a: number; }' ... 'readonly unknown[]'
+flatten(1)(user)
+```
+
+When a call matches no overload, TypeScript 7 reports the error of the last
+overload that takes as many arguments as the call passes. Quote that one:
+TypeScript 6 lists it too.
 
 `toRaiseError()` is deprecated in TSTyche 7, use the directive instead. Prefer
 it over `.not.toBeCallableWith()` too: that one passes for any reason the call

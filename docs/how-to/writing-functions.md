@@ -131,6 +131,32 @@ Mark each branch with a `// @signature` comment. These comments are the currying
 contract — a reader scanning the file should immediately see all calling
 conventions without parsing the logic.
 
+### 2a. Types: one signature per arity
+
+Give the `*Fn` type one signature per arity, eg. one uncurried and one curried.
+Merge the overloads that differ only in one argument's type into a union:
+
+```ts
+// Bad: two 3-argument overloads compete. When neither fits, TypeScript 7
+// reports the last one, so `write("name", "bob", 42)` blames the path
+<I, K extends string, V>(path: K, value: V, input: I): DeepWrite<I, [K], V>
+<I, const P extends WritePath, V>(path: P, value: V, input: I): DeepWrite<I, P, V>
+
+// Good: one signature, and the error names the wrong argument on TS 6 and 7
+<I, const P extends string | WritePath, V>(path: P, value: V, input: I): DeepWrite<I, ToArray<P>, V>
+```
+
+When the return type depends on an argument's type, pick it with a conditional
+type, and end the cases with `never`, eg. `flatten`'s `FlattenInputFor`:
+
+```ts
+type FlattenInputFor<LevelOrSeparator> = LevelOrSeparator extends number
+  ? readonly unknown[]
+  : LevelOrSeparator extends string
+    ? PlainObject
+    : never
+```
+
 ### 3. Exports
 
 Always at the end of the file:
