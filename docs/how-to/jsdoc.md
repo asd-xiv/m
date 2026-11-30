@@ -23,9 +23,6 @@ does this function do, what goes in, what comes out, how to use it.
  * partition(x => x % 2 === 0, [1, 2, 3, 4, 5])
  * // => [[2, 4], [1, 3, 5]]
  *
- * partition(x => x > 3)([1, 2, 3, 4, 5])
- * // => [[4, 5], [1, 2, 3]]
- *
  * partition([read("comments"), isSomething], items)
  * // => [[{ id: 1, comments: [] }], [{ id: 2 }]]
  *
@@ -38,9 +35,9 @@ does this function do, what goes in, what comes out, how to use it.
  * @name partition
  * @tag Array
  *
- * @see {@link partitionWith}
- * @see {@link filter}
- * @see {@link filterWith}
+ * @see {@link partitionWith} to split by a matcher
+ * @see {@link filter} to keep only the items that pass
+ * @see {@link filterWith} to keep only the items that match
  */
 ```
 
@@ -60,27 +57,49 @@ does this function do, what goes in, what comes out, how to use it.
 
 ### `@example`
 
-Examples are ordered by complexity, each one teaching a new calling convention:
+Show one example per call pattern: each overload of the function's `*Fn` type,
+in this order:
 
-1. **Uncurried** - simplest call, plain function + input
-2. **Curried** - same function, split into two calls
-3. **Predicate pipe / advanced** - shows composition with other primitives
-4. **`pipe` integration** - always last, shows how the function fits in a
-   pipeline
+1. **Input only**: a one-argument call that runs with the defaults, eg.
+   `flatten(input)`
+2. **Uncurried**: each overload with the input last, eg. `flatten(1, input)` and
+   `flatten("/", input)`
+3. **Curried**: each overload that returns a pipe step, shown inside `pipe`, eg.
+   `pipe(read("tags"), flatten(1))`
+4. **Behaviour a reader cannot guess** from the types, eg. a `Date` stays a leaf
+
+A reader who reads the examples top to bottom knows every way to call the
+function. To check, count the overloads and the examples.
 
 Each example shows the concrete return value as a `// =>` comment. The user
 should be able to read the examples top-to-bottom and understand every way to
 call the function.
 
+### `@throws`
+
+Add one for each error a valid-looking call can throw, with an example of its
+message:
+
+```ts
+@throws {TypeError} When two entries flatten to the same key, eg. the key
+`"user.role"` next to `{ user: { role } }`
+```
+
+Leave out the guards every function has, eg. a number where an array goes: the
+types catch those first.
+
 ### `@see`
 
 Reference **semantically related** functions only, siblings and variants that
-the user might reach for next:
+the user might reach for next. Say why the reader would go there:
 
 ```ts
 // Good - "if partition doesn't fit, maybe filter or filterWith does"
+@see {@link partitionWith} to split by a matcher
+@see {@link filter} to keep only the items that pass
+
+// Bad - no reason
 @see {@link partitionWith}
-@see {@link filter}
 
 // Bad - pipe is a general utility, not a related function
 @see {@link pipe}
