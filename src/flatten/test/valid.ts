@@ -50,13 +50,13 @@ test("flatten - valid", t => {
   )
 
   t.deepEqual(
-    flatten({ level: 1 }, [1, [2, [3]]]),
+    flatten(1, [1, [2, [3]]]),
     [1, 2, [3]],
     "given [level 1 and nested array] should [flatten one level]"
   )
 
   t.deepEqual(
-    flatten({ separator: "__" }, { a: { b: 1 } }),
+    flatten("__", { a: { b: 1 } }),
     { a__b: 1 },
     "given [custom separator and nested object] should [use separator]"
   )
@@ -138,9 +138,28 @@ test("flatten - valid", t => {
   }
 
   t.deepEqual(
-    flatten({ level: 0 }, [1, [2]]),
+    flatten(Infinity, [1, [2, [3, [4]]]]),
+    [1, 2, 3, 4],
+    "given [level Infinity] should [flatten every level, as Array.prototype.flat]"
+  )
+
+  t.deepEqual(
+    flatten(0, [1, [2]]),
     [1, [2]],
     "given [level 0] should [flatten nothing]"
+  )
+
+  // Curried
+  t.deepEqual(
+    flatten(1)([1, [2, [3]]]),
+    [1, 2, [3]],
+    "given [a level] should [return a step that flattens that many levels]"
+  )
+
+  t.deepEqual(
+    flatten("__")({ a: { b: 1 } }),
+    { a__b: 1 },
+    "given [a separator] should [return a step that joins the keys with it]"
   )
 
   t.end()

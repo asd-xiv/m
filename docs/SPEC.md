@@ -17,16 +17,16 @@ is to route data to a step is effort: the data still flows, but with a nudge.
 // Effortless: each step takes the output of the step above
 pipe(
   read("tags"),
-  flatten
+  flatten(1)
 )({
- tags: [[1], [2, [3]]]
+  tags: [[1], [2, [3]]]
 })
-// => [1, 2, 3]
+// => [1, 2, [3]]
 
-// Effort: a lambda routes `tags` into the options form
+// Effort: a lambda routes `tags` into a method
 pipe(
   read("tags"),
-  tags => flatten({ level: 1 }, tags)
+  tags => tags.flat(1)
 )({
   tags: [[1], [2, [3]]]
 })

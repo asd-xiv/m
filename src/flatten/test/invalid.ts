@@ -18,59 +18,67 @@ test("flatten - invalid", t => {
   )
 
   t.throws(
-    // @ts-expect-error -- intentionally testing wrong input type
-    () => flatten(42),
-    /expected 'input' to be 'Array' or 'Object', got 'Number'/,
-    "given [a number] should [throw TypeError]"
-  )
-
-  t.throws(
-    // @ts-expect-error -- intentionally testing wrong input type
-    () => flatten("foo"),
-    /expected 'input' to be 'Array' or 'Object', got 'String'/,
-    "given [a string] should [throw TypeError]"
-  )
-
-  t.throws(
-    // @ts-expect-error -- intentionally testing wrong input type
+    // @ts-expect-error No overload matches this call
     () => flatten(null),
     /expected 'input' to be 'Array' or 'Object', got 'Null'/,
     "given [null] should [throw TypeError]"
   )
 
   t.throws(
-    // @ts-expect-error -- intentionally testing wrong options type
-    () => flatten("level", [1, [2]]),
-    /expected 'options' to be 'Object', got 'String'/,
-    "given [a string as options] should [throw TypeError]"
-  )
-
-  t.throws(
-    // @ts-expect-error -- intentionally testing wrong input type
-    () => flatten({ level: 1 }, 42),
-    /expected 'input' to be 'Array' or 'Object', got 'Number'/,
-    "given [options and a number] should [throw TypeError]"
-  )
-
-  t.throws(
-    // @ts-expect-error -- intentionally testing wrong input type
+    // @ts-expect-error No overload matches this call
     () => flatten(new Date(0)),
     /expected 'input' to be 'Array' or 'Object', got 'Date'/,
     "given [a Date] should [throw TypeError]"
   )
 
   t.throws(
-    // @ts-expect-error -- intentionally testing wrong level type
-    () => flatten({ level: "1" }, [1, [2]]),
-    /expected 'level' to be 'Number', got 'String'/,
-    "given [a string level] should [throw TypeError]"
+    // @ts-expect-error No overload matches this call
+    () => flatten(1, 42),
+    /expected 'input' to be 'Array', got 'Number'/,
+    "given [a level and a number] should [throw TypeError]"
   )
 
   t.throws(
-    // @ts-expect-error -- intentionally testing wrong separator type
-    () => flatten({ separator: 1 }, { a: { b: 1 } }),
-    /expected 'separator' to be 'String', got 'Number'/,
-    "given [a number separator] should [throw TypeError]"
+    // @ts-expect-error No overload matches this call
+    () => flatten("level", [1, [2]]),
+    /expected 'input' to be 'Object', got 'Array'/,
+    "given [a separator and an array] should [throw TypeError]"
+  )
+
+  t.throws(
+    // @ts-expect-error ... 'a' does not exist in type 'readonly unknown[]'
+    () => flatten(1)({ a: { b: 1 } }),
+    /expected 'input' to be 'Array', got 'Object'/,
+    "given [a level step and an object] should [throw TypeError]"
+  )
+
+  t.throws(
+    // @ts-expect-error ... type 'number[][]' is not assignable to ... type 'PlainObject'
+    () => flatten("/")([[1]]),
+    /expected 'input' to be 'Object', got 'Array'/,
+    "given [a separator step and an array] should [throw TypeError]"
+  )
+
+  // The options object of 10.x names the option it replaces
+  t.throws(
+    // @ts-expect-error No overload matches this call
+    () => flatten({ level: 1 }, [1, [2]]),
+    /expected 'level' to be 'Number', got 'Object'/,
+    "given [an options object and an array] should [throw TypeError]"
+  )
+
+  t.throws(
+    // @ts-expect-error No overload matches this call
+    () => flatten({ level: 1 }, 42),
+    /expected 'input' to be 'Array' or 'Object', got 'Number'/,
+    "given [an options object and a number] should [throw TypeError, naming the input]"
+  )
+
+  t.throws(
+    // @ts-expect-error No overload matches this call
+    () => flatten({ separator: "/" }, { a: { b: 1 } }),
+    /expected 'separator' to be 'String', got 'Object'/,
+    "given [an options object and an object] should [throw TypeError]"
   )
 
   t.end()

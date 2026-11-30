@@ -20,22 +20,22 @@ type FlattenLevel<
       : FlattenLevel<U, Level, [...Depth, unknown]>
     : T
 
-type FlattenObjectOptions = { separator: string }
-
 type FlattenFn = {
-  // With array options
+  // A level, for an array
   <T, const Level extends number>(
-    options: { level: Level },
+    level: Level,
     input: readonly T[]
   ): FlattenLevel<T, Level>[]
+  <const Level extends number>(
+    level: Level
+  ): <T>(input: readonly T[]) => FlattenLevel<T, Level>[]
 
-  // With object options
-  (options: FlattenObjectOptions, input: PlainObject): PlainObject
+  // A separator, for an object
+  (separator: string, input: PlainObject): PlainObject
+  (separator: string): (input: PlainObject) => PlainObject
 
-  // Array, no options
+  // The input, with the defaults
   <T>(input: readonly T[]): DeepFlatten<T>[]
-
-  // Object, no options
   (input: PlainObject): PlainObject
 }
 
@@ -114,42 +114,73 @@ const _flatten = (
   level: number,
   separator: string
 ): unknown => {
-  if (Array.isArray(input)) return _flattenArray(input, level)
-  if (isPlainObject(input))
+  if (Array.isArray(input)) {
+    return _flattenArray(input, level)
+  }
+  if (isPlainObject(input)) {
     return _flattenObject(input, separator, undefined, {}, new WeakSet())
+  }
 
   throw new TypeError(
     `@asd14/m/flatten: expected 'input' to be 'Array' or 'Object', got '${type(input)}'`
   )
 }
 
+// Flatten `level` levels of an array
+const _flattenLevels = (level: number, input: unknown): unknown => {
+  if (!Array.isArray(input)) {
+    throw new TypeError(
+      `@asd14/m/flatten: expected 'input' to be 'Array', got '${type(input)}'`
+    )
+  }
+
+  return _flattenArray(input, level)
+}
+
+// Flatten the keys of an object, joined with `separator`
+const _flattenKeys = (separator: string, input: unknown): unknown => {
+  if (!isPlainObject(input)) {
+    throw new TypeError(
+      `@asd14/m/flatten: expected 'input' to be 'Object', got '${type(input)}'`
+    )
+  }
+
+  return _flattenObject(input, separator, undefined, {}, new WeakSet())
+}
+
 /**
- * Recursively flatten nested arrays or objects.
+ * Flatten nested arrays or objects.
  *
- * For arrays, concatenates all nested arrays into a single flat array.
+ * For arrays, concatenates nested arrays into a single flat array, down to
+ * `level` levels.
  * For objects, joins nested keys with a separator into a flat structure.
  *
- * It recurses, so the stack limits the depth: an object nested a few thousand
- * levels deep throws a `RangeError`. `JSON.parse` accepts any depth, so check
- * the depth of untrusted input first, if it can be that deep.
+ * It recurses, so the stack limits the depth: an array or an object nested a
+ * few thousand levels deep throws a `RangeError`. `JSON.parse` accepts any
+ * depth, so check the depth of untrusted input first, if it can be that deep.
  *
  * Input is never mutated - always returns a new array or object.
  *
  * Only a plain object is flattened. An empty object, a `Date`, a `Map` and a
  * class instance stay as values. An array or an object that contains itself
  * stays as a value too.
- * `level` counts the array levels to flatten, `Infinity` by default.
  *
- * Options go only in the two-argument form. With one argument, `flatten`
- * flattens it, even an object with a `level` or `separator` key.
+ * A number before an array is the level, the number of array levels to
+ * flatten, `Infinity` by default. For all levels, call `flatten(input)`:
+ * `Infinity` is a `number` to TypeScript, so `flatten(Infinity, input)` returns
+ * `unknown[]`. A string before an object is the separator, `"."` by default.
+ * With either alone, `flatten` returns a pipe step. One object alone is the
+ * input, even with a `level` or `separator` key.
  *
- * @param {Object} [options] - { level: number } for arrays, { separator: string } for objects
+ * @param {number|string} [levelOrSeparator] - The level for an array, or the separator for an object
  * @param {Array|Object} input - Array or object to flatten
  *
  * @returns {Array|Object} Flattened result
  *
  * @throws {TypeError} When two entries flatten to the same key, eg. the key
- * `"user.role"` next to `{ user: { role } }`
+ * `"user.role"` next to `{ user: { role } }`:
+ * `@asd14/m/flatten: expected 'user.role' to be 'Unique', got 'Duplicate'`
+ * @throws {RangeError} When the input is nested deeper than the stack allows
  *
  * @example
  * flatten([1, [2], [3, [4]]])
@@ -158,58 +189,75 @@ const _flatten = (
  * flatten({ a: { b: 1, c: { d: 2 } } })
  * // => { "a.b": 1, "a.c.d": 2 }
  *
- * flatten({ level: 1 }, [1, [2, [3]]])
+ * flatten(1, [1, [2, [3]]])
  * // => [1, 2, [3]]
  *
- * flatten({ separator: "__" }, { a: { b: 1 } })
+ * flatten("__", { a: { b: 1 } })
  * // => { a__b: 1 }
+ *
+ * pipe(read("tags"), flatten(1))({
+ *   tags: [[1], [2, [3]]]
+ * })
+ * // => [1, 2, [3]]
+ *
+ * pipe(read("meta"), flatten("/"))({
+ *   meta: { a: { b: 1 } }
+ * })
+ * // => { "a/b": 1 }
  *
  * flatten({ a: {}, b: { c: new Date(0) } })
  * // => { a: {}, "b.c": new Date(0) }
  *
- * pipe(
- *   map(read("tags")),
- *   flatten,
- *   distinct
- * )([{ tags: ["a"] }, { tags: ["a", "b"] }])
- * // => ["a", "b"]
- *
  * @name flatten
  * @tag Array
  *
- * @see {@link unflatten}
+ * @see {@link unflatten} to rebuild the nested object from the flat keys
  */
 const flatten = ((...params: unknown[]) => {
-  // @signature (input)
+  const [first, input] = params
+
+  // A number is the level, for an array. A string is the separator, for an
+  // object. Neither can be the input, so one argument of either is a pipe step
   if (params.length === 1) {
-    return _flatten(params[0], Infinity, ".")
+    // @signature (level) => (input)
+    if (typeof first === "number") {
+      return (input: unknown) => _flattenLevels(first, input)
+    }
+
+    // @signature (separator) => (input)
+    if (typeof first === "string") {
+      return (input: unknown) => _flattenKeys(first, input)
+    }
+
+    // @signature (input)
+    return _flatten(first, Infinity, ".")
   }
 
-  const options = params[0]
+  // @signature (level, input)
+  if (typeof first === "number") {
+    return _flattenLevels(first, input)
+  }
 
-  if (!isPlainObject(options)) {
+  // @signature (separator, input)
+  if (typeof first === "string") {
+    return _flattenKeys(first, input)
+  }
+
+  // Name the argument the input asks for, eg. for the options object of 10.x
+  if (Array.isArray(input)) {
     throw new TypeError(
-      `@asd14/m/flatten: expected 'options' to be 'Object', got '${type(options)}'`
+      `@asd14/m/flatten: expected 'level' to be 'Number', got '${type(first)}'`
     )
   }
 
-  const { level = Infinity, separator = "." } = options
-
-  if (typeof level !== "number") {
+  if (isPlainObject(input)) {
     throw new TypeError(
-      `@asd14/m/flatten: expected 'level' to be 'Number', got '${type(level)}'`
+      `@asd14/m/flatten: expected 'separator' to be 'String', got '${type(first)}'`
     )
   }
 
-  if (typeof separator !== "string") {
-    throw new TypeError(
-      `@asd14/m/flatten: expected 'separator' to be 'String', got '${type(separator)}'`
-    )
-  }
-
-  // @signature (options, input)
-  return _flatten(params[1], level, separator)
-}) as unknown as FlattenFn
+  return _flatten(input, Infinity, ".")
+}) as FlattenFn
 
 export { flatten }
 export type { FlattenFn }
