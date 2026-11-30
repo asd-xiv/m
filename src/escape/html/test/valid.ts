@@ -1,8 +1,8 @@
 import test from "tape"
 
-import { escapeHTML } from "./escape-html.js"
+import { escapeHTML } from "../escape-html.js"
 
-test("escapeHTML - uncurried", t => {
+test("escapeHTML - valid", t => {
   t.equal(
     escapeHTML("<b>bold</b>"),
     "&lt;b&gt;bold&lt;&#47;b&gt;",
@@ -43,19 +43,6 @@ test("escapeHTML - uncurried", t => {
     escapeHTML("plain text"),
     "plain text",
     "given [string without special chars] should [return the string unchanged]"
-  )
-
-  t.end()
-})
-
-test("escapeHTML - invalid input", t => {
-  t.throws(
-    () => {
-      // @ts-expect-error -- testing runtime validation
-      escapeHTML(42)
-    },
-    /expected 'input' to be 'String', got 'Number'/,
-    "given [a number as input] should [throw TypeError]"
   )
 
   t.end()

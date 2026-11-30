@@ -14,8 +14,21 @@ const CHAR_MAP: Record<string, string> = {
 const HTML_SPECIAL = /["&'/<>]/g
 
 /**
- * Escape HTML special characters in a string so it can be safely embedded
- * in an HTML document without being interpreted as markup.
+ * Escape the HTML special characters of a string, `"&'/<>`, so it can be
+ * embedded as text: in element content, eg. `<p>…</p>`.
+ *
+ * It is not safe anywhere else:
+ *
+ * - an unquoted attribute value: a space starts a new attribute, eg.
+ *   `<input value=${escapeHTML("x onfocus=alert(1)")}>`
+ * - an event handler, eg. `onclick`: its value is code, so the text runs,
+ *   eg. `alert(1)`. The browser also decodes `&#39;` back to `'` first
+ * - a URL attribute, eg. `href` or `src`: `javascript:alert(1)` comes back
+ *   unchanged. Allow only some schemes, eg. `https:`, and encode a part of
+ *   the URL with `encodeURIComponent`
+ * - the content of `<script>` or `<style>`: they decode no entities, so the
+ *   text runs as code. Use `JSON.stringify` for a value in a script, and
+ *   `CSS.escape` for a CSS value
  *
  * Input is never mutated - always returns a new string.
  *
@@ -24,6 +37,8 @@ const HTML_SPECIAL = /["&'/<>]/g
  * @returns {string} String with HTML special characters escaped
  *
  * @example
+ * `<p>${escapeHTML(bio)}</p>`
+ *
  * escapeHTML("<b>bold</b>")
  * // => "&lt;b&gt;bold&lt;&#47;b&gt;"
  *
