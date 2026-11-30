@@ -79,7 +79,7 @@ import { partition } from "../partition.js"
 test("partition - invalid", t => {
   t.throws(
     () => {
-      // @ts-expect-error -- testing runtime validation
+      // @ts-expect-error No overload matches this call
       partition(42, [1, 2])
     },
     /expected 'fn' to be 'Function' or 'Array', got 'Number'/,
@@ -88,7 +88,7 @@ test("partition - invalid", t => {
 
   t.throws(
     () => {
-      // @ts-expect-error -- testing runtime validation
+      // @ts-expect-error No overload matches this call
       partition(isEven, "not-an-array")
     },
     /expected 'input' to be 'Array'/,
@@ -170,6 +170,23 @@ Use `@ts-expect-error` exclusively in the `invalid` group, where the test
 intentionally passes wrong types to verify runtime validation. Never use it to
 work around type inference issues — if a test needs a cast, the API needs
 fixing.
+
+Follow it with the TypeScript error, in the form of the type tests: the types
+and the count, `...` for the rest. The reader sees what TypeScript says before
+the runtime guard throws:
+
+```ts
+// Good
+// @ts-expect-error ... type 'number' is not assignable to ... type 'string'
+escapeHTML(42)
+
+// Bad — says why the line is there, not what TypeScript reports
+// @ts-expect-error -- testing runtime validation
+escapeHTML(42)
+```
+
+TSTyche checks the message in a `*.tst.ts` file only. In a tape test, `tsc`
+checks that the error exists, not its text.
 
 ### Runtime error messages reference parameter names
 
