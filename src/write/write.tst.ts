@@ -113,9 +113,9 @@ describe("write", () => {
   test("write - invalid input", () => {
     // @ts-expect-error ... type 'number' is not assignable to ... type 'object'
     write("name", "bob", 42)
-    // @ts-expect-error ... type 'number' is not assignable to ... type 'string'
+    // @ts-expect-error ... type 'number' is not assignable to ... type 'string | WritePath'
     write(42, "bob", {})
-    // @ts-expect-error ... type '[]' is not assignable to ... type 'WritePath'
+    // @ts-expect-error ... type '[]' is not assignable to ... type 'string | WritePath'
     write([], "bob", {})
     // @ts-expect-error Expected 2-3 arguments, but got 1
     write("name")

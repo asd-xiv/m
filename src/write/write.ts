@@ -1,3 +1,4 @@
+import type { ToArray } from "../../types/array.js"
 import type { DeepWrite, PlainObject } from "../../types/object.js"
 
 import { isPlainObject } from "../is/is.js"
@@ -11,32 +12,21 @@ type WritePath = readonly [string | number, ...(string | number)[]]
 type WriteValue =
   string | number | boolean | bigint | symbol | object | null | undefined
 
+// One signature per arity: overloads that differ only in the type of `path`
+// would compete, and TypeScript 7 reports the error of the last one only
 type WriteFn = {
-  // Deep path, uncurried
-  <I extends object, const P extends WritePath, V extends WriteValue>(
+  // Uncurried
+  <I extends object, const P extends string | WritePath, V extends WriteValue>(
     path: P,
     value: V,
     input: I
-  ): DeepWrite<I, P, V>
+  ): DeepWrite<I, ToArray<P>, V>
 
-  // Deep path, curried
-  <const P extends WritePath, V extends WriteValue>(
+  // Curried
+  <const P extends string | WritePath, V extends WriteValue>(
     path: P,
     value: V
-  ): <I extends object>(input: I) => DeepWrite<I, P, V>
-
-  // Single key, uncurried
-  <I extends object, K extends string, V extends WriteValue>(
-    path: K,
-    value: V,
-    input: I
-  ): DeepWrite<I, [K], V>
-
-  // Single key, curried
-  <K extends string, V extends WriteValue>(
-    path: K,
-    value: V
-  ): <I extends object>(input: I) => DeepWrite<I, [K], V>
+  ): <I extends object>(input: I) => DeepWrite<I, ToArray<P>, V>
 }
 
 type Container = PlainObject | unknown[]
