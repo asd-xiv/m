@@ -40,21 +40,27 @@ type FlattenFn = {
 }
 
 // Pushes into `result`: a spread of a large child array into `push` would
-// overflow the call stack
+// overflow the call stack. `ancestors` holds the arrays above `input`: an
+// array that contains itself is kept as an item, as in `_flattenObject`
 const _flattenArray = (
   input: readonly unknown[],
   level: number,
-  result: unknown[] = []
+  result: unknown[] = [],
+  ancestors = new WeakSet<readonly unknown[]>()
 ): unknown[] => {
+  ancestors.add(input)
+
   for (let i = 0, length = input.length; i < length; i++) {
     const item = input[i]
 
-    if (level > 0 && Array.isArray(item)) {
-      _flattenArray(item, level - 1, result)
+    if (level > 0 && Array.isArray(item) && !ancestors.has(item)) {
+      _flattenArray(item, level - 1, result, ancestors)
     } else {
       result.push(item)
     }
   }
+
+  ancestors.delete(input)
 
   return result
 }
@@ -130,7 +136,8 @@ const _flatten = (
  * Input is never mutated - always returns a new array or object.
  *
  * Only a plain object is flattened. An empty object, a `Date`, a `Map` and a
- * class instance stay as values, and so does an object that contains itself.
+ * class instance stay as values. An array or an object that contains itself
+ * stays as a value too.
  * `level` counts the array levels to flatten, `Infinity` by default.
  *
  * Options go only in the two-argument form. With one argument, `flatten`

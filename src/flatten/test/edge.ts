@@ -28,5 +28,42 @@ test("flatten - edge", t => {
     "given [an object nested 100,000 levels deep] should [throw the engine's RangeError]"
   )
 
+  // An array that contains itself stays an item, as an object that contains
+  // itself stays a leaf
+  {
+    const list: unknown[] = [1]
+
+    list.push(list)
+
+    t.deepEqual(
+      flatten(list),
+      [1, list],
+      "given [an array that contains itself] should [keep the cycle as an item]"
+    )
+  }
+
+  {
+    const inner: unknown[] = [2]
+    const outer: unknown[] = [1, inner]
+
+    inner.push(outer)
+
+    t.deepEqual(
+      flatten(outer),
+      [1, 2, outer],
+      "given [an array that contains its parent] should [keep the cycle as an item]"
+    )
+  }
+
+  {
+    const shared = [2]
+
+    t.deepEqual(
+      flatten([shared, [shared]]),
+      [2, 2],
+      "given [an array in two places, not in itself] should [flatten it at each place]"
+    )
+  }
+
   t.end()
 })
