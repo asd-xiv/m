@@ -14,10 +14,10 @@ describe("values", () => {
   })
 
   test("values - invalid input", () => {
-    // @ts-expect-error Argument of type 'string' is not assignable to parameter of type 'readonly unknown[]'.
+    // @ts-expect-error ... type 'string' is not assignable to ... type 'Record<string, unknown>'
     values("foo")
 
-    // @ts-expect-error Argument of type 'number' is not assignable to parameter of type 'readonly unknown[]'.
+    // @ts-expect-error ... type 'number' is not assignable to ... type 'Record<string, unknown>'
     values(42)
   })
 })
