@@ -41,3 +41,16 @@ export type Rest<I extends unknown[]> = I extends [
 ]
   ? O
   : never
+
+/**
+ * Wrap a value that is not an array into a tuple of one. An array passes as it
+ * is.
+ *
+ * @example
+ * type Path = ToArray<"name">
+ * // => ["name"]
+ *
+ * type Same = ToArray<["user", "name"]>
+ * // => ["user", "name"]
+ */
+export type ToArray<T> = T extends readonly unknown[] ? T : [T]
