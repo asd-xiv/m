@@ -20,23 +20,48 @@ type FlattenLevel<
       : FlattenLevel<U, Level, [...Depth, unknown]>
     : T
 
+// The input each first argument flattens: a level an array, a separator an
+// object
+type FlattenInputFor<LevelOrSeparator> = LevelOrSeparator extends number
+  ? readonly unknown[]
+  : LevelOrSeparator extends string
+    ? PlainObject
+    : never
+
+// One argument: a level or a separator returns a pipe step, an array or an
+// object is the input
+type FlattenOne<First> = First extends number
+  ? <T>(input: readonly T[]) => FlattenLevel<T, First>[]
+  : First extends string
+    ? (input: PlainObject) => PlainObject
+    : First extends readonly (infer T)[]
+      ? DeepFlatten<T>[]
+      : First extends PlainObject
+        ? PlainObject
+        : never
+
+// One signature per arity: overloads that differ only in the type of the first
+// argument would compete, and TypeScript 7 reports the error of the last one
+// only. Here the first argument decides what the input must be, read left to
+// right, as in the curried form
 type FlattenFn = {
-  // A level, for an array
-  <T, const Level extends number>(
-    level: Level,
-    input: readonly T[]
-  ): FlattenLevel<T, Level>[]
-  <const Level extends number>(
-    level: Level
-  ): <T>(input: readonly T[]) => FlattenLevel<T, Level>[]
+  <First extends number | string | readonly unknown[] | PlainObject>(
+    levelSeparatorOrInput: First
+  ): FlattenOne<First>
 
-  // A separator, for an object
-  (separator: string, input: PlainObject): PlainObject
-  (separator: string): (input: PlainObject) => PlainObject
-
-  // The input, with the defaults
-  <T>(input: readonly T[]): DeepFlatten<T>[]
-  (input: PlainObject): PlainObject
+  <
+    LevelOrSeparator extends number | string,
+    I extends FlattenInputFor<LevelOrSeparator>,
+  >(
+    levelOrSeparator: LevelOrSeparator,
+    input: I
+  ): LevelOrSeparator extends number
+    ? I extends readonly (infer T)[]
+      ? FlattenLevel<T, LevelOrSeparator>[]
+      : never
+    : LevelOrSeparator extends string
+      ? PlainObject
+      : never
 }
 
 // Pushes into `result`: a spread of a large child array into `push` would

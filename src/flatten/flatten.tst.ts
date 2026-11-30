@@ -40,17 +40,26 @@ describe("flatten", () => {
   })
 
   test("flatten - invalid input", () => {
-    // @ts-expect-error No overload matches this call
+    // @ts-expect-error ... 'a' does not exist in type 'readonly unknown[]'
     flatten(1, { a: 1 })
-    // @ts-expect-error No overload matches this call
+    // @ts-expect-error ... type '(number | number[])[]' is not assignable to ... type 'PlainObject'
     flatten("/", [1, [2]])
     {
       const user = { a: 1 }
 
-      // @ts-expect-error ... type '{ a: number; }' is not assignable to ... type 'readonly unknown[]'
+      // A level flattens an array. To flatten an object, pass a separator,
+      // eg. flatten("/")(user).
+      //
+      //TS 6: Argument of type '{ a: number; }' is not assignable to
+      //      parameter of type 'readonly unknown[]'
+      //TS 7: Type '{ a: number; }' is missing the following properties
+      //      from type 'readonly unknown[]': length, concat, join, slice,
+      //      and 26 more
+
+      // @ts-expect-error ... '{ a: number; }' ... 'readonly unknown[]'
       flatten(1)(user)
     }
-    // @ts-expect-error No overload matches this call
+    // @ts-expect-error ... type '{ level: number; }' is not assignable to ... type 'string | number'
     flatten({ level: 1 }, [1, [2]])
   })
 })
