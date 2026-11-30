@@ -59,9 +59,16 @@ jobs:
       - name: Run type checking
         run: npm run typecheck
 
+  # TypeScript 7 ships no API before 7.1, which TSTyche needs, so `next` tests
+  # the types on TypeScript's nightly. It can fail without m changing, so a
+  # failure there asks for a fix
   type-test:
-    name: Type tests
+    name: Type tests (TS ${{ matrix.typescript }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        typescript: ["6.0", "next"]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -78,7 +85,7 @@ jobs:
           key: node-modules-${{ inputs.cache-key }}
 
       - name: Run type tests
-        run: npm run type-test
+        run: npm run type-test -- --target ${{ matrix.typescript }}
 
   # engines.node in package.json promises the Node LTS lines tested here
   test:
