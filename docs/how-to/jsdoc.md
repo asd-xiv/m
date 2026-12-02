@@ -45,7 +45,12 @@ does this function do, what goes in, what comes out, how to use it.
 
 ### Description
 
-- One-line summary of what the function does
+- The first paragraph gives the reader a mental model of what the function does.
+  Leave its cases and internals to the paragraphs under it
+  - Bad:
+    `Loop over the keys of the patch, and recurse where both sides are plain objects`
+  - Good:
+    `Lay a patch object over a base object at every depth, using a strategy function to reconcile the two`
 - Mention immutability: "Input is never mutated - always returns a new ..." This
   is a core library guarantee and users should see it without digging into the
   source
