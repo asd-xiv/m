@@ -9,9 +9,12 @@ toc:
   - when
   - name: "Any value"
   - defaultTo
+  - definedWins
   - i
   - isDeepEqual
   - isEqual
+  - rightWins
+  - somethingWins
   - type
   - name: "Array"
   - all

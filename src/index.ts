@@ -9,9 +9,12 @@ export * from "./when/when.js"
 
 // Any value
 export * from "./default-to/default-to.js"
+export * from "./merge/defined-wins/defined-wins.js"
 export * from "./i/i.js"
 export * from "./is-deep-equal/is-deep-equal.js"
 export * from "./is-equal/is-equal.js"
+export * from "./merge/right-wins/right-wins.js"
+export * from "./merge/something-wins/something-wins.js"
 export * from "./type/type.js"
 
 // Array
@@ -70,6 +73,7 @@ export * from "./evolve/evolve.js"
 export * from "./is-match/is-match.js"
 export * from "./keys/keys.js"
 export * from "./merge/by/merge-by.js"
+export type { PickStrategy, ReplaceStrategy } from "./merge/types/strategy.js"
 export * from "./merge/merge.js"
 export * from "./pick/pick.js"
 export * from "./read/read.js"
