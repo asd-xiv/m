@@ -137,7 +137,8 @@ test("_setOwn - frozen Object.prototype", t => {
 `Object.assign` and a `for…in` loop that assigns each key reach the `__proto__`
 setter, so an own `__proto__` key from `JSON.parse` replaces the prototype of
 the target. A spread, `{ ...object }`, and `Object.fromEntries` define keys
-instead, and so does `_setOwn`, which every function of m writes through:
+instead, and so does `_setOwn`. m copies an object with a spread, eg. the base
+of `mergeBy`, and writes each key with `_setOwn`:
 
 ```ts
 const body = JSON.parse('{"__proto__": {"isAdmin": true}}')
@@ -148,6 +149,14 @@ Object.assign({}, body).isAdmin
 merge({}, body).isAdmin
 // => undefined: `merge` writes through _setOwn, so "__proto__" is an own key
 ```
+
+> [!NOTE]\
+> A spread is safe only while your build leaves it a spread. A build that
+> compiles m's `dist` again for an older target, eg. `tsc` at ES2017 or swc in
+> `loose` mode, turns the spread into `Object.assign`, which assigns
+> `__proto__`. This happens only if you explicitly set your build to compile
+> dependencies, eg. a bundler that transpiles `node_modules`, to a target lower
+> than ES2018, the first with object spread.
 
 ### Build the result through the function, never by hand
 
