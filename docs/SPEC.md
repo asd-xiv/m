@@ -1,5 +1,5 @@
 ---
-version: 0.1.0
+version: 0.2.0
 status: draft
 stage: alpha
 ---
@@ -50,6 +50,22 @@ pipe(mergeBy(definedWins))(incoming)
 pipe(mergeBy(definedWins, defaults))(incoming)
 // => defaults, with each defined key of incoming on top
 ```
+
+The merge strategies, `definedWins`, `rightWins` and `somethingWins`, are the
+exception: they are not curried. `mergeBy` and `mergeDeepBy` call each with both
+values, `(left, right)`, and it returns one of the two. For a default in a pipe,
+use `defaultTo`:
+
+```ts
+pipe(read("port"), defaultTo(3000))({ port: undefined })
+// => 3000
+```
+
+<!--
+  sh41: a strategy chooses between two values, so it needs both, and a pipe
+  step gets one. A curried signature cannot serve both the merge and a pipe
+  step. Decided 2026-12-01.
+-->
 
 ### One argument is the input
 
