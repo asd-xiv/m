@@ -2,12 +2,28 @@ import type { PlainObject } from "../../../types/object.js"
 import { isPlainObject } from "../../is/is.js"
 import { type } from "../../type/type.js"
 import { _setOwn } from "../../utils/set-own.js"
+import type { IsPickStrategy } from "../types/strategy.js"
 
-type MergeStrategy = (left: unknown, right: unknown, key: string) => unknown
+type MergeStrategy = (left: unknown, right: unknown) => unknown
+
+// With a PickStrategy, `b` takes only keys of `a`, and the result keeps the
+// type of `a`, because the strategy returns `left` or a defined `right`. Any
+// other strategy can return anything, so `b` and the result are PlainObject
+type MergeByPatch<S, A> =
+  IsPickStrategy<S> extends true ? Partial<A> : PlainObject
+
+type MergeByResult<S, A> = IsPickStrategy<S> extends true ? A : PlainObject
 
 type MergeByFn = {
-  (strategy: MergeStrategy, a: PlainObject, b: PlainObject): PlainObject
-  (strategy: MergeStrategy, a: PlainObject): (b: PlainObject) => PlainObject
+  <S extends MergeStrategy, A extends PlainObject>(
+    strategy: S,
+    a: A,
+    b: MergeByPatch<S, A>
+  ): MergeByResult<S, A>
+  <S extends MergeStrategy, A extends PlainObject>(
+    strategy: S,
+    a: A
+  ): (b: MergeByPatch<S, A>) => MergeByResult<S, A>
 }
 
 const _mergeBy = (
@@ -26,25 +42,46 @@ const _mergeBy = (
 
   for (let i = 0, length = keys.length; i < length; i++) {
     const key = keys[i]!
-    const left = Object.hasOwn(a, key) ? a[key] : undefined
+    // Read from the copy: a non-enumerable key of `a` stays out, and a getter
+    // of `a` runs once
+    const left = Object.hasOwn(result, key) ? result[key] : undefined
 
-    _setOwn(result, key, strategy(left, b[key], key))
+    _setOwn(result, key, strategy(left, b[key]))
   }
 
   return result
 }
 
 /**
- * Shallow-merge two objects, resolving each key with a strategy function. The
- * strategy runs for every key of `b` with `(left, right, key)`, where `left` is
- * the value of `a` or `undefined` when `a` has no such key. Keys only in `a`
- * are kept as they are.
+ * Lay object `b` over object `a`, one level deep, using a strategy function to
+ * reconcile the two.
  *
- * Only own keys count, and a `"__proto__"` key stays an own key.
+ * For each key of `b`, the strategy picks the value from `(left, right)`:
+ * `left` is the value in `a`, or `undefined` when `a` has no such key, and
+ * `right` is the value in `b`. Keys only in `a` keep their value.
+ *
+ * Only own keys count. A key named like a member of `Object.prototype`, eg.
+ * `"__proto__"` or `"toString"`, stays an own key of the result.
+ *
+ * With a strategy of type `PickStrategy`, eg. `definedWins`, `b` takes only
+ * keys of `a`, and the result has the type of `a`. With any other strategy,
+ * `mergeBy` returns a `PlainObject`.
+ *
+ * Check an untrusted `b`, eg. a request body, against a schema first. `mergeBy`
+ * writes every key and value of `b`, and TypeScript does not check what
+ * `JSON.parse` returns.
+ *
+ * The result shares each value of `a` and `b` with them: an object in the
+ * result is the same object as in `a` or `b`, not a copy. Freeze `a` at every
+ * depth, so that a write to the result cannot change it.
+ *
+ * A strategy gets `right` unchecked: an untrusted `b` can have a value of any
+ * type there, so check it before you use it. `left` is not a copy: when it is
+ * an object, it is the same object `a` has, so never write into it.
  *
  * Input is never mutated - always returns a new object.
  *
- * @param {Function} strategy - `(left, right, key) => value` for each key of `b`
+ * @param {Function} strategy - `(left, right) => value` for each key of `b`
  * @param {Object} a - Base object
  * @param {Object} [b] - Object merged on top of `a`
  *
@@ -60,8 +97,6 @@ const _mergeBy = (
  * // => { a: 5, b: 3 }
  *
  * // In a pipe - keep the defined value of the incoming settings
- * const definedWins = (left, right) => (right === undefined ? left : right)
- *
  * pipe(
  *   read("overrides"),
  *   mergeBy(definedWins, { port: 3000, debug: false })
@@ -71,7 +106,9 @@ const _mergeBy = (
  * @name mergeBy
  * @tag Object
  *
- * @see {@link merge}
+ * @see {@link merge} to merge with the last value winning
+ * @see {@link mergeDeepBy} to merge at every depth of plain objects
+ * @see {@link definedWins} for the strategy that keeps the value of `a` where the value of `b` is `undefined`
  */
 const mergeBy = ((...params: unknown[]) => {
   const strategy = params[0]
