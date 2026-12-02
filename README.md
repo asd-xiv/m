@@ -1,11 +1,15 @@
 [![npm version](https://badge.fury.io/js/%40asd14%2Fm.svg)](https://badge.fury.io/js/%40asd14%2Fm)
 ![coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
+![stage](https://img.shields.io/badge/stage-alpha-orange)
 
 # @asd14/m
 
 > [Point free](https://en.wikipedia.org/wiki/Tacit_programming) style,
 > functional library for JavaScript, with native TypeScript support and focus on
 > object arrays.
+
+> [!WARNING]\
+> Alpha: not recommended for production use.
 
 - :evergreen_tree: **Immutable** - functions return new data, input is never
   mutated
