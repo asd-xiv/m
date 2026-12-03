@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.2.1
 status: draft
 stage: alpha
 ---
@@ -33,9 +33,9 @@ pipe(
 // => [1, 2, [3]]
 ```
 
-The rules below make the principle testable.
-
 ## Rules
+
+The rules below make the principle testable.
 
 ### Every function is a pipe step
 
@@ -180,10 +180,14 @@ all(isNumber, 5)
 // throws "@asd14/m/all: expected 'input' to be 'Array', got 'Number'"
 ```
 
-### A name should keep the meaning other libraries gave it
+### A function should meet what users of similar functions expect
 
-When another library already names a concept, m should use its name and its
-meaning. This rule guides a choice, and another rule can outweigh it.
+Before you name a function in m, look at the functions that do the same job in
+other major libraries, eg. lodash, Ramda, Remeda and es-toolkit. A user who
+knows one of them should get what they expect from m's function. m is not a copy
+of any of them: it adds what fits the function's job and spares a lambda in a
+pipe, eg. an object as a first-class input. Use it as inspiration, and as the
+tie breaker when two other rules conflict.
 
 ```ts
 // Bad: lodash's isObject is true for an array, so the same name for a
@@ -193,7 +197,16 @@ isObject([])
 // Good: lodash, es-toolkit and Remeda call the prototype check isPlainObject
 isPlainObject([])
 // => false
+
+// Good: Ramda filters with a function. filterWith also takes an object, and a
+// `!` before a key negates its test
+filterWith({ "!deletedAt": isSomething }, users)
 ```
+
+<!--
+  sh41: m is not a Ramda copy. Objects are first-class inputs, as in the *With
+  variants, to spare a lambda in a pipe. Decided 2026-12-03.
+-->
 
 ### An error names the function and the path
 
