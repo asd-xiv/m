@@ -89,6 +89,8 @@ toc:
   - split
   - toString
   - trim
+  - trimEnd
+  - trimStart
   - name: "Number"
   - dec
   - inc

@@ -65,6 +65,9 @@ import type { TrimFn, TrimOptions } from "./utils/trim.js"
  *
  * @name trim
  * @tag String
+ *
+ * @see {@link trimStart} to trim only the start
+ * @see {@link trimEnd} to trim only the end
  */
 const trim = ((...params: unknown[]) => {
   // @signature (input) or (options)

@@ -93,6 +93,8 @@ export * from "./join/join.js"
 export * from "./split/split.js"
 export * from "./to-string/to-string.js"
 export * from "./trim/trim.js"
+export * from "./trim/end/trim-end.js"
+export * from "./trim/start/trim-start.js"
 
 // Number
 export * from "./dec/dec.js"
