@@ -101,18 +101,25 @@ test("partition - invalid", t => {
 
 ## Conventions
 
+### What a function's tests cover
+
+A function's tests cover only its own behaviour, never the cases of a primitive
+or library it calls. A private primitive that several functions share, eg.
+`_trim`, has its own tests, with every case. Each function that calls it tests
+only what it adds, eg. its signatures and its errors.
+
 ### Grouping
 
 A function's tests live in `test/valid.ts`, `test/edge.ts` and
 `test/invalid.ts`, without `.test` in the name. Each file holds one top-level
 `test("fn - group")`:
 
-| Group          | When to include                                                                                                  |
-| -------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `fn - valid`   | Always — every call with input of the right type: uncurried calls first, then curried ones and calls in a `pipe` |
-| `fn - edge`    | When the function has edge cases worth their own group                                                           |
-| `fn - invalid` | Always — every call that throws, with its message. Covers both `fn` and `input` validation                       |
-| `fn - aliases` | When the function has aliases (`zipToObj`, `size`, etc.)                                                         |
+| Group          | When to include                                                                                                                          |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `fn - valid`   | Always — calls that show its own behaviour, with input of the right type: uncurried calls first, then curried ones and calls in a `pipe` |
+| `fn - edge`    | When the function has edge cases worth their own group                                                                                   |
+| `fn - invalid` | Always — every call that throws, with its message. Covers both `fn` and `input` validation                                               |
+| `fn - aliases` | When the function has aliases (`zipToObj`, `size`, etc.)                                                                                 |
 
 Order matters: valid first (simplest call first, then composition), edge second,
 invalid last (error contract). Mark the part of a group that comes from another
