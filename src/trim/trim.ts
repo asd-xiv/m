@@ -1,76 +1,31 @@
 import { isPlainObject } from "../is/is.js"
 import { type } from "../type/type.js"
-
-type TrimOptions = { chars?: string }
-
-type TrimFn = {
-  // Step: options now, text later
-  (options: TrimOptions): (text: string) => string
-
-  // Options and text together
-  (options: TrimOptions, text: string): string
-
-  // Whitespace from both ends of text. Last, so `map(trim, texts)` picks it
-  (text: string): string
-}
-
-const _trim = (chars: string | undefined, text: unknown): string => {
-  if (typeof text !== "string") {
-    throw new TypeError(
-      `@asd14/m/trim: expected 'text' to be 'String', got '${type(text)}'`
-    )
-  }
-
-  if (chars === undefined) return text.trim()
-
-  // Code points, so a character outside the BMP is one member of the set
-  const set = new Set<string>()
-  const points: string[] = []
-
-  for (const char of chars) set.add(char)
-  for (const char of text) points.push(char)
-  let start = 0
-  let end = points.length
-
-  while (start < end && set.has(points[start]!)) start++
-  while (end > start && set.has(points[end - 1]!)) end--
-
-  return points.slice(start, end).join("")
-}
-
-const _getChars = (options: unknown): string | undefined => {
-  if (!isPlainObject(options)) {
-    throw new TypeError(
-      `@asd14/m/trim: expected 'options' to be 'Object', got '${type(options)}'`
-    )
-  }
-
-  const { chars } = options
-
-  if (chars !== undefined && typeof chars !== "string") {
-    throw new TypeError(
-      `@asd14/m/trim: expected 'options.chars' to be 'String', got '${type(chars)}'`
-    )
-  }
-
-  return chars
-}
+import { _getChars, _trim } from "./utils/trim.js"
+import type { TrimFn, TrimOptions } from "./utils/trim.js"
 
 /**
- * Remove whitespace, or the characters of `chars`, from the beginning and end
- * of a string.
+ * Remove whitespace, or the characters of `chars`, from the start and end of a
+ * string.
  *
- * Input is never mutated - always returns a new string.
+ * Options:
  *
- * `chars` is a set, as in Python's `str.strip` and lodash's `trim`: each of its
- * characters is removed from both ends, in any order. Without `chars`, the
- * whitespace goes, as `String.prototype.trim`.
+ * - `chars` is a set, as in Python's `str.strip` and lodash's `trim`: `trim`
+ *   removes each of its characters from both ends, in any order
+ *   - Without `chars`, `trim` removes whitespace, as `String.prototype.trim`
+ *     does
+ *   - A character is what a person sees as one, even when it is made of several
+ *     code points, so `trim` never removes part of one
+ *     - `👍🏽` is `👍` (U+1F44D) followed by a skin tone (U+1F3FD). Many fonts
+ *       draw only the `👍`
+ *     - `👍🏽` is not `👍`, as `é` (U+0065 U+0301) is not `e`
+ *   - `\r\n` counts as two characters, as in lodash, so `{ chars: "\n" }`
+ *     removes the `\n` of a Windows line ending
  *
- * With one argument, a string is the text and a plain object is the options,
- * which return a step for `pipe` or `map`.
+ * With one argument, `trim` takes a string as the input. It takes a plain object
+ * as the options, and returns a step for `pipe` or `map`.
  *
  * @param {Object} [options] - { chars?: string }, characters to remove
- * @param {string} text - String to trim
+ * @param {string} input - String to trim
  *
  * @returns {string} Trimmed string
  *
@@ -87,23 +42,44 @@ const _getChars = (options: unknown): string | undefined => {
  * trim({}, " a ")
  * // => "a"
  *
- * pipe(read("path"), trim({ chars: "/" }))({ path: "/usr/local/" })
+ * // "👍🏽" is "👍" followed by a skin tone
+ * trim({ chars: "👍" }, "👍👍🏽 lorem 👍")
+ * // => "👍🏽 lorem "
+ *
+ * trim({ chars: "👍👍🏽" }, "👍👍🏽 lorem 👍")
+ * // => " lorem "
+ *
+ * trim({ chars: "\n" }, "lorem\r\n")
+ * // => "lorem\r"
+ *
+ * trim({ chars: "\r\n" }, "lorem\r\n")
+ * // => "lorem"
+ *
+ * pipe(
+ *   read("path"),
+ *   trim({ chars: "/" })
+ * )({
+ *   path: "/usr/local/"
+ * })
  * // => "usr/local"
  *
  * @name trim
  * @tag String
  */
 const trim = ((...params: unknown[]) => {
-  // @signature (text) or (options)
+  // @signature (input) or (options)
   if (params.length <= 1) {
     const input = params[0]
 
-    if (typeof input === "string") return _trim(undefined, input)
+    if (typeof input === "string") {
+      return _trim(input, { name: "trim", chars: undefined, sides: "both" })
+    }
 
     if (isPlainObject(input)) {
-      const chars = _getChars(input)
+      const chars = _getChars(input, { name: "trim" })
 
-      return (text: unknown) => _trim(chars, text)
+      return (nextInput: unknown) =>
+        _trim(nextInput, { name: "trim", chars, sides: "both" })
     }
 
     throw new TypeError(
@@ -111,8 +87,12 @@ const trim = ((...params: unknown[]) => {
     )
   }
 
-  // @signature (options, text)
-  return _trim(_getChars(params[0]), params[1])
+  // @signature (options, input)
+  return _trim(params[1], {
+    name: "trim",
+    chars: _getChars(params[0], { name: "trim" }),
+    sides: "both",
+  })
 }) as TrimFn
 
 export { trim }
