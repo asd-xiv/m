@@ -49,7 +49,11 @@ const _max = (input: unknown): number | undefined => {
  * max([1, NaN, 2])
  * // => 2
  *
- * pipe(map(read("score")), max)([{ score: 1 }, { score: 7 }])
+ * type FindTopScore = (input: { score: number }[]) => number | undefined
+ *
+ * const findTopScore: FindTopScore = pipe(map(read("score")), max)
+ *
+ * findTopScore([{ score: 1 }, { score: 7 }])
  * // => 7
  *
  * @name max

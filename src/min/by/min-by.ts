@@ -151,10 +151,15 @@ const _minBy = (fn: AnyMorphism, input: unknown): unknown => {
  * minBy([read("stats"), read("score")], [{ stats: { score: 1 } }, { stats: { score: 9 } }])
  * // => { stats: { score: 1 } }
  *
- * pipe(
+ * type User = { isActive: boolean; age: number }
+ * type FindYoungestActive = (input: User[]) => User | undefined
+ *
+ * const findYoungestActive: FindYoungestActive = pipe(
  *   filter(user => user.isActive),
  *   minBy(user => user.age)
- * )(users)
+ * )
+ *
+ * findYoungestActive(users)
  * // => { isActive: true, age: 25 }
  *
  * @name minBy

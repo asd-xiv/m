@@ -131,10 +131,14 @@ const _map = (fn: AnyMorphism, input: readonly unknown[]): unknown[] => {
  * map([item => item.name, name => name.toUpperCase()], users)
  * // => ["ALICE", "BOB", "CAROL"]
  *
- * pipe(
+ * type ToLargeDoubles = (input: number[]) => number[]
+ *
+ * const toLargeDoubles: ToLargeDoubles = pipe(
  *   map(x => x * 2),
  *   filter(x => x > 4)
- * )([1, 2, 3, 4])
+ * )
+ *
+ * toLargeDoubles([1, 2, 3, 4])
  * // => [6, 8]
  *
  * @name map

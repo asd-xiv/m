@@ -41,10 +41,14 @@ const _unite = <T>(a: readonly T[], b: readonly T[]): T[] => {
  * // => [NaN, 1, 2]
  *
  * // In a pipe - combine the existing ids with the ids of new items
- * pipe(
+ * type ToAllIds = (input: { id: number }[]) => number[]
+ *
+ * const toAllIds: ToAllIds = pipe(
  *   map(read("id")),
  *   unite([1, 2])
- * )([{ id: 2 }, { id: 3 }])
+ * )
+ *
+ * toAllIds([{ id: 2 }, { id: 3 }])
  * // => [1, 2, 3]
  *
  * @name unite

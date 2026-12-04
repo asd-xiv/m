@@ -14,7 +14,15 @@ import { type } from "../type/type.js"
  * map(inc, [1, 2, 3])
  * // => [2, 3, 4]
  *
- * pipe(find(x => x > 4), defaultTo(0), inc)([2, 4, 5])
+ * type ToIncAboveFour = (input: number[]) => number
+ *
+ * const toIncAboveFour: ToIncAboveFour = pipe(
+ *   find(x => x > 4),
+ *   defaultTo(0),
+ *   inc
+ * )
+ *
+ * toIncAboveFour([2, 4, 5])
  * // => 6
  *
  * @name inc

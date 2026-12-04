@@ -70,10 +70,15 @@ const _distinctBy = (
  * // => [{ id: 1, name: "a" }, { id: 2, name: "b" }]
  *
  * // In a pipe - deduplicate by a field
- * pipe(
- *   filter(isMatch({ active: true })),
+ * type Account = { email: string; active: boolean }
+ * type ToUniqueActive = (input: Account[]) => Account[]
+ *
+ * const toUniqueActive: ToUniqueActive = pipe(
+ *   filter(account => account.active),
  *   distinctBy((a, b) => a.email === b.email)
- * )([
+ * )
+ *
+ * toUniqueActive([
  *   { email: "a@x.io", active: true },
  *   { email: "a@x.io", active: true },
  *   { email: "b@x.io", active: false },

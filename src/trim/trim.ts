@@ -55,12 +55,14 @@ import type { TrimFn, TrimOptions } from "./utils/trim.js"
  * trim({ chars: "\r\n" }, "lorem\r\n")
  * // => "lorem"
  *
- * pipe(
+ * type FindPath = (input: { path: string }) => string
+ *
+ * const findPath: FindPath = pipe(
  *   read("path"),
  *   trim({ chars: "/" })
- * )({
- *   path: "/usr/local/"
- * })
+ * )
+ *
+ * findPath({ path: "/usr/local/" })
  * // => "usr/local"
  *
  * @name trim

@@ -50,10 +50,15 @@ const _uniteBy = (
  * // => [{ id: 1, v: "a" }, { id: 2, v: "c" }]
  *
  * // In a pipe - add the fetched users to the known ones
- * pipe(
+ * type User = { id: number; v: string }
+ * type ToAllUsers = (input: { users: User[] }) => User[]
+ *
+ * const toAllUsers: ToAllUsers = pipe(
  *   read("users"),
  *   uniteBy(byId, [{ id: 1, v: "a" }])
- * )({ users: [{ id: 1, v: "b" }, { id: 2, v: "c" }] })
+ * )
+ *
+ * toAllUsers({ users: [{ id: 1, v: "b" }, { id: 2, v: "c" }] })
  * // => [{ id: 1, v: "a" }, { id: 2, v: "c" }]
  *
  * @name uniteBy

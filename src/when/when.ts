@@ -88,10 +88,17 @@ const _toBranch = (branch: unknown, parameterName: string): AnyMorphism =>
  * when([read("age"), x => x >= 18], "adult", "minor")({ age: 20 })
  * // => "adult"
  *
- * pipe(
- *   map(when(x => x < 0, x => 0)),
+ * type ToNonNegative = (input: number) => number
+ * type ToSumOfNonNegatives = (input: number[]) => number
+ *
+ * const toNonNegative: ToNonNegative = when(x => x < 0, 0)
+ *
+ * const toSumOfNonNegatives: ToSumOfNonNegatives = pipe(
+ *   map(toNonNegative),
  *   sum
- * )([-1, 2, -3, 4])
+ * )
+ *
+ * toSumOfNonNegatives([-1, 2, -3, 4])
  * // => 6
  *
  * @name when

@@ -58,10 +58,14 @@ const _reduce = (
  * reduce(sum, 0)([1, 2])
  * // => 3
  *
- * pipe(
+ * type ToSumAboveOne = (input: number[]) => number
+ *
+ * const toSumAboveOne: ToSumAboveOne = pipe(
  *   filter(item => item > 1),
  *   reduce(sum, 0)
- * )([1, 2, 3])
+ * )
+ *
+ * toSumAboveOne([1, 2, 3])
  * // => 5
  *
  * @name reduce

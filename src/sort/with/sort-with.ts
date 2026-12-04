@@ -178,7 +178,15 @@ const _sortWith = (
  *   { id: 4, createdAt: "2020-02-01" },
  * ]
  *
- * pipe(sortWith({ createdAt: "desc" }), map(read("id")))(items)
+ * type Item = { id: number; createdAt: string }
+ * type ToIdsNewestFirst = (input: Item[]) => number[]
+ *
+ * const toIdsNewestFirst: ToIdsNewestFirst = pipe(
+ *   sortWith({ createdAt: "desc" }),
+ *   map(read("id"))
+ * )
+ *
+ * toIdsNewestFirst(items)
  * // => [6, 4, 5]
  *
  * @name sortWith

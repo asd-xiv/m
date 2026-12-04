@@ -175,9 +175,13 @@ const _mapMatrix = (fn: AnyMorphism, input: unknown): unknown[][] => {
  * mapMatrix((cell, rowIndex, columnIndex) => `${rowIndex},${columnIndex}:${cell}`, [[7, 8], [9, 0]])
  * // => [["0,0:7", "0,1:8"], ["1,0:9", "1,1:0"]]
  *
- * pipe(
+ * type ToTenfoldMatrix = (input: number[][]) => number[][]
+ *
+ * const toTenfoldMatrix: ToTenfoldMatrix = pipe(
  *   mapMatrix(x => x * 10)
- * )([[1, 2], [3, 4]])
+ * )
+ *
+ * toTenfoldMatrix([[1, 2], [3, 4]])
  * // => [[10, 20], [30, 40]]
  *
  * @name mapMatrix

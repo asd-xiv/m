@@ -5,7 +5,11 @@ import type { AnyMorphism } from "../../types/function.js"
  * each function itself, eg. `pipe` and `_toFunction`.
  *
  * @example
- * _pipe([x => x + 1, x => x * 2])(1)
+ * type Step = (input: number) => number
+ *
+ * const steps: Step[] = [x => x + 1, x => x * 2]
+ *
+ * _pipe(steps)(1)
  * // => 4
  */
 const _pipe =

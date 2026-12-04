@@ -51,10 +51,14 @@ const _intersect = (a: readonly unknown[], b: unknown): unknown[] => {
  * // => [NaN]
  *
  * // In a pipe - keep the known ids among the ids of new items
- * pipe(
+ * type ToKnownIds = (input: { id: number }[]) => number[]
+ *
+ * const toKnownIds: ToKnownIds = pipe(
  *   map(read("id")),
  *   intersect([1, 2])
- * )([{ id: 2 }, { id: 3 }])
+ * )
+ *
+ * toKnownIds([{ id: 2 }, { id: 3 }])
  * // => [2]
  *
  * @name intersect

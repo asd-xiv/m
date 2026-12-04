@@ -227,7 +227,11 @@ const _isDeepEqual = (left: unknown, right: unknown): boolean => {
  * isDeepEqual(new Set([1, 2]), new Set([2, 1]))
  * // => true
  *
- * pipe(read("tags"), isDeepEqual(["a", "b"]))({ tags: ["a", "b"] })
+ * type IsTagsAB = (input: { tags: string[] }) => boolean
+ *
+ * const isTagsAB: IsTagsAB = pipe(read("tags"), isDeepEqual(["a", "b"]))
+ *
+ * isTagsAB({ tags: ["a", "b"] })
  * // => true
  *
  * @name isDeepEqual

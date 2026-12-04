@@ -139,10 +139,14 @@ const _any = (predicate: AnyMorphism, input: unknown): boolean => {
  * any([read("id"), isEqual(2)], [{ id: 1 }, { id: 2 }])
  * // => true
  *
- * pipe(
+ * type HasPositiveFour = (input: number[]) => boolean
+ *
+ * const hasPositiveFour: HasPositiveFour = pipe(
  *   filter(x => x > 0),
  *   any(4)
- * )([-1, 2, -3, 4])
+ * )
+ *
+ * hasPositiveFour([-1, 2, -3, 4])
  * // => true
  *
  * @name any

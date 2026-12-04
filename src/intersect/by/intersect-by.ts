@@ -73,10 +73,15 @@ const _intersectBy = (
  * // => [{ id: 2, v: "b" }]
  *
  * // In a pipe - keep the known users among the fetched ones
- * pipe(
+ * type User = { id: number; v: string }
+ * type ToKnownUsers = (input: { users: User[] }) => User[]
+ *
+ * const toKnownUsers: ToKnownUsers = pipe(
  *   read("users"),
  *   intersectBy(byId, [{ id: 1, v: "a" }, { id: 2, v: "b" }])
- * )({ users: [{ id: 2, v: "c" }, { id: 3, v: "d" }] })
+ * )
+ *
+ * toKnownUsers({ users: [{ id: 2, v: "c" }, { id: 3, v: "d" }] })
  * // => [{ id: 2, v: "b" }]
  *
  * @name intersectBy

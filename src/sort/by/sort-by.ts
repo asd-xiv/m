@@ -34,10 +34,18 @@ const _sortBy = (
  * sortBy((a, b) => a.id - b.id, [{id: 2}, {id: 1}])
  * // => [{id: 1}, {id: 2}]
  *
- * pipe(
- *   sortBy((a, b) => a.weight - b.weight),
+ * type User = { name: string; weight: number }
+ * type ByWeight = (a: User, b: User) => number
+ * type ToNamesByWeight = (input: User[]) => string[]
+ *
+ * const byWeight: ByWeight = (a, b) => a.weight - b.weight
+ *
+ * const toNamesByWeight: ToNamesByWeight = pipe(
+ *   sortBy(byWeight),
  *   map(read("name"))
- * )(users)
+ * )
+ *
+ * toNamesByWeight(users)
  * // => ["bob", "carol", "alice"]
  *
  * @name sortBy

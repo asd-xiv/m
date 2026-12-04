@@ -49,7 +49,11 @@ const _min = (input: unknown): number | undefined => {
  * min([1, NaN, 2])
  * // => 1
  *
- * pipe(map(read("score")), min)([{ score: 1 }, { score: 7 }])
+ * type FindLowScore = (input: { score: number }[]) => number | undefined
+ *
+ * const findLowScore: FindLowScore = pipe(map(read("score")), min)
+ *
+ * findLowScore([{ score: 1 }, { score: 7 }])
  * // => 1
  *
  * @name min

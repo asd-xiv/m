@@ -184,10 +184,14 @@ const _indexBy = (fn: AnyMorphism, input: unknown): Record<string, unknown> => {
  * // => { ALICE: {...}, BOB: {...} }
  *
  * // In a pipe - list the keys
- * pipe(
+ * type ToRemainders = (input: number[]) => string[]
+ *
+ * const toRemainders: ToRemainders = pipe(
  *   indexBy(n => n % 3),
  *   keys
- * )([1, 2, 3, 4, 5])
+ * )
+ *
+ * toRemainders([1, 2, 3, 4, 5])
  * // => ["0", "1", "2"]
  *
  * @name indexBy

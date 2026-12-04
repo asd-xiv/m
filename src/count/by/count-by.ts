@@ -131,10 +131,14 @@ const _countBy = (fn: AnyMorphism, input: unknown[]): number => {
  * )
  * // => 2
  *
- * pipe(
+ * type ToHighScoreCount = (input: { score: number }[]) => number
+ *
+ * const toHighScoreCount: ToHighScoreCount = pipe(
  *   filter(item => item.score > 0),
  *   countBy(item => item.score > 5)
- * )([{ score: -1 }, { score: 10 }, { score: 3 }])
+ * )
+ *
+ * toHighScoreCount([{ score: -1 }, { score: 10 }, { score: 3 }])
  * // => 1
  *
  * @name countBy

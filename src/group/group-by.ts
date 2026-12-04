@@ -203,10 +203,14 @@ const _groupBy = (
  * // => { ADMIN: [...], USER: [...] }
  *
  * // In a pipe - list the groups
- * pipe(
+ * type ToGroupNames = (input: number[]) => string[]
+ *
+ * const toGroupNames: ToGroupNames = pipe(
  *   groupBy(n => n % 2 === 0 ? "even" : "odd"),
  *   keys
- * )([1, 2, 3, 4, 5])
+ * )
+ *
+ * toGroupNames([1, 2, 3, 4, 5])
  * // => ["odd", "even"]
  *
  * @name groupBy

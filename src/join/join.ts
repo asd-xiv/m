@@ -33,7 +33,16 @@ const _join = (separator: string, input: readonly string[]): string => {
  * // => "foo-bar"
  *
  * // In a pipe - rename a file path
- * pipe(split("/"), dropLast, push("new-name"), join("/"))("/usr/local/bin")
+ * type ToRenamedPath = (input: string) => string
+ *
+ * const toRenamedPath: ToRenamedPath = pipe(
+ *   split("/"),
+ *   dropLast(1),
+ *   push("new-name"),
+ *   join("/")
+ * )
+ *
+ * toRenamedPath("/usr/local/bin")
  * // => "/usr/local/new-name"
  *
  * @name join

@@ -14,7 +14,15 @@ import { type } from "../type/type.js"
  * map(dec, [1, 2, 3])
  * // => [0, 1, 2]
  *
- * pipe(find(x => x > 4), defaultTo(0), dec)([2, 4, 5])
+ * type ToDecAboveFour = (input: number[]) => number
+ *
+ * const toDecAboveFour: ToDecAboveFour = pipe(
+ *   find(x => x > 4),
+ *   defaultTo(0),
+ *   dec
+ * )
+ *
+ * toDecAboveFour([2, 4, 5])
  * // => 4
  *
  * @name dec

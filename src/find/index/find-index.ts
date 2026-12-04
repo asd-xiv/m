@@ -132,10 +132,14 @@ const _findIndex = (fn: AnyMorphism, input: unknown): number => {
  * findIndex(item => item.id === 99, [{ id: 1 }, { id: 2 }])
  * // => -1
  *
- * pipe(
+ * type ToIndexOfThree = (input: { id: number }[]) => number
+ *
+ * const toIndexOfThree: ToIndexOfThree = pipe(
  *   filter(item => item.id > 1),
  *   findIndex(item => item.id === 3)
- * )([{ id: 1 }, { id: 2 }, { id: 3 }])
+ * )
+ *
+ * toIndexOfThree([{ id: 1 }, { id: 2 }, { id: 3 }])
  * // => 1
  *
  * @name findIndex

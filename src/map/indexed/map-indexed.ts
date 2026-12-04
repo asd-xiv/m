@@ -139,10 +139,14 @@ const _mapIndexed = (fn: AnyMorphism, input: readonly unknown[]): unknown[] => {
  * mapIndexed([item => item.name, name => name.toUpperCase()], users)
  * // => ["ALICE", "BOB"]
  *
- * pipe(
+ * type ToIndexSums = (input: number[]) => number[]
+ *
+ * const toIndexSums: ToIndexSums = pipe(
  *   mapIndexed((x, i) => x + i),
  *   filter(x => x > 1)
- * )([1, 1, 1])
+ * )
+ *
+ * toIndexSums([1, 1, 1])
  * // => [2, 3]
  *
  * @name mapIndexed

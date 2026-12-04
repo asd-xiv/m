@@ -43,11 +43,16 @@ type UpdateFn = {
  * // => { tags: ["x"] }
  *
  * // In a pipe, update found item
- * pipe(
- *   find(isMatch({ id: 2 })),
+ * type Item = { id: number; count: number }
+ * type ToIncrementedItem = (input: Item[]) => Item
+ *
+ * const toIncrementedItem: ToIncrementedItem = pipe(
+ *   find(item => item.id === 2),
  *   defaultTo({ id: 0, count: 0 }),
- *   update({ count: x => x + 1 })
- * )([{ id: 1, count: 10 }, { id: 2, count: 5 }])
+ *   update({ count: inc })
+ * )
+ *
+ * toIncrementedItem([{ id: 1, count: 10 }, { id: 2, count: 5 }])
  * // => { id: 2, count: 6 }
  *
  * @name update

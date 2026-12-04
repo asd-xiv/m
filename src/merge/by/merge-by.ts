@@ -97,10 +97,17 @@ const _mergeBy = (
  * // => { a: 5, b: 3 }
  *
  * // In a pipe - keep the defined value of the incoming settings
- * pipe(
+ * type Settings = { port?: number; debug?: boolean }
+ * type ToMergedSettings = (input: { overrides: Settings }) => Settings
+ *
+ * const defaults: Settings = { port: 3000, debug: false }
+ *
+ * const toMergedSettings: ToMergedSettings = pipe(
  *   read("overrides"),
- *   mergeBy(definedWins, { port: 3000, debug: false })
- * )({ overrides: { port: undefined, debug: true } })
+ *   mergeBy(definedWins, defaults)
+ * )
+ *
+ * toMergedSettings({ overrides: { port: undefined, debug: true } })
  * // => { port: 3000, debug: true }
  *
  * @name mergeBy

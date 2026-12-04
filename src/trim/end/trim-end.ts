@@ -50,7 +50,14 @@ type TrimEndFn = TrimFn
  * trimEnd({ chars: "\r\n" }, "lorem\r\n")
  * // => "lorem"
  *
- * pipe(read("url"), trimEnd({ chars: "/" }))({ url: "https://m.dev//" })
+ * type FindUrl = (input: { url: string }) => string
+ *
+ * const findUrl: FindUrl = pipe(
+ *   read("url"),
+ *   trimEnd({ chars: "/" })
+ * )
+ *
+ * findUrl({ url: "https://m.dev//" })
  * // => "https://m.dev"
  *
  * @name trimEnd

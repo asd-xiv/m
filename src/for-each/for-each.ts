@@ -126,10 +126,14 @@ const _forEach = (fn: AnyMorphism, input: readonly unknown[]): void => {
  * forEach([inc, item => console.log(item)], [1, 2, 3])
  * // logs: 2, 3, 4
  *
- * pipe(
+ * type LogItemsAboveOne = (input: number[]) => void
+ *
+ * const logItemsAboveOne: LogItemsAboveOne = pipe(
  *   filter(item => item > 1),
  *   forEach(item => console.log(item))
- * )([1, 2, 3])
+ * )
+ *
+ * logItemsAboveOne([1, 2, 3])
  * // logs: 2, 3
  *
  * @name forEach

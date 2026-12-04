@@ -31,7 +31,16 @@ const _push = <E, T>(
  * // => [1, 2, 3, 4, 5]
  *
  * // In a pipe - rename a file path
- * pipe(split("/"), dropLast, push("new-name"), join("/"))("/usr/local/bin")
+ * type ToRenamedPath = (input: string) => string
+ *
+ * const toRenamedPath: ToRenamedPath = pipe(
+ *   split("/"),
+ *   dropLast(1),
+ *   push("new-name"),
+ *   join("/")
+ * )
+ *
+ * toRenamedPath("/usr/local/bin")
  * // => "/usr/local/new-name"
  *
  * @name push

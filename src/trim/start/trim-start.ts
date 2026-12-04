@@ -50,7 +50,14 @@ type TrimStartFn = TrimFn
  * trimStart({ chars: "\r\n" }, "\r\nlorem")
  * // => "lorem"
  *
- * pipe(read("version"), trimStart({ chars: "v" }))({ version: "v1.2.0" })
+ * type FindVersion = (input: { version: string }) => string
+ *
+ * const findVersion: FindVersion = pipe(
+ *   read("version"),
+ *   trimStart({ chars: "v" })
+ * )
+ *
+ * findVersion({ version: "v1.2.0" })
  * // => "1.2.0"
  *
  * @name trimStart

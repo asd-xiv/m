@@ -151,10 +151,15 @@ const _maxBy = (fn: AnyMorphism, input: unknown): unknown => {
  * maxBy([read("stats"), read("score")], [{ stats: { score: 1 } }, { stats: { score: 9 } }])
  * // => { stats: { score: 9 } }
  *
- * pipe(
+ * type User = { isActive: boolean; age: number }
+ * type FindOldestActive = (input: User[]) => User | undefined
+ *
+ * const findOldestActive: FindOldestActive = pipe(
  *   filter(user => user.isActive),
  *   maxBy(user => user.age)
- * )(users)
+ * )
+ *
+ * findOldestActive(users)
  * // => { isActive: true, age: 41 }
  *
  * @name maxBy

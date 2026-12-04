@@ -125,10 +125,14 @@ const _all = (fn: AnyMorphism, input: unknown[]): boolean => {
  * all([read("id"), isNumber], [{ id: 0 }, { id: 1 }, { id: 2 }])
  * // => true
  *
- * pipe(
+ * type ArePositivesBelowTen = (input: number[]) => boolean
+ *
+ * const arePositivesBelowTen: ArePositivesBelowTen = pipe(
  *   filter(x => x > 0),
  *   all(x => x < 10)
- * )([-1, 2, -3, 4])
+ * )
+ *
+ * arePositivesBelowTen([-1, 2, -3, 4])
  * // => true
  *
  * @name all

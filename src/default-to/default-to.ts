@@ -36,7 +36,11 @@ type DefaultToFn = {
  * defaultTo(0)(null)
  * // => 0
  *
- * pipe(find(isEven), defaultTo(0))([1, 3, 5])
+ * type ToFirstEven = (input: number[]) => number
+ *
+ * const toFirstEven: ToFirstEven = pipe(find(isEven), defaultTo(0))
+ *
+ * toFirstEven([1, 3, 5])
  * // => 0
  *
  * @name defaultTo

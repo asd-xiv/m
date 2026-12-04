@@ -56,11 +56,16 @@ type EvolveFn = {
  * // => { name: "foo 1", id: 1 }
  *
  * // In a pipe
- * pipe(
- *   find(isMatch({ id: 2 })),
+ * type Item = { id: number; count: number }
+ * type ToIncrementedItem = (input: Item[]) => Item
+ *
+ * const toIncrementedItem: ToIncrementedItem = pipe(
+ *   find(item => item.id === 2),
  *   defaultTo({ id: 0, count: 0 }),
  *   evolve({ count: x => x + 1 })
- * )([{ id: 1, count: 10 }, { id: 2, count: 5 }])
+ * )
+ *
+ * toIncrementedItem([{ id: 1, count: 10 }, { id: 2, count: 5 }])
  * // => { id: 2, count: 6 }
  *
  * @name evolve
