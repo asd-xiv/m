@@ -4,7 +4,10 @@
   "compilerOptions": {
     "rootDir": "../",
     "noEmit": true,
-    "tsBuildInfoFile": "../node_modules/.tmp/tsconfig.examples.tsbuildinfo"
+    "tsBuildInfoFile": "../node_modules/.tmp/tsconfig.examples.tsbuildinfo",
+    // An example imports m by its name, as a reader does. Check it against
+    // src/, so it needs no build
+    "paths": { "@asd14/m": ["../src/index.ts"] }
   },
   "include": ["../examples", "../types"],
   "exclude": ["../types/**/*.tst.ts"]
