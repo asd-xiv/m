@@ -28,6 +28,7 @@ toc:
   - distinctBy
   - drop
   - dropLast
+  - endsWith
   - evolveMany
   - evolveWith
   - filter
@@ -60,6 +61,7 @@ toc:
   - sortWith
   - slice
   - splitInGroupsOf
+  - startsWith
   - take
   - takeLast
   - unite
