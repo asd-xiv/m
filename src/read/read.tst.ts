@@ -23,7 +23,7 @@ describe("read", () => {
           [3, 4],
         ]
       )
-    ).type.toBe<number>()
+    ).type.toBe<number | undefined>()
   })
 
   test("read - valid input (curried)", () => {
@@ -42,7 +42,7 @@ describe("read", () => {
         [1, 2],
         [3, 4],
       ])
-    ).type.toBe<number>()
+    ).type.toBe<number | undefined>()
   })
 
   test("read - optional key", () => {

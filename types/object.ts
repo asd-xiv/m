@@ -18,6 +18,17 @@ type Widen<V> = V extends string
  */
 type Fit<Current, V> = [V] extends [Current] ? Current : Widen<V>
 
+// The value at one segment of a path. An index into an array may miss, so its
+// value includes `undefined`, as with `noUncheckedIndexedAccess`. A tuple
+// index and `length` do not
+type SegmentValue<T, K extends keyof T> = T extends readonly unknown[]
+  ? K extends number
+    ? number extends T["length"]
+      ? T[K] | undefined
+      : T[K]
+    : T[K]
+  : T[K]
+
 export type PlainObject = Record<string, unknown>
 
 /**
@@ -61,7 +72,8 @@ export type DeepPartial<T> = T extends object
   : T
 
 /**
- * Resolve the type at a given path in T.
+ * Resolve the type at a given path in T. An index into an array, or a path
+ * through an optional key, may miss, so its type includes `undefined`.
  *
  * @example
  * DeepValue<{ name: string }, ["name"]>
@@ -70,8 +82,14 @@ export type DeepPartial<T> = T extends object
  * DeepValue<{ a: { b: number } }, ["a", "b"]>
  * // => number
  *
+ * DeepValue<{ a?: { b: number } }, ["a", "b"]>
+ * // => number | undefined
+ *
  * DeepValue<number[][], [number, number]>
- * // => number
+ * // => number | undefined
+ *
+ * DeepValue<[number, string], [1]>
+ * // => string
  *
  * DeepValue<{ a: string }, ["b"]>
  * // => undefined
@@ -79,12 +97,16 @@ export type DeepPartial<T> = T extends object
 export type DeepValue<
   T,
   Path extends readonly Property[],
-> = Path extends readonly [infer First, ...infer Rest]
-  ? First extends keyof T
-    ? Rest extends readonly Property[]
-      ? DeepValue<T[First], Rest>
-      : T[First]
-    : undefined
+> = Path extends readonly [
+  infer First,
+  ...infer Rest extends readonly Property[],
+]
+  ? // Distribute, so a path reads on through an optional key
+    T extends unknown
+    ? First extends keyof T
+      ? DeepValue<SegmentValue<T, First>, Rest>
+      : undefined
+    : never
   : T
 
 /**

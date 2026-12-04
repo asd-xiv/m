@@ -73,9 +73,31 @@ describe("DeepValue", () => {
   })
 
   test("DeepValue - array index", () => {
-    expect<DeepValue<number[], [number]>>().type.toBe<number>()
-    expect<DeepValue<number[][], [number]>>().type.toBe<number[]>()
-    expect<DeepValue<number[][], [number, number]>>().type.toBe<number>()
+    expect<DeepValue<number[], [number]>>().type.toBe<number | undefined>()
+    expect<DeepValue<number[], [0]>>().type.toBe<number | undefined>()
+    expect<DeepValue<number[][], [number]>>().type.toBe<number[] | undefined>()
+    expect<DeepValue<number[][], [number, number]>>().type.toBe<
+      number | undefined
+    >()
+    expect<DeepValue<{ name: string }[], [number, "name"]>>().type.toBe<
+      string | undefined
+    >()
+    expect<DeepValue<number[], ["length"]>>().type.toBe<number>()
+  })
+
+  test("DeepValue - tuple index", () => {
+    expect<DeepValue<[number, string], [1]>>().type.toBe<string>()
+  })
+
+  test("DeepValue - optional key", () => {
+    type Settings = { db?: { port: number } }
+
+    expect<DeepValue<Settings, ["db"]>>().type.toBe<
+      { port: number } | undefined
+    >()
+    expect<DeepValue<Settings, ["db", "port"]>>().type.toBe<
+      number | undefined
+    >()
   })
 
   test("DeepValue - missing key", () => {
