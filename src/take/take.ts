@@ -10,10 +10,6 @@ type TakeFn = {
   // S is deferred to the call site of the returned function because a bare
   // number argument carries no type information to infer S from.
   (count: number): <S extends Sequence>(input: S) => Cut<S>
-
-  // Input-only shorthand: take 1 item from the start. Last, so
-  // `map(take, inputs)` picks it
-  <S extends Sequence>(input: S): Cut<S>
 }
 
 const _take = (count: number, input: unknown): string | unknown[] => {
@@ -27,8 +23,7 @@ const _take = (count: number, input: unknown): string | unknown[] => {
 }
 
 /**
- * Take items from the start of a string or an array. When called with only a
- * string or an array, takes the first item (count defaults to 1).
+ * Take items from the start of a string or an array.
  *
  * `take` returns a string for a string, and an array for an array. An item of a
  * string is a UTF-16 code unit, as with `.length` and `.slice`, so `take` can
@@ -42,12 +37,6 @@ const _take = (count: number, input: unknown): string | unknown[] => {
  * @returns {string|Array} New string or array with the first `count` items
  *
  * @example
- * take([1, 2, 3])
- * // => [1]
- *
- * take("abc")
- * // => "a"
- *
  * take(2, [1, 2, 3])
  * // => [1, 2]
  *
@@ -57,7 +46,14 @@ const _take = (count: number, input: unknown): string | unknown[] => {
  * take(2)([1, 2, 3])
  * // => [1, 2]
  *
- * pipe(take(2), map(read("id")))([{ id: 1 }, { id: 2 }, { id: 3 }])
+ * type ToFirstTwoIds = (input: { id: number }[]) => number[]
+ *
+ * const toFirstTwoIds: ToFirstTwoIds = pipe(
+ *   take(2),
+ *   map(read("id"))
+ * )
+ *
+ * toFirstTwoIds([{ id: 1 }, { id: 2 }, { id: 3 }])
  * // => [1, 2]
  *
  * pipe(join(" "), take(7))(["@throws", "{Error}"])
@@ -75,16 +71,6 @@ const _take = (count: number, input: unknown): string | unknown[] => {
  * @see {@link slice} to cut between two indices
  */
 const take = ((...params: unknown[]) => {
-  // @signature (input)
-  // A string is the input only when alone. Before an input it is a wrong
-  // `count`, eg. take("2", [1, 2, 3])
-  if (
-    Array.isArray(params[0]) ||
-    (typeof params[0] === "string" && params.length === 1)
-  ) {
-    return _take(1, params[0])
-  }
-
   const count = params[0]
 
   if (typeof count !== "number") {

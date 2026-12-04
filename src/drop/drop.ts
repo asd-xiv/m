@@ -10,10 +10,6 @@ type DropFn = {
   // S is deferred to the call site of the returned function because a bare
   // number argument carries no type information to infer S from.
   (count: number): <S extends Sequence>(input: S) => Cut<S>
-
-  // Input-only shorthand: drop 1 item from the start. Last, so
-  // `map(drop, inputs)` picks it
-  <S extends Sequence>(input: S): Cut<S>
 }
 
 const _drop = (count: number, input: unknown): string | unknown[] => {
@@ -27,8 +23,7 @@ const _drop = (count: number, input: unknown): string | unknown[] => {
 }
 
 /**
- * Remove items from the start of a string or an array. When called with only a
- * string or an array, removes the first item (count defaults to 1).
+ * Remove items from the start of a string or an array.
  *
  * `drop` returns a string for a string, and an array for an array. An item of a
  * string is a UTF-16 code unit, as with `.length` and `.slice`, so `drop` can
@@ -42,12 +37,6 @@ const _drop = (count: number, input: unknown): string | unknown[] => {
  * @returns {string|Array} New string or array with items removed from the start
  *
  * @example
- * drop([1, 2, 3])
- * // => [2, 3]
- *
- * drop("abc")
- * // => "bc"
- *
  * drop(2, [1, 2, 3])
  * // => [3]
  *
@@ -57,7 +46,11 @@ const _drop = (count: number, input: unknown): string | unknown[] => {
  * drop(2)([1, 2, 3])
  * // => [3]
  *
- * pipe(drop(1), map(read("id")))([{ id: 1 }, { id: 2 }, { id: 3 }])
+ * type ToIdsAfterFirst = (input: { id: number }[]) => number[]
+ *
+ * const toIdsAfterFirst: ToIdsAfterFirst = pipe(drop(1), map(read("id")))
+ *
+ * toIdsAfterFirst([{ id: 1 }, { id: 2 }, { id: 3 }])
  * // => [2, 3]
  *
  * pipe(join(" "), drop(8))(["@throws", "{Error}"])
@@ -71,16 +64,6 @@ const _drop = (count: number, input: unknown): string | unknown[] => {
  * @see {@link slice} to cut between two indices
  */
 const drop = ((...params: unknown[]) => {
-  // @signature (input)
-  // A string is the input only when alone. Before an input it is a wrong
-  // `count`, eg. drop("2", [1, 2, 3])
-  if (
-    Array.isArray(params[0]) ||
-    (typeof params[0] === "string" && params.length === 1)
-  ) {
-    return _drop(1, params[0])
-  }
-
   const count = params[0]
 
   if (typeof count !== "number") {

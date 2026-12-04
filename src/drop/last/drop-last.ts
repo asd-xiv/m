@@ -10,10 +10,6 @@ type DropLastFn = {
   // S is deferred to the call site of the returned function because a bare
   // number argument carries no type information to infer S from.
   (count: number): <S extends Sequence>(input: S) => Cut<S>
-
-  // Input-only shorthand: drop 1 item from the end. Last, so
-  // `map(dropLast, inputs)` picks it
-  <S extends Sequence>(input: S): Cut<S>
 }
 
 const _dropLast = (count: number, input: unknown): string | unknown[] => {
@@ -27,8 +23,7 @@ const _dropLast = (count: number, input: unknown): string | unknown[] => {
 }
 
 /**
- * Remove items from the end of a string or an array. When called with only a
- * string or an array, removes the last item (count defaults to 1).
+ * Remove items from the end of a string or an array.
  *
  * `dropLast` returns a string for a string, and an array for an array. An item
  * of a string is a UTF-16 code unit, as with `.length` and `.slice`, so
@@ -42,12 +37,6 @@ const _dropLast = (count: number, input: unknown): string | unknown[] => {
  * @returns {string|Array} New string or array with items removed from the end
  *
  * @example
- * dropLast([1, 2, 3])
- * // => [1, 2]
- *
- * dropLast("abc")
- * // => "ab"
- *
  * dropLast(2, [1, 2, 3])
  * // => [1]
  *
@@ -57,7 +46,14 @@ const _dropLast = (count: number, input: unknown): string | unknown[] => {
  * dropLast(2)([1, 2, 3])
  * // => [1]
  *
- * pipe(dropLast(2), map(read("id")))([{ id: 1 }, { id: 2 }, { id: 3 }])
+ * type ToIdsBeforeLastTwo = (input: { id: number }[]) => number[]
+ *
+ * const toIdsBeforeLastTwo: ToIdsBeforeLastTwo = pipe(
+ *   dropLast(2),
+ *   map(read("id"))
+ * )
+ *
+ * toIdsBeforeLastTwo([{ id: 1 }, { id: 2 }, { id: 3 }])
  * // => [1]
  *
  * pipe(join(" "), dropLast(8))(["@throws", "{Error}"])
@@ -71,16 +67,6 @@ const _dropLast = (count: number, input: unknown): string | unknown[] => {
  * @see {@link slice} to cut between two indices
  */
 const dropLast = ((...params: unknown[]) => {
-  // @signature (input)
-  // A string is the input only when alone. Before an input it is a wrong
-  // `count`, eg. dropLast("2", [1, 2, 3])
-  if (
-    Array.isArray(params[0]) ||
-    (typeof params[0] === "string" && params.length === 1)
-  ) {
-    return _dropLast(1, params[0])
-  }
-
   const count = params[0]
 
   if (typeof count !== "number") {

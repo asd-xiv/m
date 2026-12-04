@@ -7,12 +7,6 @@ import { pipe } from "../pipe/pipe.js"
 
 test("take - uncurried", t => {
   t.deepEqual(
-    take([1, 2, 3]),
-    [1],
-    "given [an array] should [take the first element by default]"
-  )
-
-  t.deepEqual(
     take(2, [1, 2, 3]),
     [1, 2],
     "given [count of 2 and a 3-element array, uncurried] should [return the first two elements]"
@@ -33,12 +27,6 @@ test("take - uncurried", t => {
       "given [any call] should [return a new array (immutable)]"
     )
   }
-
-  t.equal(
-    take("abc"),
-    "a",
-    "given [a string] should [take the first code unit by default]"
-  )
 
   t.equal(
     take(2, "abc"),
@@ -109,18 +97,18 @@ test("take - curried", t => {
   )
 
   t.deepEqual(
-    map(take, [
+    map(take(1), [
       [1, 2],
       [3, 4],
     ]),
     [[1], [3]],
-    "given [take as a map step] should [take the first item of each array]"
+    "given [take(1) as a map step] should [take the first item of each array]"
   )
 
   t.deepEqual(
-    map(take, ["ab", "cd"]),
+    map(take(1), ["ab", "cd"]),
     ["a", "c"],
-    "given [take as a map step and strings] should [take the first code unit of each string]"
+    "given [take(1) as a map step and strings] should [take the first code unit of each string]"
   )
 
   // In a pipe
@@ -171,6 +159,15 @@ test("take - invalid input", t => {
     },
     /expected 'input' to be 'String' or 'Array', got 'Number'/,
     "given [a number as input, curried] should [throw TypeError]"
+  )
+
+  t.throws(
+    () => {
+      // @ts-expect-error ... 'number[]' is not assignable to parameter of type 'number'
+      take([1, 2, 3])
+    },
+    /@asd14\/m\/take: expected 'count' to be 'Number', got 'Array'/,
+    "given [the input alone] should [throw, use first for one item]"
   )
 
   t.end()

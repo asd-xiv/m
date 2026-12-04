@@ -12,19 +12,16 @@ describe("drop", () => {
     {
       const input = [1, 2, 3]
 
-      expect(drop(input)).type.toBe<number[]>()
       expect(drop(2, input)).type.toBe<number[]>()
     }
 
     {
       const input = [{ id: 1 }, { id: 2 }]
 
-      expect(drop(input)).type.toBe<{ id: number }[]>()
       expect(drop(1, input)).type.toBe<{ id: number }[]>()
     }
 
     // returns a string for a string
-    expect(drop("abc")).type.toBe<string>()
     expect(drop(2, "abc")).type.toBe<string>()
 
     {
@@ -38,7 +35,6 @@ describe("drop", () => {
   test("drop - readonly input", () => {
     const input: readonly number[] = [1, 2, 3]
 
-    expect(drop(input)).type.toBe<number[]>()
     expect(drop(1, input)).type.toBe<number[]>()
     expect(drop(1)(input)).type.toBe<number[]>()
   })
@@ -70,11 +66,8 @@ describe("drop", () => {
     }
 
     {
-      // TypeScript reads a bare `drop` from its last signature, where `S` is
-      // any sequence, so the kind is lost. Write `drop(1)` to keep it
       const rows = [[1, 2], [3]]
 
-      expect(map(drop, rows)).type.toBe<(string | unknown[])[]>()
       expect(map(drop(1), rows)).type.toBe<number[][]>()
     }
   })
@@ -88,5 +81,8 @@ describe("drop", () => {
 
     // @ts-expect-error ... type 'string' is not assignable to ... type 'number'
     drop("2", [1, 2, 3])
+
+    // @ts-expect-error 'number[]' is not assignable to parameter of type 'number'
+    drop([1, 2, 3])
   })
 })

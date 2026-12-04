@@ -10,10 +10,6 @@ type TakeLastFn = {
   // S is deferred to the call site of the returned function because a bare
   // number argument carries no type information to infer S from.
   (count: number): <S extends Sequence>(input: S) => Cut<S>
-
-  // Input-only shorthand: take 1 item from the end. Last, so
-  // `map(takeLast, inputs)` picks it
-  <S extends Sequence>(input: S): Cut<S>
 }
 
 const _takeLast = (count: number, input: unknown): string | unknown[] => {
@@ -27,8 +23,7 @@ const _takeLast = (count: number, input: unknown): string | unknown[] => {
 }
 
 /**
- * Take items from the end of a string or an array. When called with only a
- * string or an array, takes the last item (count defaults to 1).
+ * Take items from the end of a string or an array.
  *
  * `takeLast` returns a string for a string, and an array for an array. An item
  * of a string is a UTF-16 code unit, as with `.length` and `.slice`, so
@@ -42,12 +37,6 @@ const _takeLast = (count: number, input: unknown): string | unknown[] => {
  * @returns {string|Array} New string or array with the last `count` items
  *
  * @example
- * takeLast([1, 2, 3])
- * // => [3]
- *
- * takeLast("abc")
- * // => "c"
- *
  * takeLast(2, [1, 2, 3])
  * // => [2, 3]
  *
@@ -57,7 +46,14 @@ const _takeLast = (count: number, input: unknown): string | unknown[] => {
  * takeLast(2)([1, 2, 3])
  * // => [2, 3]
  *
- * pipe(takeLast(2), map(read("id")))([{ id: 1 }, { id: 2 }, { id: 3 }])
+ * type ToLastTwoIds = (input: { id: number }[]) => number[]
+ *
+ * const toLastTwoIds: ToLastTwoIds = pipe(
+ *   takeLast(2),
+ *   map(read("id"))
+ * )
+ *
+ * toLastTwoIds([{ id: 1 }, { id: 2 }, { id: 3 }])
  * // => [2, 3]
  *
  * pipe(join(" "), takeLast(7))(["@throws", "{Error}"])
@@ -71,16 +67,6 @@ const _takeLast = (count: number, input: unknown): string | unknown[] => {
  * @see {@link slice} to cut between two indices
  */
 const takeLast = ((...params: unknown[]) => {
-  // @signature (input)
-  // A string is the input only when alone. Before an input it is a wrong
-  // `count`, eg. takeLast("2", [1, 2, 3])
-  if (
-    Array.isArray(params[0]) ||
-    (typeof params[0] === "string" && params.length === 1)
-  ) {
-    return _takeLast(1, params[0])
-  }
-
   const count = params[0]
 
   if (typeof count !== "number") {

@@ -10,19 +10,16 @@ describe("take", () => {
     {
       const input = [1, 2, 3]
 
-      expect(take(input)).type.toBe<number[]>()
       expect(take(2, input)).type.toBe<number[]>()
     }
 
     {
       const input = [{ id: 1 }, { id: 2 }]
 
-      expect(take(input)).type.toBe<{ id: number }[]>()
       expect(take(1, input)).type.toBe<{ id: number }[]>()
     }
 
     // returns a string for a string
-    expect(take("abc")).type.toBe<string>()
     expect(take(2, "abc")).type.toBe<string>()
 
     {
@@ -36,7 +33,6 @@ describe("take", () => {
   test("take - readonly input", () => {
     const input: readonly number[] = [1, 2, 3]
 
-    expect(take(input)).type.toBe<number[]>()
     expect(take(1, input)).type.toBe<number[]>()
     expect(take(1)(input)).type.toBe<number[]>()
   })
@@ -67,11 +63,8 @@ describe("take", () => {
     }
 
     {
-      // TypeScript reads a bare `take` from its last signature, where `S` is
-      // any sequence, so the kind is lost. Write `take(1)` to keep it
       const rows = [[1, 2], [3]]
 
-      expect(map(take, rows)).type.toBe<(string | unknown[])[]>()
       expect(map(take(1), rows)).type.toBe<number[][]>()
     }
   })
@@ -85,5 +78,8 @@ describe("take", () => {
 
     // @ts-expect-error ... type 'string' is not assignable to ... type 'number'
     take("2", [1, 2, 3])
+
+    // @ts-expect-error 'number[]' is not assignable to parameter of type 'number'
+    take([1, 2, 3])
   })
 })

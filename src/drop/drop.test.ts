@@ -7,12 +7,6 @@ import { pipe } from "../pipe/pipe.js"
 
 test("drop - uncurried", t => {
   t.deepEqual(
-    drop([1, 2, 3]),
-    [2, 3],
-    "given [an array] should [drop the first element by default]"
-  )
-
-  t.deepEqual(
     drop(2, [1, 2, 3]),
     [3],
     "given [count of 2 and a 3-element array, uncurried] should [return the last element only]"
@@ -27,12 +21,6 @@ test("drop - uncurried", t => {
       "given [any call] should [return a new array (immutable)]"
     )
   }
-
-  t.equal(
-    drop("abc"),
-    "bc",
-    "given [a string] should [drop the first code unit by default]"
-  )
 
   t.equal(
     drop(1, "abc"),
@@ -103,18 +91,18 @@ test("drop - curried", t => {
   )
 
   t.deepEqual(
-    map(drop, [
+    map(drop(1), [
       [1, 2],
       [3, 4],
     ]),
     [[2], [4]],
-    "given [drop as a map step] should [drop the first item of each array]"
+    "given [drop(1) as a map step] should [drop the first item of each array]"
   )
 
   t.deepEqual(
-    map(drop, ["ab", "cd"]),
+    map(drop(1), ["ab", "cd"]),
     ["b", "d"],
-    "given [drop as a map step and strings] should [drop the first code unit of each string]"
+    "given [drop(1) as a map step and strings] should [drop the first code unit of each string]"
   )
 
   // In a pipe
@@ -165,6 +153,15 @@ test("drop - invalid input", t => {
     },
     /expected 'input' to be 'String' or 'Array', got 'Number'/,
     "given [a number as input, curried] should [throw TypeError]"
+  )
+
+  t.throws(
+    () => {
+      // @ts-expect-error ... 'number[]' is not assignable to parameter of type 'number'
+      drop([1, 2, 3])
+    },
+    /@asd14\/m\/drop: expected 'count' to be 'Number', got 'Array'/,
+    "given [the input alone] should [throw, use first for one item]"
   )
 
   t.end()
