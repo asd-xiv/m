@@ -29,4 +29,11 @@ type Matcher<T extends PlainObject> = {
   [key: `!${string}`]: unknown
 }
 
-export type { KeyMatcher, Matcher }
+/**
+ * The keys an item needs to match a matcher: its keys without the `!` ones.
+ */
+type MatcherShape<M> = {
+  [K in keyof M as K extends `!${string}` ? never : K]: M[K]
+}
+
+export type { KeyMatcher, Matcher, MatcherShape }

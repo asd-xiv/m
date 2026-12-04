@@ -1,5 +1,5 @@
 import type { PlainObject } from "../../../types/object.js"
-import type { Matcher } from "../../../types/object.matcher.js"
+import type { Matcher, MatcherShape } from "../../../types/object.matcher.js"
 import type {
   AnyEvolver,
   Evolved,
@@ -20,7 +20,7 @@ type EvolveWithFn = {
   <M extends PlainObject, P extends AnyEvolver>(
     match: Matcher<M>,
     patcher: P
-  ): <T extends M>(input: readonly T[]) => (T | Evolved<T, P>)[]
+  ): <T extends MatcherShape<M>>(input: readonly T[]) => (T | Evolved<T, P>)[]
 }
 
 const _evolveWith = (
@@ -85,10 +85,14 @@ const _evolveWith = (
  * ])
  * // => [{ count: 4 }, { name: "foo", count: 1 }]
  *
- * pipe(
+ * type ToEvolvedCounts = (input: { id: number; count: number }[]) => number[]
+ *
+ * const toEvolvedCounts: ToEvolvedCounts = pipe(
  *   evolveWith({ id: 1 }, { count: x => x + 1 }),
  *   map(read("count"))
- * )([{ id: 1, count: 0 }, { id: 2, count: 0 }])
+ * )
+ *
+ * toEvolvedCounts([{ id: 1, count: 0 }, { id: 2, count: 0 }])
  * // => [1, 0]
  *
  * @name evolveWith

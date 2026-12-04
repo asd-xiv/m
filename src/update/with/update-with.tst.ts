@@ -76,6 +76,17 @@ describe("updateWith", () => {
     ).type.toBe<{ id: number; count: number }[]>()
   })
 
+  test("updateWith - negation key", () => {
+    type Todo = { id: number; done: boolean; title: string }
+
+    const todos: Todo[] = []
+
+    // A negation key is not a key the input needs
+    expect(updateWith({ "!done": true }, { title: "x" })(todos)).type.toBe<
+      Todo[]
+    >()
+  })
+
   test("updateWith - invalid input", () => {
     const input = [{ id: 1 }, { id: 2 }]
 

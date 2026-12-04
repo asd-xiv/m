@@ -39,6 +39,17 @@ describe("evolveWith", () => {
     ).type.toBe<{ id: number; count: number }[]>()
   })
 
+  test("evolveWith - negation key", () => {
+    type Todo = { id: number; done: boolean }
+
+    const todos: Todo[] = []
+
+    // A negation key is not a key the input needs
+    expect(
+      evolveWith({ "!done": true }, { id: (id: number) => String(id) })(todos)
+    ).type.toBe<(Todo | { id: string; done: boolean })[]>()
+  })
+
   test("evolveWith - invalid input", () => {
     const input = [{ id: 1 }, { id: 2 }]
 

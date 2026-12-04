@@ -1,5 +1,5 @@
 import type { PlainObject } from "../../../types/object.js"
-import type { Matcher } from "../../../types/object.matcher.js"
+import type { Matcher, MatcherShape } from "../../../types/object.matcher.js"
 import type { AnyPatcher, Patcher } from "../../../types/object.patcher.js"
 import { type } from "../../type/type.js"
 import { _buildMatch } from "../../utils/build-match.js"
@@ -15,7 +15,7 @@ type UpdateWithFn = {
   <T extends PlainObject>(
     match: Matcher<T>,
     patcher: AnyPatcher
-  ): <U extends T>(input: readonly U[]) => U[]
+  ): <U extends MatcherShape<T>>(input: readonly U[]) => U[]
 }
 
 const _updateWith = (
@@ -80,10 +80,14 @@ const _updateWith = (
  * ])
  * // => [{ active: false, count: 4 }, { active: true, count: 1 }]
  *
- * pipe(
+ * type ToUpdatedCounts = (input: { id: number; count: number }[]) => number[]
+ *
+ * const toUpdatedCounts: ToUpdatedCounts = pipe(
  *   updateWith({ id: 1 }, { count: x => x + 1 }),
  *   map(read("count"))
- * )([{ id: 1, count: 0 }, { id: 2, count: 0 }])
+ * )
+ *
+ * toUpdatedCounts([{ id: 1, count: 0 }, { id: 2, count: 0 }])
  * // => [1, 0]
  *
  * @name updateWith
