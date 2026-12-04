@@ -1,17 +1,22 @@
+import type { LastItem, Sequence } from "../../types/array.js"
+
 import { type } from "../type/type.js"
 
-type LastFn = {
-  <T>(input: readonly T[]): T | undefined
-  (input: string): string | undefined
-}
+// One generic signature, no overloads: TypeScript types a function passed as a
+// value from its one signature, eg. the `last` of
+// `map([split("/"), last], paths)`. Of overloads it reads only the last
+type LastFn = <S extends Sequence>(input: S) => LastItem<S>
 
 /**
- * Get the last element of an array or the last character of a string.
+ * Get the last item of a string or an array.
+ *
+ * An item of a string is a UTF-16 code unit, as with `.length` and `.slice`. A
+ * tuple that ends with an item, eg. `[...string[], number]`, is never empty, so
+ * TypeScript types its last item without `undefined`.
  *
  * @param {readonly T[] | string} input - The source sequence
  *
- * @returns {T | string | undefined} The last element/character or undefined
- * if empty
+ * @returns {T | string | undefined} The last item or undefined if empty
  *
  * @example
  * last([1, 2, 3])
@@ -29,11 +34,16 @@ type LastFn = {
  *   last
  * )(items)
  *
+ * // In an array of steps - get the file name of each path
+ * map([split("/"), last], ["src/first/first.ts", "README.md"])
+ * // => ["first.ts", "README.md"]
+ *
  * @name last
  * @tag Array
  * @alias tail
  *
- * @see {@link first}
+ * @see {@link first} to get the first item
+ * @see {@link takeLast} to take the last items, as a string or an array
  */
 const last = ((input: unknown) => {
   if (!Array.isArray(input) && typeof input !== "string") {

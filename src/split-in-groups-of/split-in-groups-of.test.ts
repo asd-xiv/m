@@ -1,6 +1,9 @@
 import test from "tape"
 
 import { splitInGroupsOf } from "./split-in-groups-of.js"
+import { join } from "../join/join.js"
+import { pipe } from "../pipe/pipe.js"
+import { trim } from "../trim/trim.js"
 
 test("splitInGroupsOf - uncurried", t => {
   t.deepEqual(
@@ -50,6 +53,24 @@ test("splitInGroupsOf - uncurried", t => {
     )
   }
 
+  t.deepEqual(
+    splitInGroupsOf(2, "abcde"),
+    ["ab", "cd", "e"],
+    "given [size 2, 5-unit string] should [return 2 strings of 2 code units and a string of 1]"
+  )
+
+  t.deepEqual(
+    splitInGroupsOf(10, "abc"),
+    ["abc"],
+    "given [size larger than string length] should [return single group with the whole string]"
+  )
+
+  t.deepEqual(
+    splitInGroupsOf(2, ""),
+    [],
+    "given [empty string] should [return empty array]"
+  )
+
   t.end()
 })
 
@@ -67,6 +88,19 @@ test("splitInGroupsOf - curried", t => {
     splitInGroupsOf(3)([1, 2, 3, 4]),
     [[1, 2, 3], [4]],
     "given [size 3, curried, 4-element array] should [return group of 3 and group of 1]"
+  )
+
+  t.deepEqual(
+    splitInGroupsOf(2)("abcde"),
+    ["ab", "cd", "e"],
+    "given [size 2, curried, 5-unit string] should [return 2 strings of 2 code units and a string of 1]"
+  )
+
+  // In a pipe
+  t.equal(
+    pipe(trim, splitInGroupsOf(4), join(" "))(" 4242424242424242 "),
+    "4242 4242 4242 4242",
+    "given [splitInGroupsOf after trim, in a pipe] should [split the trimmed string]"
   )
 
   t.end()
@@ -102,11 +136,20 @@ test("splitInGroupsOf - invalid input", t => {
 
   t.throws(
     () => {
-      // @ts-expect-error -- testing runtime validation
-      splitInGroupsOf(2, "not-array")
+      // @ts-expect-error ... type 'number' is not assignable to ... type 'Sequence'
+      splitInGroupsOf(2, 42)
     },
-    /expected 'input' to be 'Array', got 'String'/,
-    "given [non-array input] should [throw TypeError]"
+    /expected 'input' to be 'String' or 'Array', got 'Number'/,
+    "given [a number as input] should [throw TypeError]"
+  )
+
+  t.throws(
+    () => {
+      // @ts-expect-error ... type 'number' is not assignable to ... type 'Sequence'
+      splitInGroupsOf(2)(42)
+    },
+    /expected 'input' to be 'String' or 'Array', got 'Number'/,
+    "given [a number as input, curried] should [throw TypeError]"
   )
 
   t.end()

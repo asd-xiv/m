@@ -1,6 +1,9 @@
 import test from "tape"
 
 import { drop } from "./drop.js"
+import { join } from "../join/join.js"
+import { map } from "../map/map.js"
+import { pipe } from "../pipe/pipe.js"
 
 test("drop - uncurried", t => {
   t.deepEqual(
@@ -24,6 +27,30 @@ test("drop - uncurried", t => {
       "given [any call] should [return a new array (immutable)]"
     )
   }
+
+  t.equal(
+    drop("abc"),
+    "bc",
+    "given [a string] should [drop the first code unit by default]"
+  )
+
+  t.equal(
+    drop(1, "abc"),
+    "bc",
+    "given [count of 1 and a string, uncurried] should [return all but the first code unit]"
+  )
+
+  t.equal(
+    drop(2, "abc"),
+    "c",
+    "given [count of 2 and a string, uncurried] should [return the last code unit only]"
+  )
+
+  t.equal(
+    drop(0, "abc"),
+    "abc",
+    "given [count of 0 and a string] should [return the whole string]"
+  )
 
   t.end()
 })
@@ -63,6 +90,40 @@ test("drop - curried", t => {
     )
   }
 
+  t.equal(
+    drop(2)("abc"),
+    "c",
+    "given [count of 2 and a string, curried] should [return the last code unit only]"
+  )
+
+  t.equal(
+    drop(5)("abc"),
+    "",
+    "given [count greater than string length] should [return an empty string]"
+  )
+
+  t.deepEqual(
+    map(drop, [
+      [1, 2],
+      [3, 4],
+    ]),
+    [[2], [4]],
+    "given [drop as a map step] should [drop the first item of each array]"
+  )
+
+  t.deepEqual(
+    map(drop, ["ab", "cd"]),
+    ["b", "d"],
+    "given [drop as a map step and strings] should [drop the first code unit of each string]"
+  )
+
+  // In a pipe
+  t.equal(
+    pipe(join(" "), drop(8))(["@throws", "{Error}"]),
+    "{Error}",
+    "given [drop after join, in a pipe] should [drop from the joined string]"
+  )
+
   t.end()
 })
 
@@ -90,20 +151,20 @@ test("drop - invalid input", t => {
 
   t.throws(
     () => {
-      // @ts-expect-error -- testing runtime validation
-      drop(1, "not-an-array")
+      // @ts-expect-error ... type 'number' is not assignable to ... type 'Sequence'
+      drop(1, 42)
     },
-    /expected 'input' to be 'Array', got 'String'/,
-    "given [a string as input] should [throw TypeError]"
+    /expected 'input' to be 'String' or 'Array', got 'Number'/,
+    "given [a number as input] should [throw TypeError]"
   )
 
   t.throws(
     () => {
-      // @ts-expect-error -- testing runtime validation
-      drop(1)("not-an-array")
+      // @ts-expect-error ... type 'number' is not assignable to ... type 'Sequence'
+      drop(1)(42)
     },
-    /expected 'input' to be 'Array', got 'String'/,
-    "given [a string as input, curried] should [throw TypeError]"
+    /expected 'input' to be 'String' or 'Array', got 'Number'/,
+    "given [a number as input, curried] should [throw TypeError]"
   )
 
   t.end()

@@ -1,6 +1,9 @@
 import test from "tape"
 
 import { takeLast } from "./take-last.js"
+import { join } from "../../join/join.js"
+import { map } from "../../map/map.js"
+import { pipe } from "../../pipe/pipe.js"
 
 test("takeLast - uncurried", t => {
   t.deepEqual(
@@ -30,6 +33,24 @@ test("takeLast - uncurried", t => {
       "given [any call] should [return a new array (immutable)]"
     )
   }
+
+  t.equal(
+    takeLast("abc"),
+    "c",
+    "given [a string] should [take the last code unit by default]"
+  )
+
+  t.equal(
+    takeLast(2, "abc"),
+    "bc",
+    "given [count of 2 and a string, uncurried] should [return the last two code units]"
+  )
+
+  t.equal(
+    takeLast(0, "abc"),
+    "",
+    "given [count of 0 and a string] should [return an empty string]"
+  )
 
   t.end()
 })
@@ -69,6 +90,40 @@ test("takeLast - curried", t => {
     )
   }
 
+  t.equal(
+    takeLast(2)("abc"),
+    "bc",
+    "given [count of 2 and a string, curried] should [return the last two code units]"
+  )
+
+  t.equal(
+    takeLast(5)("abc"),
+    "abc",
+    "given [count greater than string length] should [return the whole string]"
+  )
+
+  t.deepEqual(
+    map(takeLast, [
+      [1, 2],
+      [3, 4],
+    ]),
+    [[2], [4]],
+    "given [takeLast as a map step] should [take the last item of each array]"
+  )
+
+  t.deepEqual(
+    map(takeLast, ["ab", "cd"]),
+    ["b", "d"],
+    "given [takeLast as a map step and strings] should [take the last code unit of each string]"
+  )
+
+  // In a pipe
+  t.equal(
+    pipe(join(" "), takeLast(7))(["@throws", "{Error}"]),
+    "{Error}",
+    "given [takeLast after join, in a pipe] should [take from the joined string]"
+  )
+
   t.end()
 })
 
@@ -96,20 +151,20 @@ test("takeLast - invalid input", t => {
 
   t.throws(
     () => {
-      // @ts-expect-error -- testing runtime validation
-      takeLast(1, "not-an-array")
+      // @ts-expect-error ... type 'number' is not assignable to ... type 'Sequence'
+      takeLast(1, 42)
     },
-    /expected 'input' to be 'Array', got 'String'/,
-    "given [a string as input] should [throw TypeError]"
+    /expected 'input' to be 'String' or 'Array', got 'Number'/,
+    "given [a number as input] should [throw TypeError]"
   )
 
   t.throws(
     () => {
-      // @ts-expect-error -- testing runtime validation
-      takeLast(1)("not-an-array")
+      // @ts-expect-error ... type 'number' is not assignable to ... type 'Sequence'
+      takeLast(1)(42)
     },
-    /expected 'input' to be 'Array', got 'String'/,
-    "given [a string as input, curried] should [throw TypeError]"
+    /expected 'input' to be 'String' or 'Array', got 'Number'/,
+    "given [a number as input, curried] should [throw TypeError]"
   )
 
   t.end()
