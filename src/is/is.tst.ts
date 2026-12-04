@@ -3,7 +3,6 @@ import { expect, test, describe } from "tstyche"
 import {
   isSomething,
   isNothing,
-  isNil,
   isTrue,
   isFalse,
   isPlainObject,
@@ -89,10 +88,6 @@ describe("isNothing", () => {
         expect(isActive).type.toBe<undefined>()
       }
     }
-  })
-
-  test("isNothing - aliases", () => {
-    expect(isNil).type.toBe<typeof isNothing>()
   })
 })
 

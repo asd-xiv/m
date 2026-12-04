@@ -3,7 +3,6 @@ import test from "tape"
 import {
   isSomething,
   isNothing,
-  isNil,
   isTrue,
   isFalse,
   isPlainObject,
@@ -36,18 +35,6 @@ test("isNothing - uncurried", t => {
   t.equal(isNothing(null), true, "given [null] should [return true]")
   t.equal(isNothing(undefined), true, "given [undefined] should [return true]")
   t.equal(isNothing(Number.NaN), true, "given [NaN] should [return true]")
-
-  t.end()
-})
-
-test("isNothing - aliases", t => {
-  t.equal(
-    isNil,
-    isNothing,
-    "given [isNil] should [be the same function as isNothing]"
-  )
-  t.equal(isNil(null), true, "given [isNil with null] should [return true]")
-  t.equal(isNil(0), false, "given [isNil with 0] should [return false]")
 
   t.end()
 })

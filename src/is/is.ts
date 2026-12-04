@@ -36,7 +36,6 @@ const isSomething = <T>(input: T): input is Exclude<T, null | undefined> =>
  *
  * @name isNothing
  * @tag Type guard
- * @alias isNil
  */
 const isNothing = <T>(input: T): input is T & (null | undefined) =>
   input === null || input === undefined || Number.isNaN(input)
@@ -201,7 +200,6 @@ const isFunction = (
 export {
   isSomething,
   isNothing,
-  isNothing as isNil,
   isTrue,
   isFalse,
   isPlainObject,
