@@ -12,7 +12,8 @@ The reader should walk away knowing:
 
 A pipe array is not a function: it works only where an m function takes it. To
 name a chain and reuse it elsewhere, eg. in `Array.prototype.filter`, write
-`pipe(...)`.
+`pipe(...)`. When its first step is generic, declare its function type, eg.
+`const findTitle: FindTitle = pipe(read("title"), trim)`.
 
 ## Full example
 
@@ -95,6 +96,35 @@ The types carry the rule once: `KeyMorphism` and `KeyMatcher` exclude
 The first function of a pipe array gets only the item, even where the slot
 passes more, eg. `mapIndexed`'s `(item, index, array)` or a patcher's
 `(currentValue, source)`. To read the index, write a function, not an array.
+
+### A generic step needs a fixed input type after it
+
+TypeScript infers the whole array as one argument, in one pass. It binds the
+first step to the input, but it cannot carry the output of a generic step, eg.
+`read("title")` or `flatten(1)`, into the next step. A step with a fixed input
+type gives it that type:
+
+```ts
+// Good — inc takes a number
+map([read("id"), inc, toString], todos)
+
+// Bad — `title` is `unknown` after the generic read("title")
+filter([read("title"), title => title.length > 3], todos)
+
+// Good — the lambda names its input
+filter([read("title"), (title: string) => title.length > 3], todos)
+
+// Bad — two generic steps in a row
+map([read("tags"), flatten(1)], todos)
+
+// Good — a pipe with a declared function type, whose steps TypeScript types
+// from left to right
+type FindTags = (todo: Todo) => string[]
+
+const findTags: FindTags = pipe(read("tags"), flatten(1))
+
+map(findTags, todos)
+```
 
 ### Show a pipe array in the type tests
 
