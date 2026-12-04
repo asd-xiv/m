@@ -56,7 +56,6 @@ test("isEqual - curried", t => {
   )
 
   t.equal(
-    // @ts-expect-error -- intentionally testing cross-type comparison at runtime
     isEqual("2")(2),
     false,
     "given [a string and a number with same value] should [return false]"

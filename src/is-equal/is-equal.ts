@@ -1,6 +1,10 @@
 type IsEqualFn = {
   <T>(a: T, b: T): boolean
-  <T>(a: T): (b: T) => boolean
+
+  // Curried: T comes from where the predicate is used, eg. the key of a
+  // matcher, not from `a`. `isEqual(7)` then takes `number | undefined` on an
+  // optional key, and `a` is checked against T
+  <T>(a: NoInfer<T>): (b: T) => boolean
 }
 
 const _isEqual = (a: unknown, b: unknown): boolean =>
@@ -10,6 +14,10 @@ const _isEqual = (a: unknown, b: unknown): boolean =>
  * Check if two values are equal with SameValueZero, as
  * `Array.prototype.includes`: `===`, except that `NaN` equals `NaN`. An array
  * or an object equals only itself.
+ *
+ * Curried, the predicate takes its type from where it is used, eg. an optional
+ * key of a matcher, and checks `a` against it. With no type to take, it takes
+ * any value.
  *
  * @param {unknown} a - First value
  * @param {unknown} b - Second value
@@ -28,6 +36,13 @@ const _isEqual = (a: unknown, b: unknown): boolean =>
  *
  * isEqual([1])([1])
  * // => false
+ *
+ * type Todo = { id: number; ownerId?: number }
+ *
+ * const todos: Todo[] = [{ id: 1 }, { id: 2, ownerId: 7 }]
+ *
+ * filterWith({ ownerId: not(isEqual(7)) }, todos)
+ * // => [{ id: 1 }]
  *
  * @name isEqual
  * @tag Any value
