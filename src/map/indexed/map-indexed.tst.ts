@@ -15,6 +15,17 @@ describe("mapIndexed", () => {
     ).type.toBe<number[]>()
   })
 
+  test("mapIndexed - pipe of 10 functions", () => {
+    const pick = (item: { id: number }) => item.id
+    const inc = (value: number) => value + 1
+    const toText = (value: number) => String(value)
+    const items: { id: number }[] = [{ id: 1 }]
+
+    expect(
+      mapIndexed([pick, inc, inc, inc, inc, inc, inc, inc, inc, toText], items)
+    ).type.toBe<string[]>()
+  })
+
   test("mapIndexed - curried", () => {
     const addIndex = (x: number, i: number) => x + i
 

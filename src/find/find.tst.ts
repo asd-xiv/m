@@ -48,6 +48,17 @@ describe("find", () => {
     }
   })
 
+  test("find - pipe of 10 functions", () => {
+    const pick = (item: { id: number }) => item.id
+    const inc = (value: number) => value + 1
+    const isPositive = (value: number) => value > 0
+    const items: { id: number }[] = [{ id: 1 }]
+
+    expect(
+      find([pick, inc, inc, inc, inc, inc, inc, inc, inc, isPositive], items)
+    ).type.toBe<{ id: number } | undefined>()
+  })
+
   test("find - curried", () => {
     {
       const input = [1, 2, 3]

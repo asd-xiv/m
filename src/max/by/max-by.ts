@@ -4,6 +4,12 @@ import type {
   PipeMorphisms2,
   PipeMorphisms3,
   PipeMorphisms4,
+  PipeMorphisms5,
+  PipeMorphisms6,
+  PipeMorphisms7,
+  PipeMorphisms8,
+  PipeMorphisms9,
+  PipeMorphisms10,
 } from "../../pipe/pipe.js"
 
 import { type } from "../../type/type.js"
@@ -11,6 +17,54 @@ import { _toFunction } from "../../utils/to-function.js"
 
 type MaxByFn = {
   // Morphism pipe overloads (most specific first, least common)
+  <T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+    fns: PipeMorphisms10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, number>,
+    input: readonly T1[]
+  ): T1 | undefined
+  <T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+    fns: PipeMorphisms10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, number>
+  ): (input: readonly T1[]) => T1 | undefined
+
+  <T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+    fns: PipeMorphisms9<T1, T2, T3, T4, T5, T6, T7, T8, T9, number>,
+    input: readonly T1[]
+  ): T1 | undefined
+  <T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+    fns: PipeMorphisms9<T1, T2, T3, T4, T5, T6, T7, T8, T9, number>
+  ): (input: readonly T1[]) => T1 | undefined
+
+  <T1, T2, T3, T4, T5, T6, T7, T8>(
+    fns: PipeMorphisms8<T1, T2, T3, T4, T5, T6, T7, T8, number>,
+    input: readonly T1[]
+  ): T1 | undefined
+  <T1, T2, T3, T4, T5, T6, T7, T8>(
+    fns: PipeMorphisms8<T1, T2, T3, T4, T5, T6, T7, T8, number>
+  ): (input: readonly T1[]) => T1 | undefined
+
+  <T1, T2, T3, T4, T5, T6, T7>(
+    fns: PipeMorphisms7<T1, T2, T3, T4, T5, T6, T7, number>,
+    input: readonly T1[]
+  ): T1 | undefined
+  <T1, T2, T3, T4, T5, T6, T7>(
+    fns: PipeMorphisms7<T1, T2, T3, T4, T5, T6, T7, number>
+  ): (input: readonly T1[]) => T1 | undefined
+
+  <T1, T2, T3, T4, T5, T6>(
+    fns: PipeMorphisms6<T1, T2, T3, T4, T5, T6, number>,
+    input: readonly T1[]
+  ): T1 | undefined
+  <T1, T2, T3, T4, T5, T6>(
+    fns: PipeMorphisms6<T1, T2, T3, T4, T5, T6, number>
+  ): (input: readonly T1[]) => T1 | undefined
+
+  <T1, T2, T3, T4, T5>(
+    fns: PipeMorphisms5<T1, T2, T3, T4, T5, number>,
+    input: readonly T1[]
+  ): T1 | undefined
+  <T1, T2, T3, T4, T5>(
+    fns: PipeMorphisms5<T1, T2, T3, T4, T5, number>
+  ): (input: readonly T1[]) => T1 | undefined
+
   <T1, T2, T3, T4>(
     fns: PipeMorphisms4<T1, T2, T3, T4, number>,
     input: readonly T1[]

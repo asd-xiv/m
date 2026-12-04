@@ -48,6 +48,17 @@ describe("forEach", () => {
     }
   })
 
+  test("forEach - pipe of 10 functions", () => {
+    const pick = (item: { id: number }) => item.id
+    const inc = (value: number) => value + 1
+    const toText = (value: number) => String(value)
+    const items: { id: number }[] = [{ id: 1 }]
+
+    expect(
+      forEach([pick, inc, inc, inc, inc, inc, inc, inc, inc, toText], items)
+    ).type.toBe<void>()
+  })
+
   test("forEach - curried", () => {
     {
       const input = [1, 2, 3]

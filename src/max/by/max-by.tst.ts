@@ -33,6 +33,17 @@ describe("maxBy", () => {
     ).type.toBe<User | undefined>()
   })
 
+  test("maxBy - pipe of 10 functions", () => {
+    const pick = (item: { id: number }) => item.id
+    const inc = (value: number) => value + 1
+    const double = (value: number) => value * 2
+    const items: { id: number }[] = [{ id: 1 }]
+
+    expect(
+      maxBy([pick, inc, inc, inc, inc, inc, inc, inc, inc, double], items)
+    ).type.toBe<{ id: number } | undefined>()
+  })
+
   test("maxBy - curried", () => {
     const users: User[] = [{ id: 1, age: 30 }]
 

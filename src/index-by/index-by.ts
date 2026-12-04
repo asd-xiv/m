@@ -1,33 +1,115 @@
-import type { AnyMorphism, UnaryMorphism } from "../../types/function.js"
+import type { AnyMorphism } from "../../types/function.js"
+import type {
+  PipeMorphisms2,
+  PipeMorphisms3,
+  PipeMorphisms4,
+  PipeMorphisms5,
+  PipeMorphisms6,
+  PipeMorphisms7,
+  PipeMorphisms8,
+  PipeMorphisms9,
+  PipeMorphisms10,
+} from "../pipe/pipe.js"
 import { type } from "../type/type.js"
 import { _setOwn } from "../utils/set-own.js"
 import { _toFunction } from "../utils/to-function.js"
 
 type IndexByFn = {
-  // Pipe of 3 functions, the last one returns the key
-  <T1, T2, T3>(
-    fns: [
-      UnaryMorphism<T1, T2>,
-      UnaryMorphism<T2, T3>,
-      UnaryMorphism<T3, string | number>,
-    ],
+  // Pipe arrays, the last function returns the key
+  <T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+    fns: PipeMorphisms10<
+      T1,
+      T2,
+      T3,
+      T4,
+      T5,
+      T6,
+      T7,
+      T8,
+      T9,
+      T10,
+      string | number
+    >,
     input: readonly T1[]
   ): Record<string, T1>
-  <T1, T2, T3>(
-    fns: [
-      UnaryMorphism<T1, T2>,
-      UnaryMorphism<T2, T3>,
-      UnaryMorphism<T3, string | number>,
-    ]
+  <T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+    fns: PipeMorphisms10<
+      T1,
+      T2,
+      T3,
+      T4,
+      T5,
+      T6,
+      T7,
+      T8,
+      T9,
+      T10,
+      string | number
+    >
   ): (input: readonly T1[]) => Record<string, T1>
 
-  // Pipe of 2 functions, the last one returns the key
+  <T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+    fns: PipeMorphisms9<T1, T2, T3, T4, T5, T6, T7, T8, T9, string | number>,
+    input: readonly T1[]
+  ): Record<string, T1>
+  <T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+    fns: PipeMorphisms9<T1, T2, T3, T4, T5, T6, T7, T8, T9, string | number>
+  ): (input: readonly T1[]) => Record<string, T1>
+
+  <T1, T2, T3, T4, T5, T6, T7, T8>(
+    fns: PipeMorphisms8<T1, T2, T3, T4, T5, T6, T7, T8, string | number>,
+    input: readonly T1[]
+  ): Record<string, T1>
+  <T1, T2, T3, T4, T5, T6, T7, T8>(
+    fns: PipeMorphisms8<T1, T2, T3, T4, T5, T6, T7, T8, string | number>
+  ): (input: readonly T1[]) => Record<string, T1>
+
+  <T1, T2, T3, T4, T5, T6, T7>(
+    fns: PipeMorphisms7<T1, T2, T3, T4, T5, T6, T7, string | number>,
+    input: readonly T1[]
+  ): Record<string, T1>
+  <T1, T2, T3, T4, T5, T6, T7>(
+    fns: PipeMorphisms7<T1, T2, T3, T4, T5, T6, T7, string | number>
+  ): (input: readonly T1[]) => Record<string, T1>
+
+  <T1, T2, T3, T4, T5, T6>(
+    fns: PipeMorphisms6<T1, T2, T3, T4, T5, T6, string | number>,
+    input: readonly T1[]
+  ): Record<string, T1>
+  <T1, T2, T3, T4, T5, T6>(
+    fns: PipeMorphisms6<T1, T2, T3, T4, T5, T6, string | number>
+  ): (input: readonly T1[]) => Record<string, T1>
+
+  <T1, T2, T3, T4, T5>(
+    fns: PipeMorphisms5<T1, T2, T3, T4, T5, string | number>,
+    input: readonly T1[]
+  ): Record<string, T1>
+  <T1, T2, T3, T4, T5>(
+    fns: PipeMorphisms5<T1, T2, T3, T4, T5, string | number>
+  ): (input: readonly T1[]) => Record<string, T1>
+
+  <T1, T2, T3, T4>(
+    fns: PipeMorphisms4<T1, T2, T3, T4, string | number>,
+    input: readonly T1[]
+  ): Record<string, T1>
+  <T1, T2, T3, T4>(
+    fns: PipeMorphisms4<T1, T2, T3, T4, string | number>
+  ): (input: readonly T1[]) => Record<string, T1>
+
+  <T1, T2, T3>(
+    fns: PipeMorphisms3<T1, T2, T3, string | number>,
+    input: readonly T1[]
+  ): Record<string, T1>
+  <T1, T2, T3>(
+    fns: PipeMorphisms3<T1, T2, T3, string | number>
+  ): (input: readonly T1[]) => Record<string, T1>
+
   <T1, T2>(
-    fns: [UnaryMorphism<T1, T2>, UnaryMorphism<T2, string | number>],
+    fns: PipeMorphisms2<T1, T2, string | number>,
     input: readonly T1[]
   ): Record<string, T1>
   <T1, T2>(
-    fns: [UnaryMorphism<T1, T2>, UnaryMorphism<T2, string | number>]
+    fns: PipeMorphisms2<T1, T2, string | number>
   ): (input: readonly T1[]) => Record<string, T1>
 
   <T>(fn: (item: T) => string | number, input: readonly T[]): Record<string, T>

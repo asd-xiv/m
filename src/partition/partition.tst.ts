@@ -22,6 +22,20 @@ describe("partition", () => {
     }
   })
 
+  test("partition - pipe of 10 functions", () => {
+    const pick = (item: { id: number }) => item.id
+    const inc = (value: number) => value + 1
+    const isPositive = (value: number) => value > 0
+    const items: { id: number }[] = [{ id: 1 }]
+
+    expect(
+      partition(
+        [pick, inc, inc, inc, inc, inc, inc, inc, inc, isPositive],
+        items
+      )
+    ).type.toBe<[{ id: number }[], { id: number }[]]>()
+  })
+
   test("partition - curried", () => {
     expect(partition(isEven)([1, 2, 3])).type.toBe<[number[], number[]]>()
 
