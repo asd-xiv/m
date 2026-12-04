@@ -1,5 +1,4 @@
 import path from "node:path"
-import { nxConfig, nxDevConfig } from "@asd14/eslint-config/nx"
 import { tsConfig, devConfig, getIgnorePatterns } from "@asd14/eslint-config/ts"
 import asd14Plugin from "@asd14/eslint-plugin"
 
@@ -21,12 +20,10 @@ export default [
     ...tsConfig,
     plugins: {
       ...tsConfig.plugins,
-      ...nxConfig.plugins,
       "@asd14": asd14Plugin,
     },
     rules: {
       ...tsConfig.rules,
-      ...nxConfig.rules,
 
       // Enforce message pattern when throwing errors ... DX FTW!
       "@asd14/throw-argument-format": [
@@ -66,24 +63,14 @@ export default [
     ...devConfig,
     plugins: {
       ...tsConfig.plugins,
-      ...nxDevConfig.plugins,
       "@asd14": asd14Plugin,
     },
     rules: {
       ...tsConfig.rules,
       ...devConfig.rules,
-      ...nxDevConfig.rules,
 
       // `node:test` describe/test return promises that are handled by the test runner
       "@typescript-eslint/no-floating-promises": "off",
-    },
-  },
-  {
-    files: EXAMPLE_FILES,
-    rules: {
-      // An example imports m by its name, as a reader does. The rule crashes
-      // on a project that imports its own name
-      "@nx/enforce-module-boundaries": "off",
     },
   },
   {
