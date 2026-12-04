@@ -20,14 +20,6 @@ type FlattenLevel<
       : FlattenLevel<U, Level, [...Depth, unknown]>
     : T
 
-// The input each first argument flattens: a level an array, a separator an
-// object
-type FlattenInputFor<LevelOrSeparator> = LevelOrSeparator extends number
-  ? readonly unknown[]
-  : LevelOrSeparator extends string
-    ? PlainObject
-    : never
-
 // One argument: a level or a separator returns a pipe step, an array or an
 // object is the input
 type FlattenOne<First> = First extends number
@@ -40,29 +32,29 @@ type FlattenOne<First> = First extends number
         ? PlainObject
         : never
 
-// One signature per arity: overloads that differ only in the type of the first
-// argument would compete, and TypeScript 7 reports the error of the last one
-// only. Here the first argument decides what the input must be, read left to
-// right, as in the curried form
-type FlattenFn = {
-  <First extends number | string | readonly unknown[] | PlainObject>(
-    levelSeparatorOrInput: First
-  ): FlattenOne<First>
+// The arguments of each call form, one tuple per form
+type FlattenParams =
+  | readonly [
+      levelSeparatorOrInput: number | string | readonly unknown[] | PlainObject,
+    ]
+  | readonly [level: number, input: readonly unknown[]]
+  | readonly [separator: string, input: PlainObject]
 
-  <
-    LevelOrSeparator extends number | string,
-    I extends FlattenInputFor<LevelOrSeparator>,
-  >(
-    levelOrSeparator: LevelOrSeparator,
-    input: I
-  ): LevelOrSeparator extends number
-    ? I extends readonly (infer T)[]
-      ? FlattenLevel<T, LevelOrSeparator>[]
-      : never
-    : LevelOrSeparator extends string
+// What each call form returns
+type FlattenResult<Params> = Params extends readonly [infer First]
+  ? FlattenOne<First>
+  : Params extends readonly [infer Level extends number, readonly (infer T)[]]
+    ? FlattenLevel<T, Level>[]
+    : Params extends readonly [string, PlainObject]
       ? PlainObject
       : never
-}
+
+// One signature, not an overload per form: TypeScript types a function passed
+// as a value, eg. `map(flatten, rows)`, by its last overload, and cannot infer a
+// generic overload's type from there. It can infer one signature's
+type FlattenFn = <Params extends FlattenParams>(
+  ...params: Params
+) => FlattenResult<Params>
 
 // Pushes into `result`: a spread of a large child array into `push` would
 // overflow the call stack. `ancestors` holds the arrays above `input`: an
@@ -220,14 +212,20 @@ const _flattenKeys = (separator: string, input: unknown): unknown => {
  * flatten("__", { a: { b: 1 } })
  * // => { a__b: 1 }
  *
- * pipe(read("tags"), flatten(1))({
- *   tags: [[1], [2, [3]]]
- * })
+ * type Post = { tags: (number | number[])[][] }
+ * type ToFlatTags = (input: Post) => (number | number[])[]
+ *
+ * const toFlatTags: ToFlatTags = pipe(read("tags"), flatten(1))
+ *
+ * toFlatTags({ tags: [[1], [2, [3]]] })
  * // => [1, 2, [3]]
  *
- * pipe(read("meta"), flatten("/"))({
- *   meta: { a: { b: 1 } }
- * })
+ * type Page = { meta: { a: { b: number } } }
+ * type ToFlatMeta = (input: Page) => Record<string, unknown>
+ *
+ * const toFlatMeta: ToFlatMeta = pipe(read("meta"), flatten("/"))
+ *
+ * toFlatMeta({ meta: { a: { b: 1 } } })
  * // => { "a/b": 1 }
  *
  * flatten({ a: {}, b: { c: new Date(0) } })

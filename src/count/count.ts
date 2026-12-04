@@ -1,9 +1,7 @@
 import { type } from "../type/type.js"
 
-type CountFn = {
-  (input: readonly unknown[]): number
-  (input: string): number
-}
+// One signature, so a bare `count` types both kinds, eg. `map(count, inputs)`
+type CountFn = (input: readonly unknown[] | string) => number
 
 /**
  * Get the number of elements in an array or the number of characters in a

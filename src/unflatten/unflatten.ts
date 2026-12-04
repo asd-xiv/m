@@ -11,7 +11,8 @@ type UnflattenFn = {
   // Curried
   (separator: string): (input: PlainObject) => PlainObject
 
-  // Default separator
+  // Input only, with the default separator. Last, so `map(unflatten, inputs)`
+  // picks it
   (input: PlainObject): PlainObject
 }
 

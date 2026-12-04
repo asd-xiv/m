@@ -2,6 +2,7 @@ import { expect, test, describe } from "tstyche"
 
 import { unflatten } from "./unflatten.js"
 import type { PlainObject } from "../../types/object.js"
+import { map } from "../map/map.js"
 
 describe("unflatten", () => {
   test("unflatten - uncurried", () => {
@@ -21,5 +22,9 @@ describe("unflatten", () => {
 
     // @ts-expect-error No overload matches this call.
     unflatten(null)
+  })
+
+  test("unflatten - as a bare value", () => {
+    expect(map(unflatten, [{ "a.b": 1 }])).type.toBe<PlainObject[]>()
   })
 })

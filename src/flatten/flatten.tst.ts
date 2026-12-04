@@ -2,6 +2,9 @@ import { expect, test, describe } from "tstyche"
 
 import { flatten } from "./flatten.js"
 import type { PlainObject } from "../../types/object.js"
+import { map } from "../map/map.js"
+import { pipe } from "../pipe/pipe.js"
+import { read } from "../read/read.js"
 
 describe("flatten", () => {
   test("flatten - uncurried", () => {
@@ -40,9 +43,9 @@ describe("flatten", () => {
   })
 
   test("flatten - invalid input", () => {
-    // @ts-expect-error ... 'a' does not exist in type 'readonly unknown[]'
+    // @ts-expect-error Argument of type '[1, { a: number; }]' is not assignable to parameter of type 'FlattenParams'.
     flatten(1, { a: 1 })
-    // @ts-expect-error ... type '(number | number[])[]' is not assignable to ... type 'PlainObject'
+    // @ts-expect-error Argument of type '["/", (number | number[])[]]' is not assignable to parameter of type 'FlattenParams'.
     flatten("/", [1, [2]])
     {
       const user = { a: 1 }
@@ -59,7 +62,19 @@ describe("flatten", () => {
       // @ts-expect-error ... '{ a: number; }' ... 'readonly unknown[]'
       flatten(1)(user)
     }
-    // @ts-expect-error ... type '{ level: number; }' is not assignable to ... type 'string | number'
+    // @ts-expect-error Argument of type '[{ level: number; }, (number | number[])[]]' is not assignable to parameter of type 'FlattenParams'.
     flatten({ level: 1 }, [1, [2]])
+  })
+
+  test("flatten - as a bare value", () => {
+    type Todo = { tags: string[][] }
+    type FindTags = (todo: Todo) => string[]
+
+    expect(map(flatten, [[["a"]], [["b"]]])).type.toBe<string[][]>()
+
+    // The declared type gives the pipe its input, and the bare flatten its item
+    const findTags: FindTags = pipe(read("tags"), flatten)
+
+    expect(findTags).type.toBe<FindTags>()
   })
 })

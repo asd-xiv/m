@@ -12,20 +12,29 @@ type MergeAll<T extends readonly PlainObject[]> = T extends readonly [
     : Merge<Head, MergeAll<Rest>>
   : PlainObject
 
-type MergeFn = {
-  // Variadic 2+: merge(a, b), merge(a, b, c), etc.
-  <T extends [PlainObject, PlainObject, ...PlainObject[]]>(
-    ...objects: T
-  ): MergeAll<T>
+// The arguments of each call form, one tuple per form
+type MergeParams =
+  | readonly [objects: readonly PlainObject[]]
+  | readonly [first: PlainObject]
+  | readonly [PlainObject, PlainObject, ...PlainObject[]]
 
-  // Array: merge([a, b, c])
-  <T extends readonly PlainObject[]>(objects: T): MergeAll<T>
+// What each call form returns: a step for one object, else the merged objects
+type MergeResult<Params> = Params extends readonly [infer Only]
+  ? Only extends readonly PlainObject[]
+    ? MergeAll<Only>
+    : Only extends PlainObject
+      ? <B extends PlainObject>(second: B) => Merge<Only, B>
+      : never
+  : Params extends readonly PlainObject[]
+    ? MergeAll<Params>
+    : never
 
-  // Curried 1-arg: merge(defaults)(incoming) - must be last
-  <A extends PlainObject>(
-    first: A
-  ): <B extends PlainObject>(second: B) => Merge<A, B>
-}
+// One signature, not an overload per form: TypeScript types a function passed
+// as a value, eg. `map(merge, rows)`, by its last overload, and cannot infer a
+// generic overload's type from there. It can infer one signature's
+type MergeFn = <Params extends MergeParams>(
+  ...params: Params
+) => MergeResult<Params>
 
 const _merge = (objects: readonly PlainObject[]): PlainObject => {
   // One result, written key by key: a spread of the result for each object
@@ -69,10 +78,17 @@ const _merge = (objects: readonly PlainObject[]): PlainObject => {
  * // => { a: 2, b: 3 }
  *
  * // In a pipe - the incoming object wins over the defaults
- * pipe(
+ * type ToMergedOverrides = (input: { overrides: { port: number } }) => {
+ *   host: string
+ *   port: number
+ * }
+ *
+ * const toMergedOverrides: ToMergedOverrides = pipe(
  *   read("overrides"),
  *   merge({ host: "localhost", port: 3000 })
- * )({ overrides: { port: 8080 } })
+ * )
+ *
+ * toMergedOverrides({ overrides: { port: 8080 } })
  * // => { host: "localhost", port: 8080 }
  *
  * @name merge

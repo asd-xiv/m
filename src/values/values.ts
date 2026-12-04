@@ -1,10 +1,10 @@
 import { isPlainObject } from "../is/is.js"
 import { type } from "../type/type.js"
 
-type ValuesFn = {
-  <T>(input: readonly T[]): T[]
-  <T extends Record<string, unknown>>(input: T): T[keyof T][]
-}
+// One signature, so a bare `values` types both kinds, eg. `map(values, inputs)`
+type ValuesFn = <I extends readonly unknown[] | Record<string, unknown>>(
+  input: I
+) => I extends readonly (infer T)[] ? T[] : I[keyof I][]
 
 /**
  * Get list of own enumerable property values.
@@ -30,10 +30,11 @@ type ValuesFn = {
  * // throws "@asd14/m/values: expected 'input' to be 'Array' or 'Object', got 'Map'"
  *
  * // In a pipe - sum the values of an object
- * pipe(
- *   values,
- *   sum
- * )({ a: 1, b: 2, c: 3 })
+ * type ToTotal = (input: Record<string, number>) => number
+ *
+ * const toTotal: ToTotal = pipe(values, sum)
+ *
+ * toTotal({ a: 1, b: 2, c: 3 })
  * // => 6
  *
  * @name values

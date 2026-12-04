@@ -1,7 +1,10 @@
 import { type } from "../type/type.js"
 
 type SumFn = {
+  // Numbers as arguments
   (...params: number[]): number
+
+  // Input only, as an array. Last, so `map(sum, inputs)` picks it
   (params: readonly number[]): number
 }
 
@@ -20,7 +23,11 @@ type SumFn = {
  * sum([1, 2, 3, 4])
  * // => 10
  *
- * pipe(map(read("score")), sum)([{ score: 1 }, { score: 2 }])
+ * type ToTotalScore = (input: { score: number }[]) => number
+ *
+ * const toTotalScore: ToTotalScore = pipe(map(read("score")), sum)
+ *
+ * toTotalScore([{ score: 1 }, { score: 2 }])
  * // => 3
  *
  * @name sum

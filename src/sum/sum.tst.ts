@@ -1,6 +1,7 @@
 import { describe, expect, test } from "tstyche"
 
 import { sum } from "./sum.js"
+import { map } from "../map/map.js"
 
 describe("sum", () => {
   test("sum - uncurried", () => {
@@ -19,5 +20,9 @@ describe("sum", () => {
 
     // @ts-expect-error No overload matches this call.
     sum([1, "2"])
+  })
+
+  test("sum - as a bare value", () => {
+    expect(map(sum, [[1, 2], [3]])).type.toBe<number[]>()
   })
 })

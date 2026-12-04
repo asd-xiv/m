@@ -4,11 +4,26 @@ type SortDirection = "asc" | "desc"
 
 type Sortable = string | number | boolean
 
-type SortFn = {
-  <T extends Sortable>(input: readonly T[]): T[]
-  <T extends Sortable>(direction: SortDirection, input: readonly T[]): T[]
-  (direction: SortDirection): <T extends Sortable>(input: readonly T[]) => T[]
-}
+// The arguments of each call form, one tuple per form
+type SortParams =
+  | readonly [input: readonly Sortable[]]
+  | readonly [direction: SortDirection]
+  | readonly [direction: SortDirection, input: readonly Sortable[]]
+
+// What each call form returns: a step for a direction alone, else the sorted
+// input
+type SortResult<Params> = Params extends readonly [SortDirection]
+  ? <T extends Sortable>(input: readonly T[]) => T[]
+  : Params extends readonly [...unknown[], readonly (infer T)[]]
+    ? T[]
+    : never
+
+// One signature, not an overload per form: TypeScript types a function passed
+// as a value, eg. `map(sort, rows)`, by its last overload, and cannot infer a
+// generic overload's type from there. It can infer one signature's
+type SortFn = <Params extends SortParams>(
+  ...params: Params
+) => SortResult<Params>
 
 const _sort = (direction: string, input: readonly unknown[]): unknown[] => {
   if (!Array.isArray(input)) {
