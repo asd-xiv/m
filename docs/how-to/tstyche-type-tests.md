@@ -141,6 +141,8 @@ write("name")
 write("name", "bob", 42)
 ```
 
+Run the type tests on TypeScript 7 too: `npm run type-test -- --target next`.
+
 TypeScript 6 and 7 can word one error differently. Keep only the types both
 name, and write both messages, and what the reader should do, in a comment
 above:

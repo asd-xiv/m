@@ -190,6 +190,22 @@ TypeScript 7 reports the last one, so merge them into one signature:
 <I extends object, const P extends string | WritePath, V>(path: P, value: V, input: I): DeepWrite<I, ToArray<P>, V>
 ```
 
+Put the overload that returns a pipe step first. TypeScript types a failed call
+by the first overload with at least as many parameters as the call has
+arguments, so a wrong argument to a curried call then reports no second error on
+its result:
+
+```ts
+// Bad: `const isDone: IsDone = isEqual("dnoe")` also reports
+// `Type 'boolean' is not assignable to type 'IsDone'`
+<T>(a: T, b: T): boolean
+<T>(a: NoInfer<T>): (b: T) => boolean
+
+// Good: one error, on "dnoe"
+<T>(a: NoInfer<T>): (b: T) => boolean
+<T>(a: T, b: T): boolean
+```
+
 When the result depends on an argument's type, pick it with a conditional type,
 and end the cases with `never`.
 
