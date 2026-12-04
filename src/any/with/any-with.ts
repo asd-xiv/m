@@ -1,14 +1,33 @@
 import type { PlainObject } from "../../../types/object.js"
-import type { Matcher } from "../../../types/object.matcher.js"
+import type {
+  MatcherFor,
+  MatcherInput,
+  MatcherShape,
+} from "../../../types/object.matcher.js"
 
 import { type } from "../../type/type.js"
 import { _buildMatch } from "../../utils/build-match.js"
 import { any } from "../any.js"
 
-type AnyWithFn = {
-  <T extends PlainObject>(match: Matcher<T>, input: readonly T[]): boolean
-  <T extends PlainObject>(match: Matcher<T>): (input: readonly T[]) => boolean
-}
+// What a call returns: the result for the input, or a step without it. A step
+// whose item type nothing gives takes it from the input it gets later
+type AnyWithResult<T, M, Input> = Input extends readonly [
+  readonly PlainObject[],
+]
+  ? boolean
+  : [T] extends [never]
+    ? (input: readonly MatcherShape<M>[]) => boolean
+    : (input: readonly T[]) => boolean
+
+// One signature over a matcher and an optional input. The item type comes from
+// the input, from the type a declared pipe expects, or from a type argument
+type AnyWithFn = <
+  T extends PlainObject = never,
+  M extends PlainObject = T,
+  Input extends MatcherInput = readonly [],
+>(
+  ...params: readonly [match: MatcherFor<T, M, Input>, ...input: Input]
+) => AnyWithResult<T, M, Input>
 
 const _anyWith = (
   predicate: (input: unknown) => boolean,
@@ -48,10 +67,18 @@ const _anyWith = (
  * anyWith({ "!role": "user" }, [{ role: "user" }, { role: "admin" }])
  * // => true
  *
- * pipe(
- *   filterWith({ active: true }),
+ * type Account = { active: boolean; role: string }
+ * type HasActiveAdmin = (input: Account[]) => boolean
+ *
+ * const hasActiveAdmin: HasActiveAdmin = pipe(
+ *   filter(account => account.active),
  *   anyWith({ role: "admin" })
- * )([{ active: true, role: "admin" }, { active: false, role: "user" }])
+ * )
+ *
+ * hasActiveAdmin([
+ *   { active: true, role: "admin" },
+ *   { active: false, role: "user" }
+ * ])
  * // => true
  *
  * @name anyWith

@@ -35,7 +35,29 @@ describe("findWith", () => {
       findWith({
         id: isSomething,
       })(input)
-    ).type.toBe<{ id: unknown } | undefined>()
+    ).type.toBe<{ id: number } | undefined>()
+  })
+
+  test("findWith - as a declared step", () => {
+    type Todo = { id: number; done: boolean }
+    type FindDone = (todos: Todo[]) => Todo | undefined
+
+    // The declared type gives the step its item type, and the predicate its
+    // value type
+    const findDone: FindDone = findWith({
+      done: done => {
+        expect(done).type.toBe<boolean>()
+
+        return done
+      },
+    })
+
+    expect(findDone).type.toBe<FindDone>()
+
+    const useFindDone = (fn: FindDone) => fn
+
+    // @ts-expect-error Object literal may only specify known properties, and 'doen' does not exist in type 'Matcher<NoInfer<Todo>>'.
+    useFindDone(findWith({ doen: true }))
   })
 
   test("findWith - invalid input", () => {

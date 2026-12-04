@@ -1,18 +1,33 @@
-import type { Matcher } from "../../../../types/object.matcher.js"
+import type { PlainObject } from "../../../../types/object.js"
+import type {
+  MatcherFor,
+  MatcherInput,
+  MatcherShape,
+} from "../../../../types/object.matcher.js"
 
 import { type } from "../../../type/type.js"
 import { _buildMatch } from "../../../utils/build-match.js"
 import { findIndex } from "../find-index.js"
 
-type FindIndexWithFn = {
-  <T extends Record<string, unknown>>(
-    match: Matcher<T>,
-    input: readonly T[]
-  ): number
-  <T extends Record<string, unknown>>(
-    match: Matcher<T>
-  ): (input: readonly T[]) => number
-}
+// What a call returns: the result for the input, or a step without it. A step
+// whose item type nothing gives takes it from the input it gets later
+type FindIndexWithResult<T, M, Input> = Input extends readonly [
+  readonly PlainObject[],
+]
+  ? number
+  : [T] extends [never]
+    ? (input: readonly MatcherShape<M>[]) => number
+    : (input: readonly T[]) => number
+
+// One signature over a matcher and an optional input. The item type comes from
+// the input, from the type a declared pipe expects, or from a type argument
+type FindIndexWithFn = <
+  T extends PlainObject = never,
+  M extends PlainObject = T,
+  Input extends MatcherInput = readonly [],
+>(
+  ...params: readonly [match: MatcherFor<T, M, Input>, ...input: Input]
+) => FindIndexWithResult<T, M, Input>
 
 const _findIndexWith = (
   predicate: (input: unknown) => boolean,
@@ -53,10 +68,19 @@ const _findIndexWith = (
  * findIndexWith({ id: 99 }, [{ id: 1 }])
  * // => -1
  *
- * pipe(
- *   filterWith({ active: true }),
+ * type Item = { id: number; active: boolean }
+ * type ToIndexOfActiveThree = (input: Item[]) => number
+ *
+ * const toIndexOfActiveThree: ToIndexOfActiveThree = pipe(
+ *   filter(item => item.active),
  *   findIndexWith({ id: 3 })
- * )([{ id: 1, active: true }, { id: 2, active: false }, { id: 3, active: true }])
+ * )
+ *
+ * toIndexOfActiveThree([
+ *   { id: 1, active: true },
+ *   { id: 2, active: false },
+ *   { id: 3, active: true }
+ * ])
  * // => 1
  *
  * @name findIndexWith

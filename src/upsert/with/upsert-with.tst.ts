@@ -37,10 +37,28 @@ describe("upsertWith", () => {
     >()
   })
 
+  test("upsertWith - as a declared step", () => {
+    type Todo = { id: number; title: string; done: boolean }
+    type AddTodo = (todos: Todo[]) => Todo[]
+
+    // The declared type gives the step its item type
+    const addTodo: AddTodo = upsertWith(
+      { id: 3 },
+      { id: 3, title: "new", done: false }
+    )
+
+    expect(addTodo).type.toBe<AddTodo>()
+
+    const useAddTodo = (fn: AddTodo) => fn
+
+    // @ts-expect-error Property 'done' is missing in type '{ id: number; title: string; }' but required in type 'Todo'.
+    useAddTodo(upsertWith({ id: 3 }, { id: 3, title: "new" }))
+  })
+
   test("upsertWith - invalid input", () => {
     const input = [{ id: 1, name: "a" }]
 
-    // @ts-expect-error Object literal may only specify known properties, and 'missing' does not exist in type 'Matcher<{ id: number; name: string; }>'.
+    // @ts-expect-error Object literal may only specify known properties, and 'missing' does not exist in type 'Matcher<NoInfer<{ id: number; name: string; }>>'.
     upsertWith({ missing: 1 }, { id: 1, name: "b" }, input)
 
     // An item is a full T, a missing key is an error

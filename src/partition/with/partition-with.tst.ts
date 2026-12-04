@@ -32,6 +32,28 @@ describe("partitionWith", () => {
     >()
   })
 
+  test("partitionWith - as a declared step", () => {
+    type Todo = { id: number; done: boolean }
+    type SplitDone = (todos: Todo[]) => [Todo[], Todo[]]
+
+    // The declared type gives the step its item type, and the predicate its
+    // value type
+    const splitDone: SplitDone = partitionWith({
+      done: done => {
+        expect(done).type.toBe<boolean>()
+
+        return done
+      },
+    })
+
+    expect(splitDone).type.toBe<SplitDone>()
+
+    const useSplitDone = (fn: SplitDone) => fn
+
+    // @ts-expect-error Object literal may only specify known properties, and 'doen' does not exist in type 'Matcher<NoInfer<Todo>>'.
+    useSplitDone(partitionWith({ doen: true }))
+  })
+
   test("partitionWith - invalid input", () => {
     // @ts-expect-error Type 'string' is not assignable to type 'KeyMatcher<number> | undefined'.
     partitionWith({ id: "uuid" }, [{ id: 1 }])

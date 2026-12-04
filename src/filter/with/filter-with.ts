@@ -1,18 +1,33 @@
-import type { Matcher } from "../../../types/object.matcher.js"
+import type { PlainObject } from "../../../types/object.js"
+import type {
+  MatcherFor,
+  MatcherInput,
+  MatcherShape,
+} from "../../../types/object.matcher.js"
 
 import { type } from "../../type/type.js"
 import { _buildMatch } from "../../utils/build-match.js"
 import { filter } from "../filter.js"
 
-type FilterWithFn = {
-  <T extends Record<string, unknown>>(
-    match: Matcher<T>,
-    input: readonly T[]
-  ): T[]
-  <T extends Record<string, unknown>>(
-    match: Matcher<T>
-  ): (input: readonly T[]) => T[]
-}
+// What a call returns: the filtered input, or a step without it. A step whose
+// item type nothing gives takes it from the input it gets later
+type FilterWithResult<T, M, Input> = Input extends readonly [
+  readonly (infer U)[],
+]
+  ? U[]
+  : [T] extends [never]
+    ? <U extends MatcherShape<M>>(input: readonly U[]) => U[]
+    : (input: readonly T[]) => T[]
+
+// One signature over a matcher and an optional input. The item type comes from
+// the input, from the type a declared pipe expects, or from a type argument
+type FilterWithFn = <
+  T extends PlainObject = never,
+  M extends PlainObject = T,
+  Input extends MatcherInput = readonly [],
+>(
+  ...params: readonly [match: MatcherFor<T, M, Input>, ...input: Input]
+) => FilterWithResult<T, M, Input>
 
 const _filterWith = (
   predicate: (input: unknown) => boolean,
@@ -52,11 +67,15 @@ const _filterWith = (
  * filterWith({ age: [x => x + 1, x => x > 18] }, [{ age: 17 }, { age: 30 }])
  * // => [{ age: 30 }]
  *
- * pipe(
- *   filterWith({ active: true }),
+ * type ToIdsAboveOne = (input: { id: number }[]) => number[]
+ *
+ * const toIdsAboveOne: ToIdsAboveOne = pipe(
+ *   filterWith({ id: id => id > 1 }),
  *   map(read("id"))
- * )([{ id: 1, active: true }, { id: 2, active: false }])
- * // => [1]
+ * )
+ *
+ * toIdsAboveOne([{ id: 1 }, { id: 2 }, { id: 3 }])
+ * // => [2, 3]
  *
  * @name filterWith
  * @tag Array

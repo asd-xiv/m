@@ -34,12 +34,12 @@ describe("removeWith", () => {
   test("removeWith - curried", () => {
     const input = [{ id: 1 }, { id: 2 }, { id: 3 }]
 
-    // isSomething is UnaryPredicate<unknown>, so T infers { id: unknown }
+    // The step takes its item type from the input it gets
     expect(
       removeWith({
         id: isSomething,
       })(input)
-    ).type.toBe<{ id: unknown }[]>()
+    ).type.toBe<{ id: number }[]>()
 
     const isPositive = (x: number): boolean => x > 0
 
@@ -50,8 +50,30 @@ describe("removeWith", () => {
     ).type.toBe<{ id: number }[]>()
   })
 
+  test("removeWith - as a declared step", () => {
+    type Todo = { id: number; done: boolean }
+    type RemoveDone = (todos: Todo[]) => Todo[]
+
+    // The declared type gives the step its item type, and the predicate its
+    // value type
+    const removeDone: RemoveDone = removeWith({
+      done: done => {
+        expect(done).type.toBe<boolean>()
+
+        return done
+      },
+    })
+
+    expect(removeDone).type.toBe<RemoveDone>()
+
+    const useRemoveDone = (fn: RemoveDone) => fn
+
+    // @ts-expect-error Object literal may only specify known properties, and 'doen' does not exist in type 'Matcher<NoInfer<Todo>>'.
+    useRemoveDone(removeWith({ doen: true }))
+  })
+
   test("removeWith - invalid input", () => {
-    // @ts-expect-error Object literal may only specify known properties, and 'id' does not exist in type 'readonly { id: unknown; }[]'.
+    // @ts-expect-error ... is not assignable to parameter of type ... input: readonly PlainObject[]]'.
     removeWith({ id: isSomething }, { id: 1 })
 
     const input = [{ id: 1 }, { id: 2 }, { id: 3 }]

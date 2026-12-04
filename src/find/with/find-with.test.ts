@@ -65,7 +65,7 @@ test("findWith - curried", t => {
   )
 
   t.equal(
-    findWith({ id: 2 })([]),
+    findWith({ id: 2 })(COMMENTS.slice(0, 0)),
     undefined,
     "given [empty array] should [return undefined]"
   )

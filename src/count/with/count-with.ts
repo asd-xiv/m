@@ -1,18 +1,33 @@
-import type { Matcher } from "../../../types/object.matcher.js"
+import type { PlainObject } from "../../../types/object.js"
+import type {
+  MatcherFor,
+  MatcherInput,
+  MatcherShape,
+} from "../../../types/object.matcher.js"
 
 import { type } from "../../type/type.js"
 import { _buildMatch } from "../../utils/build-match.js"
 import { countBy } from "../by/count-by.js"
 
-type CountWithFn = {
-  <T extends Record<string, unknown>>(
-    match: Matcher<T>,
-    input: readonly T[]
-  ): number
-  <T extends Record<string, unknown>>(
-    match: Matcher<T>
-  ): (input: readonly T[]) => number
-}
+// What a call returns: the result for the input, or a step without it. A step
+// whose item type nothing gives takes it from the input it gets later
+type CountWithResult<T, M, Input> = Input extends readonly [
+  readonly PlainObject[],
+]
+  ? number
+  : [T] extends [never]
+    ? (input: readonly MatcherShape<M>[]) => number
+    : (input: readonly T[]) => number
+
+// One signature over a matcher and an optional input. The item type comes from
+// the input, from the type a declared pipe expects, or from a type argument
+type CountWithFn = <
+  T extends PlainObject = never,
+  M extends PlainObject = T,
+  Input extends MatcherInput = readonly [],
+>(
+  ...params: readonly [match: MatcherFor<T, M, Input>, ...input: Input]
+) => CountWithResult<T, M, Input>
 
 const _countWith = (
   predicate: (input: unknown) => boolean,
@@ -52,10 +67,18 @@ const _countWith = (
  * countWith({ score: [x => x * 2, x => x > 10] }, [{ score: 3 }, { score: 6 }])
  * // => 1
  *
- * pipe(
- *   filterWith({ team: "a" }),
+ * type Member = { team: string; active: boolean }
+ * type ToActiveTeamACount = (input: Member[]) => number
+ *
+ * const toActiveTeamACount: ToActiveTeamACount = pipe(
+ *   filter(member => member.team === "a"),
  *   countWith({ active: true })
- * )([{ team: "a", active: true }, { team: "b", active: true }])
+ * )
+ *
+ * toActiveTeamACount([
+ *   { team: "a", active: true },
+ *   { team: "b", active: true }
+ * ])
  * // => 1
  *
  * @name countWith

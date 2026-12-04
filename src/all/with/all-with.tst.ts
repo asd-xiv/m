@@ -38,13 +38,35 @@ describe("allWith", () => {
     ).type.toBe<boolean>()
   })
 
+  test("allWith - as a declared step", () => {
+    type Todo = { id: number; done: boolean }
+    type IsAllDone = (todos: Todo[]) => boolean
+
+    // The declared type gives the step its item type, and the predicate its
+    // value type
+    const isAllDone: IsAllDone = allWith({
+      done: done => {
+        expect(done).type.toBe<boolean>()
+
+        return done
+      },
+    })
+
+    expect(isAllDone).type.toBe<IsAllDone>()
+
+    const useIsAllDone = (fn: IsAllDone) => fn
+
+    // @ts-expect-error Object literal may only specify known properties, and 'doen' does not exist in type 'Matcher<NoInfer<Todo>>'.
+    useIsAllDone(allWith({ doen: true }))
+  })
+
   test("allWith - invalid input", () => {
     const input = [{ id: 1 }, { id: 2 }, { id: 3 }]
 
     // @ts-expect-error Type 'string' is not assignable to type 'KeyMatcher<number> | undefined'.
     allWith({ id: "uuid" }, input)
 
-    // @ts-expect-error Object literal may only specify known properties, and 'id' does not exist in type 'readonly { id: unknown; }[]'.
+    // @ts-expect-error ... is not assignable to parameter of type ... input: readonly PlainObject[]]'.
     allWith({ id: isSomething }, { id: 1, name: "test" })
 
     // @ts-expect-error Type '[string]' is not assignable to type 'KeyMatcher<string[]> | undefined'.

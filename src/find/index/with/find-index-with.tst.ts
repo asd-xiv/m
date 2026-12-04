@@ -38,6 +38,28 @@ describe("findIndexWith", () => {
     ).type.toBe<number>()
   })
 
+  test("findIndexWith - as a declared step", () => {
+    type Todo = { id: number; done: boolean }
+    type FindDoneIndex = (todos: Todo[]) => number
+
+    // The declared type gives the step its item type, and the predicate its
+    // value type
+    const findDoneIndex: FindDoneIndex = findIndexWith({
+      done: done => {
+        expect(done).type.toBe<boolean>()
+
+        return done
+      },
+    })
+
+    expect(findDoneIndex).type.toBe<FindDoneIndex>()
+
+    const useFindDoneIndex = (fn: FindDoneIndex) => fn
+
+    // @ts-expect-error Object literal may only specify known properties, and 'doen' does not exist in type 'Matcher<NoInfer<Todo>>'.
+    useFindDoneIndex(findIndexWith({ doen: true }))
+  })
+
   test("findIndexWith - invalid input", () => {
     const input = [{ id: 1 }, { id: 2 }, { id: 3 }]
 

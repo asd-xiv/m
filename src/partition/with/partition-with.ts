@@ -1,18 +1,33 @@
-import type { Matcher } from "../../../types/object.matcher.js"
+import type { PlainObject } from "../../../types/object.js"
+import type {
+  MatcherFor,
+  MatcherInput,
+  MatcherShape,
+} from "../../../types/object.matcher.js"
 
 import { type } from "../../type/type.js"
 import { _buildMatch } from "../../utils/build-match.js"
 import { partition } from "../partition.js"
 
-type PartitionWithFn = {
-  <T extends Record<string, unknown>>(
-    match: Matcher<T>,
-    input: readonly T[]
-  ): [T[], T[]]
-  <T extends Record<string, unknown>>(
-    match: Matcher<T>
-  ): (input: readonly T[]) => [T[], T[]]
-}
+// What a call returns: the result for the input, or a step without it. A step
+// whose item type nothing gives takes it from the input it gets later
+type PartitionWithResult<T, M, Input> = Input extends readonly [
+  readonly (infer U)[],
+]
+  ? [U[], U[]]
+  : [T] extends [never]
+    ? <U extends MatcherShape<M>>(input: readonly U[]) => [U[], U[]]
+    : (input: readonly T[]) => [T[], T[]]
+
+// One signature over a matcher and an optional input. The item type comes from
+// the input, from the type a declared pipe expects, or from a type argument
+type PartitionWithFn = <
+  T extends PlainObject = never,
+  M extends PlainObject = T,
+  Input extends MatcherInput = readonly [],
+>(
+  ...params: readonly [match: MatcherFor<T, M, Input>, ...input: Input]
+) => PartitionWithResult<T, M, Input>
 
 const _partitionWith = (
   predicate: (input: unknown) => boolean,

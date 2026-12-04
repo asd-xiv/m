@@ -38,6 +38,28 @@ describe("countWith", () => {
     ).type.toBe<number>()
   })
 
+  test("countWith - as a declared step", () => {
+    type Todo = { id: number; done: boolean }
+    type CountDone = (todos: Todo[]) => number
+
+    // The declared type gives the step its item type, and the predicate its
+    // value type
+    const countDone: CountDone = countWith({
+      done: done => {
+        expect(done).type.toBe<boolean>()
+
+        return done
+      },
+    })
+
+    expect(countDone).type.toBe<CountDone>()
+
+    const useCountDone = (fn: CountDone) => fn
+
+    // @ts-expect-error Object literal may only specify known properties, and 'doen' does not exist in type 'Matcher<NoInfer<Todo>>'.
+    useCountDone(countWith({ doen: true }))
+  })
+
   test("countWith - invalid input", () => {
     const input = [{ id: 1 }, { id: 2 }, { id: 3 }]
 

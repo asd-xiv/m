@@ -30,10 +30,30 @@ type Matcher<T extends PlainObject> = {
 }
 
 /**
+ * The input slot of a `*With` function: empty for a step, an array otherwise.
+ */
+type MatcherInput = readonly [] | readonly [input: readonly PlainObject[]]
+
+/**
+ * The matcher of a `*With` call, checked against the item type. The item type
+ * comes from the input, else from the type a declared pipe expects or a type
+ * argument (`T`), else from the matcher itself (`M`).
+ */
+type MatcherFor<
+  T extends PlainObject,
+  M extends PlainObject,
+  Input,
+> = Input extends readonly [readonly (infer U extends PlainObject)[]]
+  ? Matcher<NoInfer<U>>
+  : [T] extends [never]
+    ? Matcher<M>
+    : Matcher<NoInfer<T>>
+
+/**
  * The keys an item needs to match a matcher: its keys without the `!` ones.
  */
 type MatcherShape<M> = {
   [K in keyof M as K extends `!${string}` ? never : K]: M[K]
 }
 
-export type { KeyMatcher, Matcher, MatcherShape }
+export type { KeyMatcher, Matcher, MatcherFor, MatcherInput, MatcherShape }

@@ -1,17 +1,32 @@
-import type { Matcher } from "../../../types/object.matcher.js"
+import type { PlainObject } from "../../../types/object.js"
+import type {
+  MatcherFor,
+  MatcherInput,
+  MatcherShape,
+} from "../../../types/object.matcher.js"
 
 import { type } from "../../type/type.js"
 import { _buildMatch } from "../../utils/build-match.js"
 
-type RemoveWithFn = {
-  <T extends Record<string, unknown>>(
-    match: Matcher<T>,
-    input: readonly T[]
-  ): T[]
-  <T extends Record<string, unknown>>(
-    match: Matcher<T>
-  ): (input: readonly T[]) => T[]
-}
+// What a call returns: the result for the input, or a step without it. A step
+// whose item type nothing gives takes it from the input it gets later
+type RemoveWithResult<T, M, Input> = Input extends readonly [
+  readonly (infer U)[],
+]
+  ? U[]
+  : [T] extends [never]
+    ? <U extends MatcherShape<M>>(input: readonly U[]) => U[]
+    : (input: readonly T[]) => T[]
+
+// One signature over a matcher and an optional input. The item type comes from
+// the input, from the type a declared pipe expects, or from a type argument
+type RemoveWithFn = <
+  T extends PlainObject = never,
+  M extends PlainObject = T,
+  Input extends MatcherInput = readonly [],
+>(
+  ...params: readonly [match: MatcherFor<T, M, Input>, ...input: Input]
+) => RemoveWithResult<T, M, Input>
 
 const _removeWith = (
   predicate: (input: unknown) => boolean,
@@ -61,8 +76,15 @@ const _removeWith = (
  * ])
  * // => [{ id: 1, score: 3 }]
  *
- * pipe(removeWith({ "!id": 2 }), map(read("id")))([{ id: 1 }, { id: 2 }])
- * // => [2]
+ * type ToIdsWithoutTwo = (input: { id: number }[]) => number[]
+ *
+ * const toIdsWithoutTwo: ToIdsWithoutTwo = pipe(
+ *   removeWith({ id: 2 }),
+ *   map(read("id"))
+ * )
+ *
+ * toIdsWithoutTwo([{ id: 1 }, { id: 2 }])
+ * // => [1]
  *
  * @name removeWith
  * @tag Array

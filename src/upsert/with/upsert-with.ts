@@ -1,19 +1,40 @@
 import type { PlainObject } from "../../../types/object.js"
-import type { Matcher } from "../../../types/object.matcher.js"
+import type { MatcherFor, MatcherInput } from "../../../types/object.matcher.js"
 import { isPlainObject } from "../../is/is.js"
 import { type } from "../../type/type.js"
 import { _buildMatch } from "../../utils/build-match.js"
 
-type UpsertWithFn = {
-  // Uncurried
-  <T extends PlainObject>(match: Matcher<T>, item: T, input: readonly T[]): T[]
+// The item to insert, of the item type the matcher is checked against
+type UpsertItemFor<T, I, Input> = Input extends readonly [readonly (infer U)[]]
+  ? NoInfer<U>
+  : [T] extends [never]
+    ? I
+    : NoInfer<T>
 
-  // Curried
-  <T extends PlainObject>(
-    match: Matcher<T>,
-    item: T
-  ): (input: readonly T[]) => T[]
-}
+// What a call returns: the input with the item, or a step without it. A step
+// whose item type nothing else gives takes it from the item
+type UpsertWithResult<T, I, Input> = Input extends readonly [
+  readonly (infer U)[],
+]
+  ? U[]
+  : [T] extends [never]
+    ? (input: readonly I[]) => I[]
+    : (input: readonly T[]) => T[]
+
+// One signature over a matcher, an item and an optional input. The item type
+// comes from the input, from the type a declared pipe expects, from a type
+// argument, or from the item
+type UpsertWithFn = <
+  T extends PlainObject = never,
+  I extends PlainObject = T,
+  Input extends MatcherInput = readonly [],
+>(
+  ...params: readonly [
+    match: MatcherFor<T, I, Input>,
+    item: UpsertItemFor<T, I, Input>,
+    ...input: Input,
+  ]
+) => UpsertWithResult<T, I, Input>
 
 const _upsertWith = (
   predicate: (input: unknown) => boolean,
