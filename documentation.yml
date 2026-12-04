@@ -58,6 +58,7 @@ toc:
   - sort
   - sortBy
   - sortWith
+  - slice
   - splitInGroupsOf
   - take
   - takeLast
