@@ -8,13 +8,13 @@ does this function do, what goes in, what comes out, how to use it.
 
 ```ts
 /**
- * Split an array into two groups based on a predicate function or a chain
- * of predicates. Returns a tuple where the first element contains items
- * that satisfy the predicate and the second contains the rest.
+ * Split an array into two groups based on a predicate function or a pipe
+ * array. Returns a tuple where the first element contains items that
+ * satisfy the predicate and the second contains the rest.
  *
- * Input is never mutated, always returns a new tuple of new arrays.
+ * Input is never mutated - always returns a new tuple of new arrays.
  *
- * @param {Function|Array} fn - Predicate function or pipe chain
+ * @param {Function|Array} fn - Predicate function or pipe array
  * @param {Array} input - Array to partition
  *
  * @returns {[Array, Array]} Tuple of [pass, fail] arrays
@@ -23,13 +23,17 @@ does this function do, what goes in, what comes out, how to use it.
  * partition(x => x % 2 === 0, [1, 2, 3, 4, 5])
  * // => [[2, 4], [1, 3, 5]]
  *
- * partition([read("comments"), isSomething], items)
+ * partition(
+ *   [read("comments"), isSomething],
+ *   [{ id: 1, comments: [] }, { id: 2 }]
+ * )
  * // => [[{ id: 1, comments: [] }], [{ id: 2 }]]
  *
- * pipe(
- *   partition(x => x > 0),
- *   first
- * )([-1, 2, -3, 4])
+ * type FindPositives = (input: number[]) => number[]
+ *
+ * const findPositives: FindPositives = pipe(partition(x => x > 0), first)
+ *
+ * findPositives([-1, 2, -3, 4])
  * // => [2, 4]
  *
  * @name partition
@@ -58,7 +62,7 @@ does this function do, what goes in, what comes out, how to use it.
 ### `@param` and `@returns`
 
 - Include type in braces and the parameter name
-- Keep descriptions short, the examples do the heavy lifting
+- Keep descriptions short, the examples show how to call the function
 
 ### `@example`
 
@@ -69,16 +73,17 @@ in this order:
    `flatten(input)`
 2. **Uncurried**: each overload with the input last, eg. `flatten(1, input)` and
    `flatten("/", input)`
-3. **Curried**: each overload that returns a pipe step, shown inside `pipe`, eg.
-   `pipe(read("tags"), flatten(1))`
+3. **Curried**: each overload that returns a pipe step, shown inside a pipe with
+   a declared function type, eg.
+   `const findTagIds: FindTagIds = pipe(read("tags"), flatten(1))`. A pipe with
+   no declared type cannot type a generic first step, eg. `read("tags")`
 4. **Behaviour a reader cannot guess** from the types, eg. a `Date` stays a leaf
 
 A reader who reads the examples top to bottom knows every way to call the
-function. To check, count the overloads and the examples.
+function. To check, count the overloads and the examples. The overloads of a
+pipe array, one pair per length, count as one.
 
-Each example shows the concrete return value as a `// =>` comment. The user
-should be able to read the examples top-to-bottom and understand every way to
-call the function.
+Each example shows the concrete return value as a `// =>` comment.
 
 ### `@throws`
 
@@ -87,7 +92,8 @@ message:
 
 ```ts
 @throws {TypeError} When two entries flatten to the same key, eg. the key
-`"user.role"` next to `{ user: { role } }`
+`"user.role"` next to `{ user: { role } }`:
+`@asd14/m/flatten: expected 'user.role' to be 'Unique', got 'Duplicate'`
 ```
 
 Leave out the guards every function has, eg. a number where an array goes: the

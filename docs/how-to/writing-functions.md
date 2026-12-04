@@ -1,12 +1,13 @@
 # Writing functions
 
 Every function in `@asd14/m` follows the same structure: a thin public shell
-that handles currying and validates input, delegating to an internal convergence
-`_helper` point that does the actual work.
+that handles currying and guards the arguments before the input, and an internal
+helper, `_fn`, that guards the input and does the work.
 
 - **Imperative inside, functional composition on the outside**: Users compose
   clean pipelines; internally, each primitive is a tight loop with no closures,
-  no recursion, no abstraction overhead.
+  no abstraction overhead, and no recursion unless it walks every depth, eg.
+  `flatten`.
 - **Input is never mutated**: Every function returns new arrays, new objects,
   new tuples. This is a core guarantee of the library. The types say it too: an
   array parameter is `readonly T[]`, a returned array is `T[]`.
@@ -25,6 +26,8 @@ import { _toFunction } from "../utils/to-function.js"
 type PartitionFn = {
   <T>(fn: UnaryPredicate<T>, input: readonly T[]): [T[], T[]]
   <T>(fn: UnaryPredicate<T>): (input: readonly T[]) => [T[], T[]]
+
+  // … and one overload pair per length of a pipe array, see 2a
 }
 
 // --- Internal helper ---
@@ -75,12 +78,12 @@ export type { PartitionFn }
 
 ### 1. Internal helper (`_fn`)
 
-The `_helper` is where the work happens. It receives all arguments in known
-positions — no currying ambiguity, no `params.length` branching.
+`_fn` is where the work happens. It receives all arguments in known positions —
+no currying ambiguity, no `params.length` branching.
 
 ```ts
 const _partition = (fn: AnyMorphism, input: unknown): [unknown[], unknown[]] => {
-  // validate variable-position params here (see "Input validation" below)
+  // guard variable-position params here (see "Input guards" below)
   // ...
   // imperative loop — no library primitives
   for (let i = 0, length = input.length; i < length; i++) { ... }
@@ -91,30 +94,32 @@ const _partition = (fn: AnyMorphism, input: unknown): [unknown[], unknown[]] => 
 definitely not other `@asd14/m` primitives like `map()` or `filter()`. Each
 function is a leaf in the dependency graph — it should not pull in siblings.
 
-Three exceptions:
+Four exceptions:
 
-- **`src/utils/`** — the private helpers every function shares: `_toFunction`
+- **`src/utils/`** — the private primitives every function shares: `_toFunction`
   turns a function slot into one function, a pipe array included (see
   [pipe arrays](./pipe-arrays.md)). `_buildMatch` and `_buildPatch` check a
   matcher or a patcher once. `_setOwn` writes an own key
 - **`isEqual`** — every value comparison uses SameValueZero, so `NaN` equals
   `NaN` everywhere. A copied comparison drifts
+- **`type` and the type guards**, eg. `isPlainObject` — `type` names the wrong
+  type in an error, and a type guard defines its concept once, eg. what a plain
+  object is
 - **The base function of a variant** — `filterWith` delegates to `filter`, see
   "The `*With` variant pattern" below
 
-These are foundational enough that reusing them is a net win. Everything else:
-write the loop.
+Everything else: write the loop.
 
 ### 2. Public function (currying shell)
 
-The public function is a manual `params.length` switch that routes to `_helper`.
-No `curry()` wrapper — manual branching is explicit, creates fewer closures, and
+The public function is a manual `params.length` switch that routes to `_fn`. No
+`curry()` wrapper — manual branching is explicit, creates fewer closures, and
 handles ambiguous first arguments (see
 [decision 01](../decisions/01.use-manual-currying.md)).
 
 ```ts
 const partition = ((...params: unknown[]) => {
-  // validate fixed-position params here, once, at the first call
+  // guard fixed-position params here, once, at the first call
   const fn = _toFunction(params[0], { fnName: "partition", paramName: "fn" })
 
   // @signature (fn) => (input)
@@ -131,31 +136,62 @@ Mark each branch with a `// @signature` comment. These comments are the currying
 contract — a reader scanning the file should immediately see all calling
 conventions without parsing the logic.
 
-### 2a. Types: one signature per arity
+### 2a. Types
 
-Give the `*Fn` type one signature per arity, eg. one uncurried and one curried.
-Merge the overloads that differ only in one argument's type into a union:
+Pick the shape of the `*Fn` type by how a user calls the function. Each shape
+types the call with no type from the user, see
+[Typing your code](./typing-your-code.md):
+
+| The function                                                             | Its `*Fn` type                                           |
+| :----------------------------------------------------------------------- | :------------------------------------------------------- |
+| accepts its input alone, so a user passes it bare, eg. `map(sort, rows)` | one signature over a union of argument lists, eg. `sort` |
+| takes a matcher, eg. `filterWith`                                        | one signature with an optional input, eg. `filterWith`   |
+| has a function slot, eg. `filter`                                        | one overload pair per pipe-array length, from 1 to 10    |
+| anything else                                                            | one signature per number of arguments, eg. `write`       |
+
+A bare function needs one signature: TypeScript reads a function passed as a
+value by its last overload only, and cannot infer a generic overload from there.
 
 ```ts
-// Bad: two 3-argument overloads compete. When neither fits, TypeScript 7
-// reports the last one, so `write("name", "bob", 42)` blames the path
-<I, K extends string, V>(path: K, value: V, input: I): DeepWrite<I, [K], V>
-<I, const P extends WritePath, V>(path: P, value: V, input: I): DeepWrite<I, P, V>
+// One tuple per call form, and the result of each
+type SortParams =
+  | readonly [input: readonly Sortable[]]
+  | readonly [direction: SortDirection]
+  | readonly [direction: SortDirection, input: readonly Sortable[]]
+
+type SortFn = <Params extends SortParams>(
+  ...params: Params
+) => SortResult<Params>
+```
+
+A matcher function takes its item type from the input, from the type a declared
+pipe expects, or from the matcher. Its signature infers the input as an optional
+tail, and the shared types in `types/object.matcher.ts` pick the item type:
+
+```ts
+type FilterWithFn = <
+  T extends PlainObject = never,
+  M extends PlainObject = T,
+  Input extends MatcherInput = readonly [],
+>(
+  ...params: readonly [match: MatcherFor<T, M, Input>, ...input: Input]
+) => FilterWithResult<T, M, Input>
+```
+
+Two overloads with the same number of arguments compete. When neither fits,
+TypeScript 7 reports the last one, so merge them into one signature:
+
+```ts
+// Bad: `write("name", "bob", 42)` blames the path
+<I extends object, K extends string, V>(path: K, value: V, input: I): DeepWrite<I, [K], V>
+<I extends object, const P extends WritePath, V>(path: P, value: V, input: I): DeepWrite<I, P, V>
 
 // Good: one signature, and the error names the wrong argument on TS 6 and 7
-<I, const P extends string | WritePath, V>(path: P, value: V, input: I): DeepWrite<I, ToArray<P>, V>
+<I extends object, const P extends string | WritePath, V>(path: P, value: V, input: I): DeepWrite<I, ToArray<P>, V>
 ```
 
-When the return type depends on an argument's type, pick it with a conditional
-type, and end the cases with `never`, eg. `flatten`'s `FlattenInputFor`:
-
-```ts
-type FlattenInputFor<LevelOrSeparator> = LevelOrSeparator extends number
-  ? readonly unknown[]
-  : LevelOrSeparator extends string
-    ? PlainObject
-    : never
-```
+When the result depends on an argument's type, pick it with a conditional type,
+and end the cases with `never`.
 
 ### 3. Exports
 
@@ -168,7 +204,7 @@ export type { PartitionFn }
 
 Types on a separate `export type` statement.
 
-## Input validation
+## Input guards
 
 TS types vanish at runtime. API responses, JSON parsing, event payloads, all
 bypass the type system. When a function receives wrong input mid-pipe, the error
@@ -178,16 +214,16 @@ Every public function throws `TypeError` with the function name and quoted
 parameter name. The name may be a path to the bad part: `'fn[1]'` is an item of
 a pipe array, `'patcher.tags'` a key, `'input[*]'` any item of the input:
 
-```ts
+```text
 @asd14/m/partition: expected 'fn' to be 'Function' or 'Array', got '${type(fn)}'
 @asd14/m/sort: expected 'input' to be 'Array', got '${type(input)}'
 @asd14/m/filterWith: expected 'input[*]' to be 'Object', got '${type(item)}'
 ```
 
-Where the check lives depends on where the parameter lands:
+Where the check lives depends on whether the parameter's position is fixed:
 
-- **Fixed-position params**: always `params[0]`, validate in the public function
-  body:
+- **Fixed-position params**: the ones before `input`, eg. `params[0]`. Guard
+  them in the public function body:
 
 ```ts
 const sort = ((...params: unknown[]) => {
@@ -203,8 +239,8 @@ const sort = ((...params: unknown[]) => {
 ```
 
 - **Variable-position params** (`input`): position shifts between curried
-  (`params[0]` of the returned function) and uncurried (`params[1]`). Validate
-  in the `_helper`, the convergence point where positions are known:
+  (`params[0]` of the returned function) and uncurried (`params[1]`). Guard it
+  in `_fn`, the convergence point where positions are known:
 
 ```ts
 const _partition = (fn: AnyMorphism, input: unknown): [unknown[], unknown[]] => {
@@ -251,25 +287,29 @@ const filterWith = ((...params: unknown[]) => {
 The `*With` variant turns the matcher into a predicate once, via `_buildMatch`,
 and delegates to the base function. No duplicated loop logic.
 
-## File structure (HMVC + collocation)
+## File structure (HMVC + colocation)
 
-Each function lives in its own directory with tests collocated:
+Each function lives in its own directory with tests colocated:
 
-```
+```text
 src/
   partition/
     partition.ts          # implementation
-    partition.test.ts     # runtime tests (Tape)
     partition.tst.ts      # type tests (TSTyche)
+    test/                 # runtime tests (Tape)
+      valid.ts
+      edge.ts
+      invalid.ts
     with/
       partition-with.ts
-      partition-with.test.ts
       partition-with.tst.ts
+      test/
   utils/
-    to-function.ts        # a private helper, never exported from index.ts
+    to-function.ts        # a private primitive, never exported from index.ts
     to-function.test.ts
 ```
 
 Variants (`*With`, `*By`) go in subdirectories. Everything about `partition`
-lives under `src/partition/`. A helper that a second function needs moves up to
-`src/utils/`, with a `_` prefix.
+lives under `src/partition/`. Elevate a private primitive that a second function
+needs to the `utils/` of the nearest folder above both, eg. `src/trim/utils/` or
+`src/utils/`. It keeps its `_` prefix.

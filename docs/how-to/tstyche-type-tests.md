@@ -5,13 +5,13 @@ files to understand what types flow in and out — what the function infers, wha
 it rejects, and how generics behave across calling conventions.
 
 Write every type test as if it answers the question: "What will TypeScript infer
-when I use this?". The reader should walk away knowing:
+when I use this?". The reader should learn:
 
 - **What types are inferred** — exact return types for each calling style
-- **How generics propagate** — through predicate pipes, curried chains, and
-  complex data shapes
-- **Where to add type annotations** — when curried inference needs a nudge, show
-  exactly which function in the chain to annotate
+- **How generics propagate** — through pipe arrays, curried calls, and complex
+  data shapes
+- **Where to add type annotations** — when TypeScript cannot infer a type in a
+  curried call, show exactly which function to annotate
 - **What TypeScript rejects** — wrong input types produce specific,
   understandable errors
 
@@ -40,7 +40,7 @@ describe("partition", () => {
     expect(partition(isEven)([1, 2, 3])).type.toBe<[number[], number[]]>()
 
     {
-      // you only need to type the 1st function in the pipe chain, the rest
+      // you only need to type the 1st function in the pipe array, the rest
       // will get inferred
       const pickId = (item: { id: number }) => item.id
       const items = [{ id: 1 }, { id: 2 }]
@@ -67,14 +67,14 @@ describe("partition", () => {
 Groups are `test("fn - group")` nested under a single `describe("fn")`:
 
 | Group                | When to include                                                                     |
-| -------------------- | ----------------------------------------------------------------------------------- |
+| :------------------- | :---------------------------------------------------------------------------------- |
 | `fn - uncurried`     | Always — show the basic inferred types first                                        |
 | `fn - curried`       | When function supports curried form — show how inference flows across the two calls |
 | `fn - invalid input` | Always — show what TypeScript catches at compile time                               |
 | `fn - aliases`       | When the function has aliases (`zipToObj`, `size`, etc.)                            |
 
-Start with uncurried (simplest inference), then curried (where generic
-propagation gets interesting), then invalid (the type-level safety net).
+Start with uncurried (simplest inference), then curried (inference across two
+calls), then invalid (what TypeScript rejects).
 
 ### `{}` blocks for scoped test data
 
@@ -89,7 +89,7 @@ test("partition - curried", () => {
 
   // complex — show the user exactly where to annotate
   {
-    // you only need to type the 1st function in the pipe chain, the rest
+    // you only need to type the 1st function in the pipe array, the rest
     // will get inferred
     const pickId = (item: { id: number }) => item.id
     const items = [{ id: 1 }, { id: 2 }]
@@ -121,8 +121,10 @@ expect<{ name: string }>().type.toBeAssignableTo<PlainObject>()
 
 Put `// @ts-expect-error` on the line above the call that fails, followed by the
 expected TypeScript error. TSTyche matches it against the whole message, with
-every line under it, and `...` skips any part. Keep the types and the counts,
-they say what went wrong. Skip the words around them, eg. `Argument of` and
+every line under it, and `...` skips any part. It never matches the related
+information, the notes TypeScript adds with a file and a line of their own, eg.
+`An argument for 'value' was not provided`. Keep the types and the counts, they
+say what went wrong. Skip the words around them, eg. `Argument of` and
 `parameter of`. The test breaks if the error changes, and it tells the user what
 error to expect when they misuse the API:
 
@@ -133,7 +135,8 @@ write("name", "bob", 42)
 // @ts-expect-error Expected 2-3 arguments, but got 1
 write("name")
 
-// Bad — passes for any error, user learns nothing about what went wrong
+// Bad — TSTyche fails a directive without a message, and the user learns
+// nothing about what went wrong
 // @ts-expect-error
 write("name", "bob", 42)
 ```
@@ -176,6 +179,3 @@ partition([pickId, id => id > 0])(items)
 // Avoid — user has to decode type annotations before understanding the pattern
 partition([(item: { id: number }) => item.id, (id: number) => id > 0])(items)
 ```
-
-Type tests that read like recipes get copied. Type tests that read like type
-puzzles get skipped.

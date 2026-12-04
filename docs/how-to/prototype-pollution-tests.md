@@ -3,13 +3,12 @@
 Tests are the primary way users learn how a function works. For a function that
 writes keys from input, eg. `write`, `merge` or `groupBy`, they also show the
 one thing a user cannot see from a call: what happens when the input comes from
-an attacker. A request body can carry a key named `__proto__`, and an assignment
-of that key replaces the prototype of the object it lands on.
+an attacker. A request body can contain a key named `__proto__`, and assigning
+that key to an object replaces the object's prototype.
 
 m gives such a key no special meaning: `__proto__` and `constructor` are
 ordinary own keys, and the prototype never changes. A test of a function that
-writes keys shows that, for each payload below. The reader should walk away
-knowing:
+writes keys shows that, for each payload below. The reader should learn:
 
 - **Which payloads reach a prototype** — and that the function stops each one
 - **What the function returns instead** — an own key they can read back, or an

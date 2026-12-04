@@ -1,13 +1,13 @@
 # Runtime tests (Tape)
 
-Tests are the primary way users learn how a function works. Before reading JSDoc
-or source code, they look at the files in `test/` folders to understand calling
-conventions, edge cases, and how primitives compose together.
+Tests are the primary way users learn how a function works. They look at the
+files in `test/` folders to understand calling conventions, edge cases, and how
+primitives compose together.
 
 Write every test as if it's a usage example in a tutorial. The reader should
-walk away knowing:
+learn:
 
-- **How to call it** — uncurried, curried, with predicate pipes
+- **How to call it** — uncurried, curried, with a pipe array
 - **What it returns** — concrete input/output pairs, not abstract descriptions
 - **How it composes** — realistic setups with named functions, not synthetic
   inline lambdas
@@ -16,7 +16,7 @@ walk away knowing:
 
 ## Full example
 
-A function's tests live in `src/partition/test/`, one file per group:
+The tests of `partition` live in `src/partition/test/`, one file per group:
 
 ```ts
 // src/partition/test/valid.ts
@@ -52,7 +52,7 @@ test("partition - valid", t => {
     t.deepEqual(
       partition([item => item.comments, isSomething], items),
       [[{ id: 1, comments: [] }], [{ id: 2 }]],
-      "given [a predicate pipe] should [partition using the composed predicate]"
+      "given [a pipe array] should [partition using the composed predicate]"
     )
   }
 
@@ -76,10 +76,12 @@ import test from "tape"
 
 import { partition } from "../partition.js"
 
+const isEven = (input: number): boolean => input % 2 === 0
+
 test("partition - invalid", t => {
   t.throws(
     () => {
-      // @ts-expect-error No overload matches this call
+      // @ts-expect-error ... type 'number' is not assignable to ... type 'UnaryPredicate<number>'
       partition(42, [1, 2])
     },
     /expected 'fn' to be 'Function' or 'Array', got 'Number'/,
@@ -88,7 +90,7 @@ test("partition - invalid", t => {
 
   t.throws(
     () => {
-      // @ts-expect-error No overload matches this call
+      // @ts-expect-error ... type 'string' is not assignable to ... type 'readonly number[]'
       partition(isEven, "not-an-array")
     },
     /expected 'input' to be 'Array'/,
@@ -111,14 +113,14 @@ only what it adds, eg. its signatures and its errors.
 ### Grouping
 
 A function's tests live in `test/valid.ts`, `test/edge.ts` and
-`test/invalid.ts`, without `.test` in the name. Each file holds one top-level
+`test/invalid.ts`, without `.test` in the name. Each file contains one top-level
 `test("fn - group")`:
 
 | Group          | When to include                                                                                                                          |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| :------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
 | `fn - valid`   | Always — calls that show its own behaviour, with input of the right type: uncurried calls first, then curried ones and calls in a `pipe` |
 | `fn - edge`    | When the function has edge cases worth their own group                                                                                   |
-| `fn - invalid` | Always — every call that throws, with its message. Covers both `fn` and `input` validation                                               |
+| `fn - invalid` | Always — every call that throws, with its message. Covers the guards of both `fn` and `input`                                            |
 | `fn - aliases` | When the function has aliases (`zipToObj`, `size`, etc.)                                                                                 |
 
 Order matters: valid first (simplest call first, then composition), edge second,
@@ -155,7 +157,7 @@ test("partition - valid", t => {
     t.deepEqual(
       partition([item => item.comments, isSomething], items),
       [[{ id: 1, comments: [] }], [{ id: 2 }]],
-      "given [a predicate pipe] should [partition using the composed predicate]"
+      "given [a pipe array] should [partition using the composed predicate]"
     )
   }
 
@@ -173,10 +175,9 @@ Do NOT use `{}` blocks for simple one-liner assertions.
 
 ### `@ts-expect-error` only for invalid input
 
-Use `@ts-expect-error` exclusively in the `invalid` group, where the test
-intentionally passes wrong types to verify runtime validation. Never use it to
-work around type inference issues — if a test needs a cast, the API needs
-fixing.
+Use `@ts-expect-error` exclusively in the `invalid` group, where the test passes
+a wrong type on purpose, to test the runtime guard. Never use it to work around
+type inference issues — if a test needs a cast, the API needs fixing.
 
 Follow it with the TypeScript error, in the form of the type tests: the types
 and the count, `...` for the rest. The reader sees what TypeScript says before
@@ -197,9 +198,7 @@ checks that the error exists, not its text.
 
 ### Runtime error messages reference parameter names
 
-Error messages use quoted parameter names so it's clear which argument is wrong.
-A user seeing this error in their console should immediately know which argument
-to fix:
+Error messages use quoted parameter names so it's clear which argument is wrong:
 
 ```text
 // Good — immediately clear which param failed
@@ -214,7 +213,10 @@ Test regexes match these quoted names:
 
 ```ts
 t.throws(
-  () => partition(42, [1, 2]),
+  () => {
+    // @ts-expect-error ... type 'number' is not assignable to ... type 'UnaryPredicate<number>'
+    partition(42, [1, 2])
+  },
   /expected 'fn' to be 'Function' or 'Array', got 'Number'/,
   "given [a number as fn] should [throw TypeError]"
 )
@@ -222,9 +224,8 @@ t.throws(
 
 ### Tests mirror realistic usage
 
-Tests are how users learn to compose your function. Write them the way you want
-users to write their code — with named functions, readable pipelines, and
-realistic data shapes:
+Write tests the way you want users to write their code — with named functions,
+readable pipelines, and realistic data shapes:
 
 ```ts
 // Good — reads like real code, user can copy-paste this pattern
@@ -234,6 +235,3 @@ partition([pickId, id => id > 0])(items)
 // Avoid — hard to scan, type annotations clutter the assertion
 partition([(item: { id: number }) => item.id, (id: number) => id > 0])(items)
 ```
-
-If a test reads like a chore, the user will treat the function like a chore. If
-a test reads like a clean example, the user will reach for it naturally.

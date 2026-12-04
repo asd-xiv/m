@@ -1,27 +1,29 @@
 # Pipe arrays
 
-An array in a function slot is a pipe. `filter([read("id"), isEqual(1)], items)`
-runs as `filter(pipe(read("id"), isEqual(1)), items)`, with one difference:
-TypeScript types each step of the array from `items`. See
+A function slot is a parameter that accepts a function. An array in a function
+slot is a pipe. `filter([read("id"), isEqual(1)], items)` runs as
+`filter(pipe(read("id"), isEqual(1)), items)`, with one difference: TypeScript
+types each step of the array from `items`. See
 [decision 05](../decisions/05.read-an-array-as-a-pipe.md).
 
-The reader should walk away knowing:
+The reader should learn:
 
-- **Where it applies** — every function slot, and what that costs a value slot
+- **Where it applies** — every function slot, and why a value slot never takes
+  an array as its value
 - **How a function supports it** — one call in the shell, one error format
 
 A pipe array is not a function: it works only where an m function takes it. To
-name a chain and reuse it elsewhere, eg. in `Array.prototype.filter`, write
+name a pipe and reuse it elsewhere, eg. in `Array.prototype.filter`, write
 `pipe(...)`. When its first step is generic, declare its function type, eg.
 `const findTitle: FindTitle = pipe(read("title"), trim)`.
 
 ## Full example
 
 ```ts
-const todos = [
-  { id: 1, tags: ["a"] },
-  { id: 2, tags: [] },
-]
+import { evolve, filter, filterWith, isEqual, read } from "@asd14/m"
+
+const todo = { id: 1, tags: ["a"] }
+const todos = [todo, { id: 2, tags: [] }]
 
 filter([read("id"), isEqual(1)], todos)
 // => [{ id: 1, tags: ["a"] }]
@@ -29,7 +31,7 @@ filter([read("id"), isEqual(1)], todos)
 filterWith({ tags: [tags => tags.length, isEqual(0)] }, todos)
 // => [{ id: 2, tags: [] }]
 
-evolve({ tags: [tags => tags.length, count => `${count} tags`] }, todos[0])
+evolve({ tags: [tags => tags.length, count => `${count} tags`] }, todo)
 // => { id: 1, tags: "1 tags" }
 
 filter([read("id"), "x"], todos)
@@ -41,7 +43,7 @@ filter([read("id"), "x"], todos)
 ### Every function slot takes a pipe array
 
 The shell turns the slot into a function once, at the first call, with
-`_toFunction`. The `_helper` gets a function and never sees the array:
+`_toFunction`. The internal `_filter` gets a function and never sees the array:
 
 ```ts
 const filter = ((...params: unknown[]) => {
@@ -80,15 +82,17 @@ update({ tags: [] }, todo)
 
 // Good — a function returns the array
 update({ tags: () => [] }, todo)
+// => { id: 1, tags: [] }
 
-// Bad — the array would run as a pipe
+// Bad — the array reads as a pipe
 filterWith({ tags: ["a"] }, todos)
 
 // Good — a predicate compares the array
 filterWith({ tags: tags => isDeepEqual(tags, ["a"]) }, todos)
+// => [{ id: 1, tags: ["a"] }]
 ```
 
-The types carry the rule once: `KeyMorphism` and `KeyMatcher` exclude
+The types state the rule once: `KeyMorphism` and `KeyMatcher` exclude
 `readonly unknown[]` from their plain-value branch.
 
 ### A pipe passes one value
@@ -105,14 +109,20 @@ first step to the input, but it cannot carry the output of a generic step, eg.
 type gives it that type:
 
 ```ts
+type Todo = { id: number; title: string; tags: string[] }
+
+const todos: Todo[] = [{ id: 1, title: "Buy milk", tags: ["a"] }]
+
 // Good — inc takes a number
 map([read("id"), inc, toString], todos)
+// => ["2"]
 
 // Bad — `title` is `unknown` after the generic read("title")
 filter([read("title"), title => title.length > 3], todos)
 
 // Good — the lambda names its input
 filter([read("title"), (title: string) => title.length > 3], todos)
+// => [{ id: 1, title: "Buy milk", tags: ["a"] }]
 
 // Bad — two generic steps in a row
 map([read("tags"), flatten(1)], todos)
@@ -124,6 +134,7 @@ type FindTags = (todo: Todo) => string[]
 const findTags: FindTags = pipe(read("tags"), flatten(1))
 
 map(findTags, todos)
+// => [["a"]]
 ```
 
 ### Show a pipe array in the type tests
