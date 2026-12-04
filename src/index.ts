@@ -84,6 +84,7 @@ export * from "./values/values.js"
 export * from "./write/write.js"
 
 // String
+export * from "./dedent/dedent.js"
 export * from "./escape/escape.js"
 export * from "./escape/html/escape-html.js"
 export * from "./escape/reg-exp/escape-reg-exp.js"

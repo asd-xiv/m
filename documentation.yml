@@ -80,6 +80,7 @@ toc:
   - values
   - write
   - name: "String"
+  - dedent
   - escape
   - escapeHTML
   - escapeRegExp
