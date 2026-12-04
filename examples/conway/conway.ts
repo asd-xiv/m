@@ -32,8 +32,9 @@ const countAliveNeighbours = (
   world: readonly (readonly number[])[]
 ) =>
   pipe(
-    map(([rOffset, cOffset]: [number, number]) =>
-      read([rIndex + rOffset, cIndex + cOffset], 0, world)
+    map(
+      ([rOffset, cOffset]: [number, number]) =>
+        read([rIndex + rOffset, cIndex + cOffset], world) ?? 0
     ),
     sum
   )(NEIGHBOUR_OFFSETS)
