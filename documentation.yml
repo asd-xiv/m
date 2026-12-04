@@ -13,6 +13,7 @@ toc:
   - definedWins
   - i
   - isDeepEqual
+  - isEmpty
   - isEqual
   - rightWins
   - somethingWins
