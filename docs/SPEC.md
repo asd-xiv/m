@@ -31,6 +31,7 @@ function and the bad part
 - [Domain Vocabulary](#domain-vocabulary)
 - [Principles](#principles)
   - [1. Data flows top-down, effortlessly, through the pipes](#1-data-flows-top-down-effortlessly-through-the-pipes)
+  - [2. Types stay out of the way of the verbs](#2-types-stay-out-of-the-way-of-the-verbs)
 - [Rules](#rules)
   - [1. Take the input last, and return a step without it](#1-take-the-input-last-and-return-a-step-without-it)
   - [2. Never share an optional parameter's type with the input](#2-never-share-an-optional-parameters-type-with-the-input)
@@ -39,9 +40,8 @@ function and the bad part
   - [5. Read a matcher as sugar over `isMatch`](#5-read-a-matcher-as-sugar-over-ismatch)
   - [6. Give each concept one rule, in every function](#6-give-each-concept-one-rule-in-every-function)
   - [7. Pass a callback only the item](#7-pass-a-callback-only-the-item)
-  - [8. Leave out a feature TypeScript cannot type cleanly](#8-leave-out-a-feature-typescript-cannot-type-cleanly)
-  - [9. Meet what users of similar functions expect](#9-meet-what-users-of-similar-functions-expect)
-  - [10. Name the function and the path in an error](#10-name-the-function-and-the-path-in-an-error)
+  - [8. Meet what users of similar functions expect](#8-meet-what-users-of-similar-functions-expect)
+  - [9. Name the function and the path in an error](#9-name-the-function-and-the-path-in-an-error)
 
 <!-- vim-markdown-toc -->
 
@@ -53,7 +53,7 @@ function and the bad part
 | Predicate      | A function that returns a boolean, eg. `x => x > 18`.                                                                                                                                                                   |
 | Predicate step | A step that returns a boolean, eg. `isEqual(1)`.                                                                                                                                                                        |
 | Strategy       | `(left, right) =>` one of the two values, eg. `definedWins`.                                                                                                                                                            |
-| Comparator     | `(a, b) =>` a number that orders `a` and `b`, as `Array.prototype.sort` accepts. It returns an order, where a strategy returns one of the values, eg. the callback of `sortBy`.                                         |
+| Comparator     | `(a, b) =>` a number that orders `a` and `b`, as `Array.prototype.sort` accepts, eg. the callback of `sortBy`. It returns an order, where a strategy returns one of the values.                                         |
 | Reducer        | `(acc, item) =>` the next `acc`, eg. the callback of `reduce`.                                                                                                                                                          |
 | Matcher        | An object, sugar over a predicate. Each key accepts a value, a predicate or an array of steps, see [Read a matcher as sugar over `isMatch`](#5-read-a-matcher-as-sugar-over-ismatch).                                   |
 | Patcher        | An object, sugar over a setter. Each key accepts a value, a function `(currentValue, source) => newValue` or an array of steps. `update` and `evolve` write the result to the key. In `evolve`, a key accepts no value. |
@@ -69,22 +69,16 @@ works.
 Plain chain of verbs:
 
 ```ts
+type Todo = { tags: (number | number[])[][] }
+type FindTags = (todo: Todo) => (number | number[])[]
+
 // Effortless: each step takes the output of the step above
-pipe(
-  read("tags"),
-  flatten(1)
-)({
-  tags: [[1], [2, [3]]]
-})
-// => [1, 2, [3]]
+const findTags: FindTags = pipe(read("tags"), flatten(1))
 
 // Effort: a lambda routes `tags` into a method
-pipe(
-  read("tags"),
-  tags => tags.flat(1)
-)({
-  tags: [[1], [2, [3]]]
-})
+const findTags: FindTags = pipe(read("tags"), tags => tags.flat(1))
+
+findTags({ tags: [[1], [2, [3]]] })
 // => [1, 2, [3]]
 ```
 
@@ -125,9 +119,26 @@ R.filter(
 )
 ```
 
+### 2. Types stay out of the way of the verbs
+
+A user writes the verbs of a pipe as plain JavaScript, eg.
+`pipe(read("ids"), sort)`.
+
+```ts
+type Todo = { tags: number[][] }
+
+// Effort: a cast among the verbs
+const findTagIds = pipe(read("tags") as (todo: Todo) => number[][], flatten(1))
+
+// Effortless: the declared type gives the pipe its input
+type FindTagIds = (todo: Todo) => number[]
+
+const findTagIds: FindTagIds = pipe(read("tags"), flatten(1))
+```
+
 ## Rules
 
-The rules below make the principle testable.
+The rules below make the principles testable.
 
 ### 1. Take the input last, and return a step without it
 
@@ -149,15 +160,14 @@ Strategies are the exception, eg. `definedWins`: they are not curried, because
 use `defaultTo`:
 
 ```ts
-pipe(read("port"), defaultTo(3000))({ port: undefined })
+type Config = { port?: number }
+type FindPort = (config: Config) => number
+
+const findPort: FindPort = pipe(read("port"), defaultTo(3000))
+
+findPort({ port: undefined })
 // => 3000
 ```
-
-<!--
-  sh41: a strategy chooses between two values, so it needs both, and a pipe
-  step gets one. A curried signature cannot serve both the merge and a pipe
-  step. Decided 2026-12-01.
--->
 
 ### 2. Never share an optional parameter's type with the input
 
@@ -178,9 +188,10 @@ map(trim, ["  a  ", " b"])
 
 ### 3. Never mutate the input
 
-A function should never mutate an input. To update one, it copies only what it
-changes, and shares the rest. An array parameter is `readonly T[]`, a returned
-array is `T[]`.
+A function should never mutate an input.
+
+- To update one, copy only what you change, and share the rest
+- An array parameter is `readonly T[]`, a returned array is `T[]`
 
 ```ts
 // Bad: Array.prototype.sort sorts in place, and the caller's array changes
@@ -208,8 +219,10 @@ map([trim, split(","), join(";")], [" a,b ", "c "])
 // => ["a;b", "c"]
 ```
 
-The array also types where m's inline `pipe()` cannot yet: TypeScript types each
-step of the array from the input.
+The array also types a generic first step, eg. `read("id")`: TypeScript types it
+from the input. It cannot type a generic step right after another one, eg.
+`[read("tags"), flatten(1)]`: declare a pipe for those, see principle 2. An
+inline `pipe()` types its steps before it sees the input, and fails.
 
 ```ts
 // Bad: m's pipe() types `read("id")` before it sees `todos`, and fails
@@ -239,7 +252,7 @@ A `*With` function that accepts a matcher tests each item with
 returns `true`:
 
 | Key of the matcher | Its test                                             |
-| ------------------ | ---------------------------------------------------- |
+| :----------------- | :--------------------------------------------------- |
 | `key: value`       | `[read("key"), isEqual(value)]`                      |
 | `key: predicate`   | `[read("key"), predicate]`                           |
 | `key: [f, g]`      | `[read("key"), f, g]`                                |
@@ -251,7 +264,7 @@ returns `true`:
 ### 6. Give each concept one rule, in every function
 
 | Concept              | Rule                                                                                                                                            |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| :------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
 | A predicate passes   | when it returns `true`, not a truthy value                                                                                                      |
 | Two values are equal | SameValueZero, as `Array.prototype.includes`                                                                                                    |
 | A key                | an own key, read with `Object.hasOwn`, `__proto__` included                                                                                     |
@@ -296,28 +309,13 @@ mapIndexed((item, index) => `${index}:${item}`, ["a", "b"])
 > a lambda: `map(user => update({ fullName: … }, user))`. Keep `source`, or
 > remove it?
 
-### 8. Leave out a feature TypeScript cannot type cleanly
-
-When TypeScript cannot type a feature without a quirk, eg. a union input or a
-`@ts-expect-error` in the caller's code, m should not support it.
-
-```ts
-// Bad: `all` wraps a non-array input, so its input type is `T | T[]`
-all(isNumber, 5)
-// => true
-
-// Good: the input is an array, and anything else throws
-all(isNumber, 5)
-// throws "@asd14/m/all: expected 'input' to be 'Array', got 'Number'"
-```
-
-### 9. Meet what users of similar functions expect
+### 8. Meet what users of similar functions expect
 
 Before you name a function in m, look at the functions that do the same job in
-other major libraries, eg. lodash, Ramda, Remeda and es-toolkit. A user who
-knows one of them should get what they expect from m's function. m is not a copy
-of any of them: it adds what fits the function's job and spares a wrapper. Use
-this rule as inspiration, and as the tie breaker when two other rules conflict.
+other major libraries, eg. lodash, Ramda, Remeda and es-toolkit.
+
+Use this rule as inspiration, and as the tie breaker when two other rules
+conflict.
 
 ```ts
 // Bad: lodash's isObject is true for an array, so the same name for a
@@ -332,12 +330,7 @@ isPlainObject([])
 // see principle 1
 ```
 
-<!--
-  sh41: m is not a Ramda copy. The *With variants accept an object where Ramda
-  accepts only a function, to spare a wrapper. Decided 2026-12-03.
--->
-
-### 10. Name the function and the path in an error
+### 9. Name the function and the path in an error
 
 A `TypeError` should name the public function, and the path to the bad part, eg.
 an item of an array of steps or a key of a patcher. It should name a callback's
