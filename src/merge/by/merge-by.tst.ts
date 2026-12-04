@@ -2,8 +2,8 @@ import { expect, test, describe } from "tstyche"
 
 import { mergeBy } from "./merge-by.js"
 import type { PlainObject } from "../../../types/object.js"
+import { defaultTo } from "../../default-to/default-to.js"
 import { isSomething } from "../../is/is.js"
-import { isEqual } from "../../is-equal/is-equal.js"
 import { definedWins } from "../defined-wins/defined-wins.js"
 
 // Typed `(left: unknown, right: unknown) => unknown`, not as a PickStrategy
@@ -21,7 +21,7 @@ describe("mergeBy", () => {
     expect(mergeBy(definedWins, defaults, { port: 8080 })).type.toBe<Settings>()
 
     // given [a curried function as the strategy] should [return PlainObject]
-    expect(mergeBy(isEqual, defaults, { port: 1 })).type.toBe<PlainObject>()
+    expect(mergeBy(defaultTo, defaults, { port: 1 })).type.toBe<PlainObject>()
   })
 
   test("mergeBy - curried", () => {

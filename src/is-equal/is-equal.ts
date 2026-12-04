@@ -1,10 +1,14 @@
 type IsEqualFn = {
-  <T>(a: T, b: T): boolean
-
   // Curried: T comes from where the predicate is used, eg. the key of a
   // matcher, not from `a`. `isEqual(7)` then takes `number | undefined` on an
-  // optional key, and `a` is checked against T
+  // optional key, and `a` is checked against T. First, because TypeScript
+  // types a failed call by the first overload that takes its arguments: a
+  // wrong `a` reports one error, and no second one on the result
   <T>(a: NoInfer<T>): (b: T) => boolean
+
+  // Last, because TypeScript reads a function passed as a value by its last
+  // overload: a bare `isEqual` is a predicate of two values
+  <T>(a: T, b: T): boolean
 }
 
 const _isEqual = (a: unknown, b: unknown): boolean =>

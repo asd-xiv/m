@@ -3,7 +3,7 @@ import { describe, expect, test } from "tstyche"
 import { mergeDeepBy } from "./merge-deep-by.js"
 import type { MergeDeepByFields, MergeDeepByPatch } from "./merge-deep-by.js"
 import type { PlainObject } from "../../../types/object.js"
-import { isEqual } from "../../is-equal/is-equal.js"
+import { defaultTo } from "../../default-to/default-to.js"
 import { definedWins } from "../defined-wins/defined-wins.js"
 import { rightWins } from "../right-wins/right-wins.js"
 import type { PickStrategy } from "../types/strategy.js"
@@ -143,7 +143,7 @@ describe("mergeDeepBy", () => {
     // given [a curried function as the strategy] should [return PlainObject]
     {
       expect(
-        mergeDeepBy(isEqual, defaults, { mode: "edit" })
+        mergeDeepBy(defaultTo, defaults, { mode: "edit" })
       ).type.toBe<PlainObject>()
     }
 
@@ -160,7 +160,7 @@ describe("mergeDeepBy", () => {
     // given [a curried function in fields] should [type its key as unknown]
     {
       const state = mergeDeepBy(
-        { strategy: definedWins, fields: { mode: isEqual } },
+        { strategy: definedWins, fields: { mode: defaultTo } },
         defaults,
         { mode: "edit" }
       )

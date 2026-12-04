@@ -110,7 +110,7 @@ type MergeDeepByOptions<S, F> = {
   fields?: F
 }
 
-// A curried function, eg. isEqual, passes as a PickStrategy, see
+// A curried function, eg. defaultTo, passes as a PickStrategy, see
 // IsPickStrategy. It can return anything, so the result is PlainObject
 type MergeDeepByReturn<S, T, F> =
   IsPickStrategy<S> extends true ? MergeDeepByResult<T, F> : PlainObject

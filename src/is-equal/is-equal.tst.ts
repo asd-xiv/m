@@ -42,5 +42,14 @@ describe("isEqual", () => {
   test("isEqual - invalid input", () => {
     // @ts-expect-error Argument of type 'string' is not assignable to parameter of type 'number'
     isEqual(1, "2")
+
+    type Status = "done" | "open"
+    type IsDone = (status: Status) => boolean
+
+    // A declared type checks the value
+    // @ts-expect-error Argument of type '"dnoe"' is not assignable to parameter of type 'Status'.
+    const isDone: IsDone = isEqual("dnoe")
+
+    expect(isDone).type.toBe<IsDone>()
   })
 })
