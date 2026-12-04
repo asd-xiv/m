@@ -70,16 +70,16 @@ Plain chain of verbs:
 
 ```ts
 type Todo = { tags: (number | number[])[][] }
-type FindTags = (todo: Todo) => (number | number[])[]
+type FindTags = (todo: Todo) => number[]
 
 // Effortless: each step takes the output of the step above
-const findTags: FindTags = pipe(read("tags"), flatten(1))
+const findTags: FindTags = pipe(read("tags"), flatten)
 
 // Effort: a lambda routes `tags` into a method
-const findTags: FindTags = pipe(read("tags"), tags => tags.flat(1))
+const findTags: FindTags = pipe(read("tags"), tags => tags.flat(2))
 
 findTags({ tags: [[1], [2, [3]]] })
-// => [1, 2, [3]]
+// => [1, 2, 3]
 ```
 
 Deep TypeScript:
