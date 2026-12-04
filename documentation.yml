@@ -61,6 +61,7 @@ toc:
   - sortWith
   - slice
   - splitInGroupsOf
+  - splitInGroupsWhen
   - startsWith
   - take
   - takeLast
