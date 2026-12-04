@@ -2,6 +2,7 @@ import { expect, test, describe } from "tstyche"
 
 import { find } from "./find.js"
 import { isSomething } from "../is/is.js"
+import { isMatch } from "../is-match/is-match.js"
 
 const isEven = (input: number): boolean => input % 2 === 0
 
@@ -90,6 +91,18 @@ describe("find", () => {
       number | undefined
     >()
     expect(find(isNumber)(mixed)).type.toBe<number | undefined>()
+  })
+
+  test("find - with isMatch", () => {
+    type DoneTask = { id: number; status: "done" }
+    type OpenTask = { id: number; status: "open" }
+    const tasks: (DoneTask | OpenTask)[] = [{ id: 1, status: "done" }]
+
+    // The type guard overloads come first, so isMatch takes its item type
+    // from the input
+    expect(find(isMatch({ status: "done" }), tasks)).type.toBe<
+      DoneTask | undefined
+    >()
   })
 
   test("find - invalid input", () => {

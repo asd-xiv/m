@@ -1,18 +1,112 @@
-import type { Matcher } from "../../types/object.matcher.js"
+import type { AnyMorphism } from "../../types/function.js"
+import type { PlainObject } from "../../types/object.js"
+import type {
+  KeyMatcher,
+  Matcher,
+  MatcherShape,
+} from "../../types/object.matcher.js"
 
 import { _buildMatch } from "../utils/build-match.js"
 
-type IsMatchFn = {
-  // Uncurried: T inferred from input, matcher validated against it
-  <T extends Record<string, unknown>>(match: Matcher<T>, input: T): boolean
+// The keys of every member of a union, not only the ones all members share
+type AnyKey<T> = T extends unknown ? keyof T : never
 
-  // Curried: T inferred from matcher, returned fn accepts any record.
-  // The returned predicate is intentionally loose (Record<string, unknown>)
-  // because the matcher may contain negation keys ("!key") whose runtime
-  // semantics cannot be captured at the type level.
-  <T extends Record<string, unknown>>(
-    match: Matcher<T>
-  ): (input: Record<string, unknown>) => boolean
+// The values of the key K in every member of a union, `undefined` for a member
+// without it
+type AnyValue<T, K> = T extends unknown
+  ? K extends keyof T
+    ? T[K]
+    : undefined
+  : never
+
+// The matcher of a step, checked against the item type. One matcher for every
+// member of a union, eg. `status` takes `"done" | "open"`, and a key one member
+// has, eg. `doneAt`, takes `number | undefined`
+type StepMatcher<T> = {
+  [K in Extract<AnyKey<T>, string>]?: KeyMatcher<AnyValue<T, K>>
+} & { [key: `!${string}`]: unknown }
+
+// The keys of a matcher, without the `!` ones, that no member of the item type
+// has. As the constraint of the item type, each one is an error, eg. a typo
+type MissingKeys<M, T> = {
+  [K in keyof MatcherShape<M> as K extends AnyKey<T> ? never : K]: unknown
+}
+
+// The members of V that a predicate F can pass: a type guard drops each member
+// it excludes, any other predicate keeps them all
+type GuardKept<V, F, C = V> = C extends unknown
+  ? F extends (input: V) => input is Exclude<V, C>
+    ? never
+    : C
+  : never
+
+// The values of a key that can pass its key matcher F. A matcher value that
+// can be `undefined` may be missing, so it narrows nothing, nor does a pipe
+type NarrowValue<V, F> = undefined extends F
+  ? V
+  : [F] extends [AnyMorphism]
+    ? GuardKept<V, F>
+    : [F] extends [readonly unknown[]]
+      ? V
+      : Extract<V, F> | Extract<F, V>
+
+// The member U with each key of N narrowed to its type in N. A key whose type
+// excludes `undefined` becomes required, eg. `at?: number` matched by
+// `isSomething`
+type NarrowKeys<U, N> = {
+  [
+    K in keyof U as K extends keyof N ? (undefined extends N[K] ? K : never) : K
+  ]: K extends keyof N ? N[K] : U[K]
+} & {
+  [
+    K in keyof U as K extends keyof N
+      ? undefined extends N[K]
+        ? never
+        : K
+      : never
+  ]-?: K extends keyof N ? N[K] : never
+} extends infer R
+  ? { [K in keyof R]: R[K] }
+  : never
+
+// The members of U that can match the matcher shape S, with each key of S
+// narrowed to the values that pass. A member with a key no value can pass
+// drops out. Over `Extract<keyof S, string>`, not `keyof S`: a key that S may
+// lack would be optional in N too, and add `undefined` to the narrowed type
+type NarrowItem<U, S> = U extends unknown
+  ? {
+      [K in Extract<keyof S, string>]: NarrowValue<
+        K extends keyof U ? U[K] : undefined,
+        S[K]
+      >
+    } extends infer N
+    ? true extends {
+        [K in keyof N]: [N[K]] extends [never] ? true : false
+      }[keyof N]
+      ? never
+      : NarrowKeys<U, N>
+    : never
+  : never
+
+type IsMatchFn = {
+  // Curried: a type guard. The item type comes from the context, eg. the input
+  // of `filter`, else from the keys of the matcher. First, because TypeScript
+  // types a failed call by the first overload that takes its arguments: a step
+  // with a wrong matcher stays a type guard, and the outer call reports no
+  // second error
+  <
+    const M extends StepMatcher<NoInfer<T>>,
+    T extends MissingKeys<M, T> & PlainObject = Record<
+      keyof MatcherShape<M>,
+      unknown
+    > &
+      PlainObject,
+  >(
+    match: M
+  ): (input: T) => input is Extract<NarrowItem<T, MatcherShape<M>>, T>
+
+  // Uncurried: the input gives the item type, and checks the matcher against it
+  <T extends PlainObject>(match: Matcher<T>, input: T): boolean
 }
 
 /**
@@ -25,6 +119,10 @@ type IsMatchFn = {
  * For each key of `match`, `isMatch` reads the input's value under that key,
  * `undefined` when the input lacks it, and compares the two. So
  * `{ ownerId: undefined }` matches an object that has no `ownerId`.
+ *
+ * Without the input, `isMatch` returns a type guard: `filter`, `find` and
+ * `partition` keep the item types the matcher can pass, eg. the done tasks of
+ * a union of done and open tasks.
  *
  * @param {Object} match - Subset of properties to test against
  * @param {Object} input - Object to test
@@ -61,11 +159,18 @@ type IsMatchFn = {
  * isMatch({ tags: tags => tags.length === 1 })({ tags: ["a"] })
  * // => true
  *
- * pipe(
- *   filter(isMatch({ role: "admin" })),
- *   map(pick(["id", "name"]))
- * )(users)
- * // => [{ id: 1, name: "Alice" }]
+ * type Task =
+ *   | { id: number; status: "done"; doneAt: number }
+ *   | { id: number; status: "open" }
+ *
+ * const tasks: Task[] = [
+ *   { id: 1, status: "done", doneAt: 1764806400 },
+ *   { id: 2, status: "open" },
+ * ]
+ *
+ * // The items are `{ id: number; status: "done"; doneAt: number }`
+ * filter(isMatch({ status: "done" }), tasks)
+ * // => [{ id: 1, status: "done", doneAt: 1764806400 }]
  *
  * @name isMatch
  * @tag Object

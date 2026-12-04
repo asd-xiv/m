@@ -2,6 +2,7 @@ import { describe, expect, test } from "tstyche"
 
 import { partition } from "./partition.js"
 import { isSomething } from "../is/is.js"
+import { isMatch } from "../is-match/is-match.js"
 
 const isEven = (input: number): boolean => input % 2 === 0
 
@@ -61,6 +62,18 @@ describe("partition", () => {
       [number[], (null | undefined)[]]
     >()
     expect(partition(isNumber)(mixed)).type.toBe<[number[], string[]]>()
+  })
+
+  test("partition - with isMatch", () => {
+    type DoneTask = { id: number; status: "done" }
+    type OpenTask = { id: number; status: "open" }
+    const tasks: (DoneTask | OpenTask)[] = [{ id: 1, status: "done" }]
+
+    // The type guard overloads come first, so isMatch takes its item type
+    // from the input
+    expect(partition(isMatch({ status: "done" }), tasks)).type.toBe<
+      [DoneTask[], OpenTask[]]
+    >()
   })
 
   test("partition - invalid input", () => {

@@ -16,6 +16,12 @@ import { type } from "../type/type.js"
 import { _toFunction } from "../utils/to-function.js"
 
 type FilterFn = {
+  // A type guard narrows the items, as Array.prototype.filter does. First,
+  // because TypeScript takes the context of an inner call, eg. `isMatch(…)`,
+  // from the first overload only
+  <T, S extends T>(fn: (input: T) => input is S, input: readonly T[]): S[]
+  <T, S extends T>(fn: (input: T) => input is S): (input: readonly T[]) => S[]
+
   // Predicate pipe overloads (most specific first, least common)
   <T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
     fns: PipePredicates10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>,
@@ -81,10 +87,6 @@ type FilterFn = {
 
   <T>(fns: PipePredicates1<T>, input: readonly T[]): T[]
   <T>(fns: PipePredicates1<T>): (input: readonly T[]) => T[]
-
-  // A type guard narrows the items, as Array.prototype.filter does
-  <T, S extends T>(fn: (input: T) => input is S, input: readonly T[]): S[]
-  <T, S extends T>(fn: (input: T) => input is S): (input: readonly T[]) => S[]
 
   // Single predicate (most common, last so error messages reference this)
   <T>(fn: UnaryPredicate<T>, input: readonly T[]): T[]
