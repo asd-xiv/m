@@ -3,6 +3,7 @@ toc:
   - converge
   - curry
   - debounce
+  - not
   - pipe
   - pipeP
   - throttle

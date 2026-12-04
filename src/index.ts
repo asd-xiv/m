@@ -2,6 +2,7 @@
 export * from "./converge/converge.js"
 export * from "./curry/curry.js"
 export * from "./debounce/debounce.js"
+export * from "./not/not.js"
 export * from "./pipe/pipe.js"
 export * from "./pipe/promise/pipe-p.js"
 export * from "./throttle/throttle.js"

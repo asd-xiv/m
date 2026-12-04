@@ -36,9 +36,9 @@ export default [
             checks: [
               {
                 pattern:
-                  "^@asd14/m/\\w+: expected '[\\w.[\\]()]+' to be '\\w+' or '\\w+', got '\\w+'",
+                  "^@asd14/m/\\w+: expected '[\\w.[\\]()]+' to be '\\w+'(, '\\w+')* or '\\w+', got '\\w+'",
                 message:
-                  "Format: @asd14/m/<fn>: expected '<param>' to be '<Type>' or '<Type>', got '<Actual>'. A param may be a path, eg. 'fns[0]', 'patcher.tags' or 'fn(input[0])'",
+                  "Format: @asd14/m/<fn>: expected '<param>' to be '<Type>' or '<Type>', got '<Actual>', with more types as a list, eg. 'String', 'Array' or 'Object'. A param may be a path, eg. 'fns[0]', 'patcher.tags' or 'fn(input[0])'",
               },
               {
                 pattern:
