@@ -87,6 +87,15 @@ type PartitionFn = {
   <T>(fns: PipePredicates1<T>, input: readonly T[]): [T[], T[]]
   <T>(fns: PipePredicates1<T>): (input: readonly T[]) => [T[], T[]]
 
+  // A type guard narrows the items, as Array.prototype.filter does
+  <T, S extends T>(
+    fn: (input: T) => input is S,
+    input: readonly T[]
+  ): [S[], Exclude<T, S>[]]
+  <T, S extends T>(
+    fn: (input: T) => input is S
+  ): (input: readonly T[]) => [S[], Exclude<T, S>[]]
+
   // Single predicate (most common, last so error messages reference this)
   <T>(fn: UnaryPredicate<T>, input: readonly T[]): [T[], T[]]
   <T>(fn: UnaryPredicate<T>): (input: readonly T[]) => [T[], T[]]
@@ -142,10 +151,15 @@ const _partition = (
  * )
  * // => [[{ id: 1, comments: [] }], [{ id: 2 }]]
  *
- * pipe(
+ * type Signs = { positives: number[]; rest: number[] }
+ * type ToSigns = (input: number[]) => Signs
+ *
+ * const toSigns: ToSigns = pipe(
  *   partition(x => x > 0),
  *   ([positives, rest]) => ({ positives, rest })
- * )([-1, 2, -3, 4])
+ * )
+ *
+ * toSigns([-1, 2, -3, 4])
  * // => { positives: [2, 4], rest: [-1, -3] }
  *
  * @name partition

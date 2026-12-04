@@ -82,6 +82,10 @@ type FilterFn = {
   <T>(fns: PipePredicates1<T>, input: readonly T[]): T[]
   <T>(fns: PipePredicates1<T>): (input: readonly T[]) => T[]
 
+  // A type guard narrows the items, as Array.prototype.filter does
+  <T, S extends T>(fn: (input: T) => input is S, input: readonly T[]): S[]
+  <T, S extends T>(fn: (input: T) => input is S): (input: readonly T[]) => S[]
+
   // Single predicate (most common, last so error messages reference this)
   <T>(fn: UnaryPredicate<T>, input: readonly T[]): T[]
   <T>(fn: UnaryPredicate<T>): (input: readonly T[]) => T[]
@@ -127,10 +131,14 @@ const _filter = (fn: AnyMorphism, input: unknown[]): unknown[] => {
  * filter([read("id"), isEqual(1)], [{ id: 1 }, { id: 2 }, { id: 1 }])
  * // => [{ id: 1 }, { id: 1 }]
  *
- * pipe(
+ * type ToDoubledPositives = (input: number[]) => number[]
+ *
+ * const toDoubledPositives: ToDoubledPositives = pipe(
  *   filter(x => x > 0),
  *   map(x => x * 2)
- * )([-1, 2, -3, 4])
+ * )
+ *
+ * toDoubledPositives([-1, 2, -3, 4])
  * // => [4, 8]
  *
  * @name filter

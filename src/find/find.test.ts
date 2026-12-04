@@ -53,8 +53,10 @@ test("find - curried", t => {
     "given [isSomething predicate] should [return first non-null/undefined value]"
   )
 
+  const nothing: (number | null | undefined)[] = [null, undefined]
+
   t.equal(
-    find(isSomething)([null, undefined]),
+    find(isSomething)(nothing),
     undefined,
     "given [no matching elements] should [return undefined]"
   )

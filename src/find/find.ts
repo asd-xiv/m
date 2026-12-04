@@ -89,6 +89,15 @@ type FindFn = {
   <T>(fns: PipePredicates1<T>, input: readonly T[]): T | undefined
   <T>(fns: PipePredicates1<T>): (input: readonly T[]) => T | undefined
 
+  // A type guard narrows the items, as Array.prototype.filter does
+  <T, S extends T>(
+    fn: (input: T) => input is S,
+    input: readonly T[]
+  ): S | undefined
+  <T, S extends T>(
+    fn: (input: T) => input is S
+  ): (input: readonly T[]) => S | undefined
+
   // Single predicate (most common, last so error messages reference this)
   <T>(fn: UnaryPredicate<T>, input: readonly T[]): T | undefined
   <T>(fn: UnaryPredicate<T>): (input: readonly T[]) => T | undefined
@@ -136,10 +145,15 @@ const _find = (fn: AnyMorphism, input: unknown): unknown => {
  * find(item => item.id === 99, [{ id: 1 }, { id: 2 }])
  * // => undefined
  *
- * pipe(
+ * type Item = { id: number }
+ * type FindItemTwo = (input: Item[]) => Item | undefined
+ *
+ * const findItemTwo: FindItemTwo = pipe(
  *   filter(item => item.id > 1),
  *   find(item => item.id === 2)
- * )([{ id: 1 }, { id: 2 }, { id: 3 }])
+ * )
+ *
+ * findItemTwo([{ id: 1 }, { id: 2 }, { id: 3 }])
  * // => { id: 2 }
  *
  * @name find

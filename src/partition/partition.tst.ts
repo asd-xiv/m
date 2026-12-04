@@ -1,6 +1,7 @@
 import { describe, expect, test } from "tstyche"
 
 import { partition } from "./partition.js"
+import { isSomething } from "../is/is.js"
 
 const isEven = (input: number): boolean => input % 2 === 0
 
@@ -48,6 +49,18 @@ describe("partition", () => {
 
       expect(partitionedItems).type.toBe<[{ id: number }[], { id: number }[]]>()
     }
+  })
+
+  test("partition - type guard", () => {
+    const isNumber = (input: number | string): input is number =>
+      typeof input === "number"
+    const mixed: (number | string)[] = [1, "a"]
+
+    // A type guard narrows the items, as Array.prototype.filter does
+    expect(partition(isSomething, [1, null, undefined])).type.toBe<
+      [number[], (null | undefined)[]]
+    >()
+    expect(partition(isNumber)(mixed)).type.toBe<[number[], string[]]>()
   })
 
   test("partition - invalid input", () => {

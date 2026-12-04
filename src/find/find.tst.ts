@@ -1,6 +1,7 @@
 import { expect, test, describe } from "tstyche"
 
 import { find } from "./find.js"
+import { isSomething } from "../is/is.js"
 
 const isEven = (input: number): boolean => input % 2 === 0
 
@@ -77,6 +78,18 @@ describe("find", () => {
 
       expect(find(isEven)(input)).type.toBe<number | undefined>()
     }
+  })
+
+  test("find - type guard", () => {
+    const isNumber = (input: number | string): input is number =>
+      typeof input === "number"
+    const mixed: (number | string)[] = [1, "a"]
+
+    // A type guard narrows the items, as Array.prototype.filter does
+    expect(find(isSomething, [1, null, undefined])).type.toBe<
+      number | undefined
+    >()
+    expect(find(isNumber)(mixed)).type.toBe<number | undefined>()
   })
 
   test("find - invalid input", () => {
