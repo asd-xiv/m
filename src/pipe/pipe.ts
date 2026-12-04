@@ -26,6 +26,63 @@ type PipeMorphisms4<T1, T2, T3, T4, T5> = [
   UnaryMorphism<T3, T4>,
   UnaryMorphism<T4, T5>,
 ]
+type PipeMorphisms5<T1, T2, T3, T4, T5, T6> = [
+  UnaryMorphism<T1, T2>,
+  UnaryMorphism<T2, T3>,
+  UnaryMorphism<T3, T4>,
+  UnaryMorphism<T4, T5>,
+  UnaryMorphism<T5, T6>,
+]
+type PipeMorphisms6<T1, T2, T3, T4, T5, T6, T7> = [
+  UnaryMorphism<T1, T2>,
+  UnaryMorphism<T2, T3>,
+  UnaryMorphism<T3, T4>,
+  UnaryMorphism<T4, T5>,
+  UnaryMorphism<T5, T6>,
+  UnaryMorphism<T6, T7>,
+]
+type PipeMorphisms7<T1, T2, T3, T4, T5, T6, T7, T8> = [
+  UnaryMorphism<T1, T2>,
+  UnaryMorphism<T2, T3>,
+  UnaryMorphism<T3, T4>,
+  UnaryMorphism<T4, T5>,
+  UnaryMorphism<T5, T6>,
+  UnaryMorphism<T6, T7>,
+  UnaryMorphism<T7, T8>,
+]
+type PipeMorphisms8<T1, T2, T3, T4, T5, T6, T7, T8, T9> = [
+  UnaryMorphism<T1, T2>,
+  UnaryMorphism<T2, T3>,
+  UnaryMorphism<T3, T4>,
+  UnaryMorphism<T4, T5>,
+  UnaryMorphism<T5, T6>,
+  UnaryMorphism<T6, T7>,
+  UnaryMorphism<T7, T8>,
+  UnaryMorphism<T8, T9>,
+]
+type PipeMorphisms9<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> = [
+  UnaryMorphism<T1, T2>,
+  UnaryMorphism<T2, T3>,
+  UnaryMorphism<T3, T4>,
+  UnaryMorphism<T4, T5>,
+  UnaryMorphism<T5, T6>,
+  UnaryMorphism<T6, T7>,
+  UnaryMorphism<T7, T8>,
+  UnaryMorphism<T8, T9>,
+  UnaryMorphism<T9, T10>,
+]
+type PipeMorphisms10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> = [
+  UnaryMorphism<T1, T2>,
+  UnaryMorphism<T2, T3>,
+  UnaryMorphism<T3, T4>,
+  UnaryMorphism<T4, T5>,
+  UnaryMorphism<T5, T6>,
+  UnaryMorphism<T6, T7>,
+  UnaryMorphism<T7, T8>,
+  UnaryMorphism<T8, T9>,
+  UnaryMorphism<T9, T10>,
+  UnaryMorphism<T10, T11>,
+]
 
 /**
  * Morphism chain ending with a predicate. The leading functions transform the
@@ -51,6 +108,56 @@ type PipePredicates5<T1, T2, T3, T4, T5> = [
   UnaryMorphism<T3, T4>,
   UnaryMorphism<T4, T5>,
   UnaryPredicate<T5>,
+]
+type PipePredicates6<T1, T2, T3, T4, T5, T6> = [
+  UnaryMorphism<T1, T2>,
+  UnaryMorphism<T2, T3>,
+  UnaryMorphism<T3, T4>,
+  UnaryMorphism<T4, T5>,
+  UnaryMorphism<T5, T6>,
+  UnaryPredicate<T6>,
+]
+type PipePredicates7<T1, T2, T3, T4, T5, T6, T7> = [
+  UnaryMorphism<T1, T2>,
+  UnaryMorphism<T2, T3>,
+  UnaryMorphism<T3, T4>,
+  UnaryMorphism<T4, T5>,
+  UnaryMorphism<T5, T6>,
+  UnaryMorphism<T6, T7>,
+  UnaryPredicate<T7>,
+]
+type PipePredicates8<T1, T2, T3, T4, T5, T6, T7, T8> = [
+  UnaryMorphism<T1, T2>,
+  UnaryMorphism<T2, T3>,
+  UnaryMorphism<T3, T4>,
+  UnaryMorphism<T4, T5>,
+  UnaryMorphism<T5, T6>,
+  UnaryMorphism<T6, T7>,
+  UnaryMorphism<T7, T8>,
+  UnaryPredicate<T8>,
+]
+type PipePredicates9<T1, T2, T3, T4, T5, T6, T7, T8, T9> = [
+  UnaryMorphism<T1, T2>,
+  UnaryMorphism<T2, T3>,
+  UnaryMorphism<T3, T4>,
+  UnaryMorphism<T4, T5>,
+  UnaryMorphism<T5, T6>,
+  UnaryMorphism<T6, T7>,
+  UnaryMorphism<T7, T8>,
+  UnaryMorphism<T8, T9>,
+  UnaryPredicate<T9>,
+]
+type PipePredicates10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> = [
+  UnaryMorphism<T1, T2>,
+  UnaryMorphism<T2, T3>,
+  UnaryMorphism<T3, T4>,
+  UnaryMorphism<T4, T5>,
+  UnaryMorphism<T5, T6>,
+  UnaryMorphism<T6, T7>,
+  UnaryMorphism<T7, T8>,
+  UnaryMorphism<T8, T9>,
+  UnaryMorphism<T9, T10>,
+  UnaryPredicate<T10>,
 ]
 
 // -- pipe overloaded call signatures ------------------------------------------
@@ -85,6 +192,80 @@ type PipeFn = {
     fn4: UnaryMorphism<T4, T5>,
     fn5: UnaryMorphism<T5, O>
   ): UnaryMorphism<T1, O>
+
+  <T1, T2, T3, T4, T5, T6, O>(
+    fn1: UnaryMorphism<T1, T2>,
+    fn2: UnaryMorphism<T2, T3>,
+    fn3: UnaryMorphism<T3, T4>,
+    fn4: UnaryMorphism<T4, T5>,
+    fn5: UnaryMorphism<T5, T6>,
+    fn6: UnaryMorphism<T6, O>
+  ): UnaryMorphism<T1, O>
+
+  <T1, T2, T3, T4, T5, T6, T7, O>(
+    fn1: UnaryMorphism<T1, T2>,
+    fn2: UnaryMorphism<T2, T3>,
+    fn3: UnaryMorphism<T3, T4>,
+    fn4: UnaryMorphism<T4, T5>,
+    fn5: UnaryMorphism<T5, T6>,
+    fn6: UnaryMorphism<T6, T7>,
+    fn7: UnaryMorphism<T7, O>
+  ): UnaryMorphism<T1, O>
+
+  <T1, T2, T3, T4, T5, T6, T7, T8, O>(
+    fn1: UnaryMorphism<T1, T2>,
+    fn2: UnaryMorphism<T2, T3>,
+    fn3: UnaryMorphism<T3, T4>,
+    fn4: UnaryMorphism<T4, T5>,
+    fn5: UnaryMorphism<T5, T6>,
+    fn6: UnaryMorphism<T6, T7>,
+    fn7: UnaryMorphism<T7, T8>,
+    fn8: UnaryMorphism<T8, O>
+  ): UnaryMorphism<T1, O>
+
+  <T1, T2, T3, T4, T5, T6, T7, T8, T9, O>(
+    fn1: UnaryMorphism<T1, T2>,
+    fn2: UnaryMorphism<T2, T3>,
+    fn3: UnaryMorphism<T3, T4>,
+    fn4: UnaryMorphism<T4, T5>,
+    fn5: UnaryMorphism<T5, T6>,
+    fn6: UnaryMorphism<T6, T7>,
+    fn7: UnaryMorphism<T7, T8>,
+    fn8: UnaryMorphism<T8, T9>,
+    fn9: UnaryMorphism<T9, O>
+  ): UnaryMorphism<T1, O>
+
+  <T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, O>(
+    fn1: UnaryMorphism<T1, T2>,
+    fn2: UnaryMorphism<T2, T3>,
+    fn3: UnaryMorphism<T3, T4>,
+    fn4: UnaryMorphism<T4, T5>,
+    fn5: UnaryMorphism<T5, T6>,
+    fn6: UnaryMorphism<T6, T7>,
+    fn7: UnaryMorphism<T7, T8>,
+    fn8: UnaryMorphism<T8, T9>,
+    fn9: UnaryMorphism<T9, T10>,
+    fn10: UnaryMorphism<T10, O>
+  ): UnaryMorphism<T1, O>
+}
+
+const _guardedPipe = (...fns: unknown[]) => {
+  if (fns.length === 0) {
+    throw new TypeError(
+      "@asd14/m/pipe: expected 'fns' to be 'NonEmpty', got 'Empty'"
+    )
+  }
+
+  for (let index = 0, length = fns.length; index < length; index++) {
+    if (typeof fns[index] !== "function") {
+      throw new TypeError(
+        `@asd14/m/pipe: expected 'fns[${index}]' to be 'Function', got '${type(fns[index])}'`
+      )
+    }
+  }
+
+  // Each item is a function, checked above
+  return _pipe(fns as AnyMorphism[])
 }
 
 /**
@@ -118,29 +299,23 @@ type PipeFn = {
  * pipe(split(sep), dropLast, push(newName), join(sep))("src/utils/old.ts")
  * // => "src/utils/index.ts"
  *
+ * @example
+ * type Todo = { id: number; tags: number[][] }
+ *
+ * type FindTagIds = (todo: Todo) => number[]
+ *
+ * // The declared type gives a generic first step its input
+ * const findTagIds: FindTagIds = pipe(read("tags"), flatten(1))
+ *
+ * findTagIds({ id: 1, tags: [[1], [2, 3]] })
+ * // => [1, 2, 3]
+ *
  * @name pipe
  * @tag Function
  *
  * @see {@link pipeP}
  */
-const pipe = ((...fns: unknown[]) => {
-  if (fns.length === 0) {
-    throw new TypeError(
-      "@asd14/m/pipe: expected 'fns' to be 'NonEmpty', got 'Empty'"
-    )
-  }
-
-  for (let index = 0, length = fns.length; index < length; index++) {
-    if (typeof fns[index] !== "function") {
-      throw new TypeError(
-        `@asd14/m/pipe: expected 'fns[${index}]' to be 'Function', got '${type(fns[index])}'`
-      )
-    }
-  }
-
-  // Each item is a function, checked above
-  return _pipe(fns as AnyMorphism[])
-}) as PipeFn
+const pipe = _guardedPipe as PipeFn
 
 export { pipe }
 export type {
@@ -149,9 +324,20 @@ export type {
   PipeMorphisms2,
   PipeMorphisms3,
   PipeMorphisms4,
+  PipeMorphisms5,
+  PipeMorphisms6,
+  PipeMorphisms7,
+  PipeMorphisms8,
+  PipeMorphisms9,
+  PipeMorphisms10,
   PipePredicates1,
   PipePredicates2,
   PipePredicates3,
   PipePredicates4,
   PipePredicates5,
+  PipePredicates6,
+  PipePredicates7,
+  PipePredicates8,
+  PipePredicates9,
+  PipePredicates10,
 }

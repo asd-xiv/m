@@ -2,9 +2,6 @@
 
 ## Deferred
 
-- `pipe.from<T>()`, a typed entry for a pipe whose first step is generic, eg.
-  `pipe.from<Todo>()(read("path"), trim({ chars: "/" }))`. Today the caller
-  types the first step: `pipe((todo: Todo) => todo.path, trim({ chars: "/" }))`
 - Type each step of a pipe array in a patcher or a matcher, as `filter` and
   `map` type theirs. Today `MorphismPipe` types the first input and the last
   output, and its middle steps are `any`, so

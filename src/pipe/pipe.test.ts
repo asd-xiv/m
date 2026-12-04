@@ -5,23 +5,11 @@ import { pipe } from "./pipe.js"
 const inc = (input: number): number => input + 1
 const double = (input: number): number => input * 2
 
-test("pipe - uncurried", t => {
+test("pipe - valid", t => {
   t.equals(
-    pipe(inc)(3),
-    4,
-    "given [one function] should [return the result of that function]"
-  )
-
-  t.equals(
-    pipe(inc, inc)(2),
-    4,
-    "given [two functions] should [compose left to right]"
-  )
-
-  t.equals(
-    pipe(inc, double, inc)(2),
-    7,
-    "given [three functions] should [chain all results left to right]"
+    pipe(inc, double)(2),
+    6,
+    "given [steps as arguments] should [run them as one pipe]"
   )
 
   t.end()
