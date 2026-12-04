@@ -12,6 +12,12 @@ test("_pipe - valid", t => {
     "given [two functions] should [compose them left to right]"
   )
 
+  t.equal(
+    _pipe([increment, double, increment])(1),
+    5,
+    "given [three functions] should [pass each result to the next]"
+  )
+
   t.equal(_pipe([increment])(1), 2, "given [one function] should [apply it]")
 
   t.end()

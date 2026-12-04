@@ -16,17 +16,7 @@ test("_toFunction - valid", t => {
   t.equal(
     _toFunction([increment, double], options)(1),
     4,
-    "given [a pipe array] should [compose left to right]"
-  )
-
-  t.end()
-})
-
-test("_toFunction - edge", t => {
-  t.equal(
-    _toFunction([increment], options)(1),
-    2,
-    "given [a one item array] should [apply it]"
+    "given [a pipe array] should [return a function that runs it]"
   )
 
   t.end()
