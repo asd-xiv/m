@@ -1,9 +1,5 @@
 import type { PlainObject } from "../../../types/object.js"
-import type {
-  MatcherFor,
-  MatcherInput,
-  MatcherShape,
-} from "../../../types/object.matcher.js"
+import type { MatcherFor, MatcherInput } from "../../../types/object.matcher.js"
 
 import { type } from "../../type/type.js"
 import { _buildMatch } from "../../utils/build-match.js"
@@ -16,7 +12,7 @@ type AnyWithResult<T, M, Input> = Input extends readonly [
 ]
   ? boolean
   : [T] extends [never]
-    ? (input: readonly MatcherShape<M>[]) => boolean
+    ? (input: readonly M[]) => boolean
     : (input: readonly T[]) => boolean
 
 // One signature over a matcher and an optional input. The item type comes from
@@ -46,7 +42,7 @@ const _anyWith = (
  * Test if any object of an array satisfies a matcher.
  *
  * A matcher key takes a value, compared with SameValueZero, a predicate, or a
- * pipe chain ending in a predicate. A `!` before a key negates its test. Only
+ * pipe chain ending in a predicate. Negate a test with `not`. Only
  * own keys count. A matcher value is never an array, since an array is a pipe.
  * Match an array with a predicate.
  *
@@ -64,7 +60,7 @@ const _anyWith = (
  * anyWith({ role: "admin" })([{ role: "user" }])
  * // => false
  *
- * anyWith({ "!role": "user" }, [{ role: "user" }, { role: "admin" }])
+ * anyWith({ role: not(isEqual("user")) }, [{ role: "user" }, { role: "admin" }])
  * // => true
  *
  * type Account = { active: boolean; role: string }

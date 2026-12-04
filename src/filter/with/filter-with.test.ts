@@ -2,6 +2,8 @@ import test from "tape"
 
 import { filterWith } from "./filter-with.js"
 import { isSomething } from "../../is/is.js"
+import { isEqual } from "../../is-equal/is-equal.js"
+import { not } from "../../not/not.js"
 
 class Item {
   id = 1
@@ -28,9 +30,13 @@ test("filterWith - uncurried", t => {
   )
 
   t.deepEqual(
-    filterWith({ "!id": 2 }, [{ lorem: 2 }, { lorem: 3 }, { id: 2 }]),
+    filterWith({ id: not(isEqual(2)) }, [
+      { lorem: 2 },
+      { lorem: 3 },
+      { id: 2 },
+    ]),
     [{ lorem: 2 }, { lorem: 3 }],
-    "given [a negation matcher] should [return elements that dont match]"
+    "given [not in a matcher] should [keep the objects that fail its test]"
   )
 
   t.deepEqual(

@@ -1,9 +1,5 @@
 import type { PlainObject } from "../../../types/object.js"
-import type {
-  MatcherFor,
-  MatcherInput,
-  MatcherShape,
-} from "../../../types/object.matcher.js"
+import type { MatcherFor, MatcherInput } from "../../../types/object.matcher.js"
 
 import { type } from "../../type/type.js"
 import { _buildMatch } from "../../utils/build-match.js"
@@ -16,7 +12,7 @@ type CountWithResult<T, M, Input> = Input extends readonly [
 ]
   ? number
   : [T] extends [never]
-    ? (input: readonly MatcherShape<M>[]) => number
+    ? (input: readonly M[]) => number
     : (input: readonly T[]) => number
 
 // One signature over a matcher and an optional input. The item type comes from
@@ -46,7 +42,7 @@ const _countWith = (
  * Count the objects of an array that satisfy a matcher.
  *
  * A matcher key takes a value, compared with SameValueZero, a predicate, or a
- * pipe chain ending in a predicate. A `!` before a key negates its test. Only
+ * pipe chain ending in a predicate. Negate a test with `not`. Only
  * own keys count. A matcher value is never an array, since an array is a pipe.
  * Match an array with a predicate.
  *
@@ -61,7 +57,7 @@ const _countWith = (
  * countWith({ role: "admin" }, [{ role: "admin" }, { role: "user" }])
  * // => 1
  *
- * countWith({ "!deletedAt": isSomething })([{ id: 1 }, { id: 2, deletedAt: 1 }])
+ * countWith({ deletedAt: isNothing }, [{ id: 1 }, { id: 2, deletedAt: 1 }])
  * // => 1
  *
  * countWith({ score: [x => x * 2, x => x > 10] }, [{ score: 3 }, { score: 6 }])

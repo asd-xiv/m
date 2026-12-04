@@ -1,5 +1,5 @@
 import type { PlainObject } from "../../../types/object.js"
-import type { Matcher, MatcherShape } from "../../../types/object.matcher.js"
+import type { Matcher } from "../../../types/object.matcher.js"
 import type { AnyPatcher, Patcher } from "../../../types/object.patcher.js"
 import { type } from "../../type/type.js"
 import { _buildMatch } from "../../utils/build-match.js"
@@ -15,7 +15,7 @@ type UpdateWithFn = {
   <T extends PlainObject>(
     match: Matcher<T>,
     patcher: AnyPatcher
-  ): <U extends MatcherShape<T>>(input: readonly U[]) => U[]
+  ): <U extends T>(input: readonly U[]) => U[]
 }
 
 const _updateWith = (
@@ -47,8 +47,8 @@ const _updateWith = (
  * functions to pipe.
  *
  * A `match` key maps to a value compared with SameValueZero, to a predicate
- * that must return `true`, or to a pipe array ending in a predicate. Prefix a
- * key with `!` to negate it. To match an array value, use a predicate.
+ * that must return `true`, or to a pipe array ending in a predicate. Negate a
+ * test with `not`. To match an array value, use a predicate.
  *
  * Input is never mutated - always returns a new array.
  *
@@ -74,7 +74,7 @@ const _updateWith = (
  * ])
  * // => [{ name: "foo", active: true }, { name: undefined, active: false }]
  *
- * updateWith({ "!active": true }, { count: [x => x + 1, x => x * 2] })([
+ * updateWith({ active: false }, { count: [x => x + 1, x => x * 2] })([
  *   { active: false, count: 1 },
  *   { active: true, count: 1 }
  * ])

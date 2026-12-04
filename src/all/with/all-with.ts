@@ -1,9 +1,5 @@
 import type { PlainObject } from "../../../types/object.js"
-import type {
-  MatcherFor,
-  MatcherInput,
-  MatcherShape,
-} from "../../../types/object.matcher.js"
+import type { MatcherFor, MatcherInput } from "../../../types/object.matcher.js"
 import { type } from "../../type/type.js"
 import { _buildMatch } from "../../utils/build-match.js"
 import { all } from "../all.js"
@@ -15,7 +11,7 @@ type AllWithResult<T, M, Input> = Input extends readonly [
 ]
   ? boolean
   : [T] extends [never]
-    ? (input: readonly MatcherShape<M>[]) => boolean
+    ? (input: readonly M[]) => boolean
     : (input: readonly T[]) => boolean
 
 // One signature over a matcher and an optional input. The item type comes from
@@ -45,7 +41,7 @@ const _allWith = (
  * Test if all objects of an array satisfy a matcher.
  *
  * A matcher key takes a value, compared with SameValueZero, a predicate, or a
- * pipe chain ending in a predicate. A `!` before a key negates its test. Only
+ * pipe chain ending in a predicate. Negate a test with `not`. Only
  * own keys count. A matcher value is never an array, since an array is a pipe.
  * Match an array with a predicate.
  *
@@ -63,7 +59,7 @@ const _allWith = (
  * allWith({ active: true })([{ active: true }, { active: false }])
  * // => false
  *
- * allWith({ "!role": "banned" }, [{ role: "user" }, { role: "admin" }])
+ * allWith({ role: not(isEqual("banned")) }, [{ role: "user" }, { role: "admin" }])
  * // => true
  *
  * type Member = { team: string; active: boolean }

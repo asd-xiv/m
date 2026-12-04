@@ -2,6 +2,8 @@ import test from "tape"
 
 import { removeWith } from "./remove-with.js"
 import { isSomething } from "../../is/is.js"
+import { isEqual } from "../../is-equal/is-equal.js"
+import { not } from "../../not/not.js"
 
 test("removeWith - uncurried", t => {
   t.deepEqual(
@@ -31,9 +33,13 @@ test("removeWith - uncurried", t => {
   )
 
   t.deepEqual(
-    removeWith({ "!id": 2 }, [{ lorem: 2 }, { lorem: 3 }, { id: 2 }]),
+    removeWith({ id: not(isEqual(2)) }, [
+      { lorem: 2 },
+      { lorem: 3 },
+      { id: 2 },
+    ]),
     [{ id: 2 }],
-    "given [a negation matcher] should [remove elements that dont have the field]"
+    "given [not in a matcher] should [remove the objects that fail its test]"
   )
 
   const input = [

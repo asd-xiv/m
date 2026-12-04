@@ -47,9 +47,6 @@ describe("filterWith", () => {
       })(input)
     ).type.toBe<{ id: number }[]>()
 
-    // A negation key is not a key the input needs
-    expect(filterWith({ "!id": 2 })(input)).type.toBe<{ id: number }[]>()
-
     {
       const isPositive = (x: number): boolean => x > 0
 
@@ -96,6 +93,10 @@ describe("filterWith", () => {
 
     // @ts-expect-error Type 'string' is not assignable to type
     filterWith({ id: "uuid" }, input)
+
+    // A key is always a key: negate with `not`, eg. `{ id: not(isEqual(2)) }`
+    // @ts-expect-error Object literal may only specify known properties, and '"!id"' does not exist in type 'Matcher<...>'.
+    filterWith({ "!id": 2 }, input)
 
     // @ts-expect-error Type '[string]' is not assignable to type 'KeyMatcher<string[]> | undefined'.
     filterWith({ tags: ["a"] }, [{ tags: ["a"] }])

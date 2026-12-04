@@ -2,6 +2,8 @@ import test from "tape"
 
 import { isMatch } from "./is-match.js"
 import { isSomething } from "../is/is.js"
+import { isEqual } from "../is-equal/is-equal.js"
+import { not } from "../not/not.js"
 
 test("isMatch - uncurried", t => {
   t.equal(
@@ -136,12 +138,6 @@ test("isMatch - uncurried", t => {
   )
 
   t.equal(
-    isMatch({ "!tagId": isSomething }, { id: 1 } as Record<string, unknown>),
-    true,
-    "given [a negated predicate and a missing key] should [match when the key is nothing]"
-  )
-
-  t.equal(
     isMatch({ a: undefined }, JSON.parse('{"b":1}') as Record<string, unknown>),
     true,
     "given [undefined and a missing key] should [match]"
@@ -172,39 +168,15 @@ test("isMatch - curried", t => {
 
   t.equal(
     isMatch({
-      "name": "John",
-      "!parentId": null,
+      name: "John",
+      parentId: not(isEqual(null)),
     })({
       id: 2,
       parentId: null,
       name: "John",
     }),
     false,
-    "given [a negated matcher key that matches the input value] should [return false]"
-  )
-
-  t.equal(
-    isMatch({
-      "name": "John",
-      "!parentId": null,
-    })({
-      id: 2,
-      name: "John",
-    }),
-    true,
-    "given [a negated matcher key where input value differs] should [return true]"
-  )
-
-  t.equal(
-    isMatch({
-      "!id": (item: unknown) => item === 3,
-      "name": (item: unknown) => item !== "John",
-    })({
-      id: 2,
-      name: "JohnX",
-    }),
-    true,
-    "given [predicate functions with negation] should [return true when negated predicate fails and regular predicate passes]"
+    "given [not of a value the input has] should [return false]"
   )
 
   t.end()

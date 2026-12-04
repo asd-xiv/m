@@ -102,7 +102,7 @@ filterWith(
   {
     email: [split("@"), last, isEqual("acme.com")],
     role: "admin",
-    "!deletedAt": isSomething,
+    deletedAt: isNothing,
   },
   users
 )
@@ -251,14 +251,14 @@ A `*With` function that accepts a matcher tests each item with
 `filter(isMatch(matcher), input)`. `isMatch` passes when the test of every key
 returns `true`:
 
-| Key of the matcher | Its test                                             |
-| :----------------- | :--------------------------------------------------- |
-| `key: value`       | `[read("key"), isEqual(value)]`                      |
-| `key: predicate`   | `[read("key"), predicate]`                           |
-| `key: [f, g]`      | `[read("key"), f, g]`                                |
-| `"!key": …`        | passes when the test of `key` does not return `true` |
+| Key of the matcher | Its test                        |
+| :----------------- | :------------------------------ |
+| `key: value`       | `[read("key"), isEqual(value)]` |
+| `key: predicate`   | `[read("key"), predicate]`      |
+| `key: [f, g]`      | `[read("key"), f, g]`           |
 
-- A key is one own key, never a path: `{ "a.b": 1 }` matches a key named `a.b`
+- A key is one own key, never a path or a negation: `{ "a.b": 1 }` matches a key
+  named `a.b`, and `{ "!a": 1 }` a key named `!a`
 - `isEqual` compares with SameValueZero
 
 ### 6. Give each concept one rule, in every function

@@ -73,8 +73,8 @@ const _upsertWith = (
  * `updateWith`.
  *
  * A `match` key maps to a value compared with SameValueZero, to a predicate
- * that must return `true`, or to a pipe array ending in a predicate. Prefix a
- * key with `!` to negate it. To match an array value, use a predicate.
+ * that must return `true`, or to a pipe array ending in a predicate. Negate a
+ * test with `not`. To match an array value, use a predicate.
  *
  * Input is never mutated - always returns a new array.
  *

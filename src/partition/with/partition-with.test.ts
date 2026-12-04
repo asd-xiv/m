@@ -2,6 +2,8 @@ import test from "tape"
 
 import { partitionWith } from "./partition-with.js"
 import { isSomething } from "../../is/is.js"
+import { isEqual } from "../../is-equal/is-equal.js"
+import { not } from "../../not/not.js"
 
 class Item {
   id = 1
@@ -31,9 +33,13 @@ test("partitionWith - uncurried", t => {
   )
 
   t.deepEqual(
-    partitionWith({ "!id": 2 }, [{ lorem: 2 }, { lorem: 3 }, { id: 2 }]),
+    partitionWith({ id: not(isEqual(2)) }, [
+      { lorem: 2 },
+      { lorem: 3 },
+      { id: 2 },
+    ]),
     [[{ lorem: 2 }, { lorem: 3 }], [{ id: 2 }]],
-    "given [a negation matcher] should [split by negated match]"
+    "given [not in a matcher] should [split by its test]"
   )
 
   t.deepEqual(

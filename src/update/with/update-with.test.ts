@@ -2,7 +2,7 @@ import test from "tape"
 
 import { updateWith } from "./update-with.js"
 import { inc } from "../../inc/inc.js"
-import { isSomething } from "../../is/is.js"
+import { isNothing, isSomething } from "../../is/is.js"
 
 test("updateWith - uncurried", t => {
   t.deepEqual(
@@ -77,9 +77,9 @@ test("updateWith - uncurried", t => {
     ]
 
     t.deepEqual(
-      updateWith({ "!name": isSomething }, { active: true }, items),
+      updateWith({ name: isNothing }, { active: true }, items),
       [{ active: true }, { name: "foo", active: false }],
-      "given [a negated key] should [update the items that do not match it]"
+      "given [isNothing on a key that may be missing] should [update the items without it]"
     )
   }
 
@@ -141,9 +141,9 @@ test("updateWith - uncurried", t => {
     ]
 
     t.deepEqual(
-      updateWith({ "!name": isSomething }, { active: true }, items),
+      updateWith({ name: isNothing }, { active: true }, items),
       [{ active: true }, { name: "foo", active: false }],
-      "given [a negated key] should [update the items that do not match it]"
+      "given [isNothing on a key that may be missing] should [update the items without it]"
     )
   }
 

@@ -16,17 +16,13 @@ type KeyMatcher<V> =
 
 /**
  * A map of key-level matchers. Each key maps to a value, predicate,
- * or predicate pipe chain. Supports negation keys prefixed with "!".
+ * or predicate pipe chain.
  *
  * Used by `isMatch` and every `*With` function, eg. `filterWith`, the same way
  * in each — tests whether an object satisfies all conditions.
  */
 type Matcher<T extends PlainObject> = {
   [K in keyof T]?: T[K] extends never ? unknown : KeyMatcher<T[K]>
-} & {
-  // Negation keys: prefix a key with "!" to negate the match at runtime.
-  // This is a runtime convention, so the type accepts any `!`-prefixed key.
-  [key: `!${string}`]: unknown
 }
 
 /**
@@ -49,11 +45,4 @@ type MatcherFor<
     ? Matcher<M>
     : Matcher<NoInfer<T>>
 
-/**
- * The keys an item needs to match a matcher: its keys without the `!` ones.
- */
-type MatcherShape<M> = {
-  [K in keyof M as K extends `!${string}` ? never : K]: M[K]
-}
-
-export type { KeyMatcher, Matcher, MatcherFor, MatcherInput, MatcherShape }
+export type { KeyMatcher, Matcher, MatcherFor, MatcherInput }

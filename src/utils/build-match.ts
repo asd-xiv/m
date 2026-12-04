@@ -10,23 +10,18 @@ type BuildMatchOptions = {
   inputName: string
 }
 
-type MatchEntry = [
-  key: string,
-  shouldBe: unknown,
-  isFunction: boolean,
-  isNegated: boolean,
-]
+type MatchEntry = [key: string, shouldBe: unknown, isFunction: boolean]
 
 /**
  * Check a matcher once, and build the predicate that tests an object against
  * it. A function or a pipe array passes when it returns `true`. A plain value
- * passes when it equals the key's value, compared with SameValueZero. A `!`
- * before a key negates its test. Reads only the object's own keys.
+ * passes when it equals the key's value, compared with SameValueZero. Reads
+ * only the object's own keys.
  *
  * @throws {TypeError} When the matcher is not a plain object
  * @example
  * const isActiveAdmin = _buildMatch(
- *   { role: "admin", "!deletedAt": isSomething },
+ *   { role: "admin", deletedAt: isNothing },
  *   { fnName: "filterWith", inputName: "input[*]" }
  * )
  *
@@ -50,15 +45,13 @@ const _buildMatch = (
     const key = keys[index]!
     const value = match[key]
     const isFunction = typeof value === "function" || Array.isArray(value)
-    const isNegated = key[0] === "!"
 
     entries.push([
-      isNegated ? key.slice(1) : key,
+      key,
       isFunction
         ? _toFunction(value, { fnName, paramName: `match.${key}` })
         : value,
       isFunction,
-      isNegated,
     ])
   }
 
@@ -70,13 +63,13 @@ const _buildMatch = (
     }
 
     for (let index = 0, length = entries.length; index < length; index++) {
-      const [key, shouldBe, isFunction, isNegated] = entries[index]!
+      const [key, shouldBe, isFunction] = entries[index]!
       const value = Object.hasOwn(input, key) ? input[key] : undefined
       const isMatched = isFunction
         ? (shouldBe as (value: unknown) => unknown)(value) === true
         : isEqual(shouldBe, value)
 
-      if (isMatched === isNegated) {
+      if (!isMatched) {
         return false
       }
     }

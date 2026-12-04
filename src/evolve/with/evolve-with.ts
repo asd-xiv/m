@@ -1,5 +1,5 @@
 import type { PlainObject } from "../../../types/object.js"
-import type { Matcher, MatcherShape } from "../../../types/object.matcher.js"
+import type { Matcher } from "../../../types/object.matcher.js"
 import type {
   AnyEvolver,
   Evolved,
@@ -20,7 +20,7 @@ type EvolveWithFn = {
   <M extends PlainObject, P extends AnyEvolver>(
     match: Matcher<M>,
     patcher: P
-  ): <T extends MatcherShape<M>>(input: readonly T[]) => (T | Evolved<T, P>)[]
+  ): <T extends M>(input: readonly T[]) => (T | Evolved<T, P>)[]
 }
 
 const _evolveWith = (
@@ -51,8 +51,8 @@ const _evolveWith = (
  * `(currentValue, source) => newValue` or to an array of functions to pipe.
  *
  * A `match` key maps to a value compared with SameValueZero, to a predicate
- * that must return `true`, or to a pipe array ending in a predicate. Prefix a
- * key with `!` to negate it. To match an array value, use a predicate.
+ * that must return `true`, or to a pipe array ending in a predicate. Negate a
+ * test with `not`. To match an array value, use a predicate.
  *
  * Input is never mutated - always returns a new array.
  *
@@ -79,7 +79,7 @@ const _evolveWith = (
  * ])
  * // => [{ id: 1, count: 0 }, { id: 2, count: 2 }]
  *
- * evolveWith({ "!name": isSomething }, { count: [x => x + 1, x => x * 2] })([
+ * evolveWith({ name: isNothing }, { count: [x => x + 1, x => x * 2] }, [
  *   { count: 1 },
  *   { name: "foo", count: 1 }
  * ])

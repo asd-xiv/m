@@ -1,6 +1,8 @@
 import { describe, expect, test } from "tstyche"
 
 import { evolveWith } from "./evolve-with.js"
+import { isEmpty } from "../../is-empty/is-empty.js"
+import { not } from "../../not/not.js"
 
 describe("evolveWith", () => {
   test("evolveWith - uncurried", () => {
@@ -39,21 +41,23 @@ describe("evolveWith", () => {
     ).type.toBe<{ id: number; count: number }[]>()
   })
 
-  test("evolveWith - negation key", () => {
-    type Todo = { id: number; done: boolean }
+  test("evolveWith - a test negated with not", () => {
+    type Todo = { id: number; title: string }
 
     const todos: Todo[] = []
 
-    // A negation key is not a key the input needs
     expect(
-      evolveWith({ "!done": true }, { id: (id: number) => String(id) })(todos)
-    ).type.toBe<(Todo | { id: string; done: boolean })[]>()
+      evolveWith(
+        { title: not(isEmpty) },
+        { id: (id: number) => String(id) }
+      )(todos)
+    ).type.toBe<(Todo | { id: string; title: string })[]>()
   })
 
   test("evolveWith - invalid input", () => {
     const input = [{ id: 1 }, { id: 2 }]
 
-    // @ts-expect-error Argument of type 'string' is not assignable to parameter of type 'Matcher<{ id: number; }>'.
+    // @ts-expect-error Type '"42"' has no properties in common with type 'Matcher<{ id: number; }>'.
     evolveWith("42", { id: () => 1 }, input)
 
     // @ts-expect-error Type 'string' is not assignable to type 'KeyMatcher<number> | undefined'.

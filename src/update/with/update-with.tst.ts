@@ -2,6 +2,8 @@ import { expect, test, describe } from "tstyche"
 
 import { updateWith } from "./update-with.js"
 import { isSomething } from "../../is/is.js"
+import { isEmpty } from "../../is-empty/is-empty.js"
+import { not } from "../../not/not.js"
 
 describe("updateWith", () => {
   test("updateWith - uncurried", () => {
@@ -76,15 +78,14 @@ describe("updateWith", () => {
     ).type.toBe<{ id: number; count: number }[]>()
   })
 
-  test("updateWith - negation key", () => {
+  test("updateWith - a test negated with not", () => {
     type Todo = { id: number; done: boolean; title: string }
 
     const todos: Todo[] = []
 
-    // A negation key is not a key the input needs
-    expect(updateWith({ "!done": true }, { title: "x" })(todos)).type.toBe<
-      Todo[]
-    >()
+    expect(
+      updateWith({ title: not(isEmpty) }, { done: true })(todos)
+    ).type.toBe<Todo[]>()
   })
 
   test("updateWith - invalid input", () => {

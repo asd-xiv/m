@@ -1,7 +1,7 @@
 import test from "tape"
 
 import { upsertWith } from "./upsert-with.js"
-import { isSomething } from "../../is/is.js"
+import { isNothing } from "../../is/is.js"
 
 test("upsertWith - uncurried", t => {
   t.deepEqual(
@@ -53,9 +53,9 @@ test("upsertWith - uncurried", t => {
     const items: { id: number; name?: string }[] = [{ id: 1 }, { id: 2 }]
 
     t.deepEqual(
-      upsertWith({ "!name": isSomething }, { id: 1, name: "new" }, items),
+      upsertWith({ name: isNothing }, { id: 1, name: "new" }, items),
       [{ id: 1, name: "new" }, { id: 2 }],
-      "given [a negated key] should [match the item that does not satisfy it]"
+      "given [isNothing on a key that may be missing] should [match the first item without it]"
     )
   }
 

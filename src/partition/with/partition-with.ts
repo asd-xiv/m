@@ -1,9 +1,5 @@
 import type { PlainObject } from "../../../types/object.js"
-import type {
-  MatcherFor,
-  MatcherInput,
-  MatcherShape,
-} from "../../../types/object.matcher.js"
+import type { MatcherFor, MatcherInput } from "../../../types/object.matcher.js"
 
 import { type } from "../../type/type.js"
 import { _buildMatch } from "../../utils/build-match.js"
@@ -16,7 +12,7 @@ type PartitionWithResult<T, M, Input> = Input extends readonly [
 ]
   ? [U[], U[]]
   : [T] extends [never]
-    ? <U extends MatcherShape<M>>(input: readonly U[]) => [U[], U[]]
+    ? <U extends M>(input: readonly U[]) => [U[], U[]]
     : (input: readonly T[]) => [T[], T[]]
 
 // One signature over a matcher and an optional input. The item type comes from
@@ -46,7 +42,7 @@ const _partitionWith = (
  * Split an array of objects into two groups with a matcher: the objects that satisfy it, then the rest.
  *
  * A matcher key takes a value, compared with SameValueZero, a predicate, or a
- * pipe chain ending in a predicate. A `!` before a key negates its test. Only
+ * pipe chain ending in a predicate. Negate a test with `not`. Only
  * own keys count. A matcher value is never an array, since an array is a pipe.
  * Match an array with a predicate.
  *
@@ -64,7 +60,7 @@ const _partitionWith = (
  * partitionWith({ role: "admin" })([{ role: "admin" }, { role: "user" }])
  * // => [[{ role: "admin" }], [{ role: "user" }]]
  *
- * partitionWith({ "!deletedAt": isSomething }, [{ id: 1 }, { id: 2, deletedAt: 1 }])
+ * partitionWith({ deletedAt: isNothing }, [{ id: 1 }, { id: 2, deletedAt: 1 }])
  * // => [[{ id: 1 }], [{ id: 2, deletedAt: 1 }]]
  *
  * pipe(

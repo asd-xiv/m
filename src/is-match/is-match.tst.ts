@@ -3,7 +3,9 @@ import { expect, test, describe } from "tstyche"
 import { isMatch } from "./is-match.js"
 import { filter } from "../filter/filter.js"
 import { isSomething } from "../is/is.js"
+import { isEqual } from "../is-equal/is-equal.js"
 import { map } from "../map/map.js"
+import { not } from "../not/not.js"
 import { pipe } from "../pipe/pipe.js"
 import { read } from "../read/read.js"
 
@@ -63,8 +65,8 @@ describe("isMatch", () => {
 
     expect(
       isMatch({
-        "name": "John",
-        "!parentId": null,
+        name: "John",
+        parentId: not(isEqual(null)),
       })({ id: 2, parentId: null, name: "John" })
     ).type.toBe<boolean>()
   })
@@ -82,8 +84,10 @@ describe("isMatch", () => {
     // A value keeps the members it can equal
     expect(filter(isMatch({ status: "done" }), tasks)).type.toBe<DoneTask[]>()
 
-    // A negation key narrows nothing
-    expect(filter(isMatch({ "!status": "done" }), tasks)).type.toBe<Task[]>()
+    // `not` of a predicate that is no type guard narrows nothing
+    expect(filter(isMatch({ status: not(isEqual("done")) }), tasks)).type.toBe<
+      Task[]
+    >()
 
     // A key one member has
     expect(filter(isMatch({ at: isSomething }), tasks)).type.toBe<
@@ -201,7 +205,7 @@ describe("isMatch", () => {
     // @ts-expect-error Type '[string]' is not assignable to type 'KeyMatcher<string[]> | undefined'.
     isMatch({ tags: ["a"] }, { tags: ["a"] })
 
-    // @ts-expect-error Argument of type 'number' is not assignable to parameter of type 'Matcher<...>'.
+    // @ts-expect-error Type '42' has no properties in common with type 'Matcher<...>'.
     isMatch(42, input)
 
     // @ts-expect-error Argument of type 'null' is not assignable to parameter of type 'Matcher<...>'.

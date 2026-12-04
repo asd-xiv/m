@@ -36,19 +36,14 @@ test("_buildMatch - valid", t => {
   )
 
   t.equal(
+    _buildMatch({ "!role": "admin" }, options)({ "!role": "admin" }),
+    true,
+    "given [a key that starts with !] should [read it as the key]"
+  )
+  t.equal(
     _buildMatch({ "!role": "admin" }, options)({ role: "user" }),
-    true,
-    "given [a negated plain value] should [pass when it differs]"
-  )
-  t.equal(
-    _buildMatch({ "!role": "admin" }, options)({ role: "admin" }),
     false,
-    "given [a negated plain value] should [fail when it equals]"
-  )
-  t.equal(
-    _buildMatch({ "!age": isAdult }, options)({ age: 10 }),
-    true,
-    "given [a negated function] should [pass when it fails]"
+    "given [a key that starts with !] should [not negate the key after it]"
   )
 
   t.equal(

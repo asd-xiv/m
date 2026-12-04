@@ -1,10 +1,6 @@
 import type { AnyMorphism } from "../../types/function.js"
 import type { PlainObject } from "../../types/object.js"
-import type {
-  KeyMatcher,
-  Matcher,
-  MatcherShape,
-} from "../../types/object.matcher.js"
+import type { KeyMatcher, Matcher } from "../../types/object.matcher.js"
 
 import { _buildMatch } from "../utils/build-match.js"
 
@@ -24,13 +20,18 @@ type AnyValue<T, K> = T extends unknown
 // has, eg. `doneAt`, takes `number | undefined`
 type StepMatcher<T> = {
   [K in Extract<AnyKey<T>, string>]?: KeyMatcher<AnyValue<T, K>>
-} & { [key: `!${string}`]: unknown }
-
-// The keys of a matcher, without the `!` ones, that no member of the item type
-// has. As the constraint of the item type, each one is an error, eg. a typo
-type MissingKeys<M, T> = {
-  [K in keyof MatcherShape<M> as K extends AnyKey<T> ? never : K]: unknown
 }
+
+// The keys of a matcher that no member of the item type has. As the constraint
+// of the item type, each one is an error, eg. a typo
+type MissingKeys<M, T> = {
+  [K in keyof M as K extends AnyKey<T> ? never : K]: unknown
+}
+
+// The item type a matcher gives when nothing else does: its keys, of any value.
+// A mapped type, not `Record<keyof M, unknown>`: TypeScript leaves it
+// unresolved, where `keyof M` reads the constraint of M, which reads T
+type MatcherKeys<M> = { [K in keyof M]: unknown }
 
 // The members of V that a predicate F can pass: a type guard drops each member
 // it excludes, any other predicate keeps them all
@@ -69,15 +70,15 @@ type NarrowKeys<U, N> = {
   ? { [K in keyof R]: R[K] }
   : never
 
-// The members of U that can match the matcher shape S, with each key of S
-// narrowed to the values that pass. A member with a key no value can pass
-// drops out. Over `Extract<keyof S, string>`, not `keyof S`: a key that S may
-// lack would be optional in N too, and add `undefined` to the narrowed type
-type NarrowItem<U, S> = U extends unknown
+// The members of U that can match the matcher M, with each key of M narrowed
+// to the values that pass. A member with a key no value can pass drops out.
+// Over `Extract<keyof M, string>`, not `keyof M`: a key that M may lack would
+// be optional in N too, and add `undefined` to the narrowed type
+type NarrowItem<U, M> = U extends unknown
   ? {
-      [K in Extract<keyof S, string>]: NarrowValue<
+      [K in Extract<keyof M, string>]: NarrowValue<
         K extends keyof U ? U[K] : undefined,
-        S[K]
+        M[K]
       >
     } extends infer N
     ? true extends {
@@ -96,14 +97,10 @@ type IsMatchFn = {
   // second error
   <
     const M extends StepMatcher<NoInfer<T>>,
-    T extends MissingKeys<M, T> & PlainObject = Record<
-      keyof MatcherShape<M>,
-      unknown
-    > &
-      PlainObject,
+    T extends MissingKeys<M, T> & PlainObject = MatcherKeys<M> & PlainObject,
   >(
     match: M
-  ): (input: T) => input is Extract<NarrowItem<T, MatcherShape<M>>, T>
+  ): (input: T) => input is Extract<NarrowItem<T, M>, T>
 
   // Uncurried: the input gives the item type, and checks the matcher against it
   <T extends PlainObject>(match: Matcher<T>, input: T): boolean
@@ -144,17 +141,14 @@ type IsMatchFn = {
  * // => true
  *
  * isMatch({
- *  "!parentId": null,
- *  "name": "John",
+ *  parentId: not(isEqual(null)),
+ *  name: "John",
  * })({
  *  id: 2,
  *  parentId: null,
  *  name: "John",
  * })
  * // => false
- *
- * isMatch({ "!tagId": isSomething })({ id: 2 })
- * // => true
  *
  * isMatch({ tags: tags => tags.length === 1 })({ tags: ["a"] })
  * // => true

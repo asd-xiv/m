@@ -1,9 +1,5 @@
 import type { PlainObject } from "../../../types/object.js"
-import type {
-  MatcherFor,
-  MatcherInput,
-  MatcherShape,
-} from "../../../types/object.matcher.js"
+import type { MatcherFor, MatcherInput } from "../../../types/object.matcher.js"
 
 import { type } from "../../type/type.js"
 import { _buildMatch } from "../../utils/build-match.js"
@@ -16,7 +12,7 @@ type FilterWithResult<T, M, Input> = Input extends readonly [
 ]
   ? U[]
   : [T] extends [never]
-    ? <U extends MatcherShape<M>>(input: readonly U[]) => U[]
+    ? <U extends M>(input: readonly U[]) => U[]
     : (input: readonly T[]) => T[]
 
 // One signature over a matcher and an optional input. The item type comes from
@@ -46,7 +42,7 @@ const _filterWith = (
  * Filter the objects of an array that satisfy a matcher.
  *
  * A matcher key takes a value, compared with SameValueZero, a predicate, or a
- * pipe chain ending in a predicate. A `!` before a key negates its test. Only
+ * pipe chain ending in a predicate. Negate a test with `not`. Only
  * own keys count. A matcher value is never an array, since an array is a pipe.
  * Match an array with a predicate.
  *
@@ -61,7 +57,7 @@ const _filterWith = (
  * filterWith({ role: "admin" }, [{ role: "admin" }, { role: "user" }])
  * // => [{ role: "admin" }]
  *
- * filterWith({ "!deletedAt": isSomething })([{ id: 1 }, { id: 2, deletedAt: 1 }])
+ * filterWith({ deletedAt: isNothing }, [{ id: 1 }, { id: 2, deletedAt: 1 }])
  * // => [{ id: 1 }]
  *
  * filterWith({ age: [x => x + 1, x => x > 18] }, [{ age: 17 }, { age: 30 }])

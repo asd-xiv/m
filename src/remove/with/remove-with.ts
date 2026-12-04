@@ -1,9 +1,5 @@
 import type { PlainObject } from "../../../types/object.js"
-import type {
-  MatcherFor,
-  MatcherInput,
-  MatcherShape,
-} from "../../../types/object.matcher.js"
+import type { MatcherFor, MatcherInput } from "../../../types/object.matcher.js"
 
 import { type } from "../../type/type.js"
 import { _buildMatch } from "../../utils/build-match.js"
@@ -15,7 +11,7 @@ type RemoveWithResult<T, M, Input> = Input extends readonly [
 ]
   ? U[]
   : [T] extends [never]
-    ? <U extends MatcherShape<M>>(input: readonly U[]) => U[]
+    ? <U extends M>(input: readonly U[]) => U[]
     : (input: readonly T[]) => T[]
 
 // One signature over a matcher and an optional input. The item type comes from
@@ -52,7 +48,7 @@ const _removeWith = (
 /**
  * Remove the objects of an array that match a matcher. A matcher maps keys to
  * a value, a predicate or a predicate pipe. An object matches when every key
- * matches. A key prefixed with `!` negates its match. A value compares with
+ * matches. Negate a test with `not`. A value compares with
  * SameValueZero, as `Array.prototype.includes`, and a predicate passes only
  * when it returns `true`.
  *

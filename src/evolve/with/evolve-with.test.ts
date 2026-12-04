@@ -2,7 +2,7 @@ import test from "tape"
 
 import { evolveWith } from "./evolve-with.js"
 import { inc } from "../../inc/inc.js"
-import { isSomething } from "../../is/is.js"
+import { isNothing } from "../../is/is.js"
 
 test("evolveWith - uncurried", t => {
   t.deepEqual(
@@ -36,9 +36,9 @@ test("evolveWith - uncurried", t => {
     ]
 
     t.deepEqual(
-      evolveWith({ "!name": isSomething }, { count: inc }, items),
+      evolveWith({ name: isNothing }, { count: inc }, items),
       [{ count: 1 }, { name: "foo", count: 0 }],
-      "given [a negated key] should [evolve the items that do not match it]"
+      "given [isNothing on a key that may be missing] should [evolve the items without it]"
     )
   }
 

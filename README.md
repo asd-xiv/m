@@ -105,18 +105,6 @@ filterWith(
   todos
 )
 // => [{id: 1, name: "lorem", tagId: 2}]
-
-/* More syntactic sugar */
-filterWith(
-  {
-    "!tagId": isSomething // same as `tagId: source => !isSomething(source)`
-  },
-  todos
-)
-// => [
-//  {id: 2, name: "ipsum", tagId: null},
-//  {id: 3, name: "dolor", tagId: null}
-// ]
 ```
 
 ## |> pipe
