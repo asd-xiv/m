@@ -4,20 +4,25 @@ import { read, get } from "./read.js"
 
 type User = { name: string; age: number }
 type Nested = { a: { b: { c: string } } }
+type Config = { port?: number; host: string }
 
 describe("read", () => {
   test("read - valid input (uncurried)", () => {
-    expect(read("name", "fallback", { name: "alice" })).type.toBe<string>()
+    const user: User = { name: "alice", age: 30 }
+    const nested: Nested = { a: { b: { c: "deep" } } }
 
-    const input: Nested = { a: { b: { c: "deep" } } }
+    expect(read("name", user)).type.toBe<string>()
 
-    expect(read(["a", "b", "c"], "default", input)).type.toBe<string>()
+    expect(read(["a", "b", "c"], nested)).type.toBe<string>()
 
     expect(
-      read([0, 1], 0, [
-        [1, 2],
-        [3, 4],
-      ])
+      read(
+        [0, 1],
+        [
+          [1, 2],
+          [3, 4],
+        ]
+      )
     ).type.toBe<number>()
   })
 
@@ -28,16 +33,8 @@ describe("read", () => {
     // Single key
     expect(read("name")(user)).type.toBe<string>()
 
-    // Single key with default
-    expect(read("name", "unknown")(user)).type.toBe<string>()
-
     // Deep path
     expect(read(["a", "b", "c"])(nested)).type.toBe<string>()
-
-    // Deep path with default
-    expect(read(["a", "b"], "fallback")(nested)).type.toBe<
-      { c: string } | string
-    >()
 
     // Array index
     expect(
@@ -46,17 +43,14 @@ describe("read", () => {
         [3, 4],
       ])
     ).type.toBe<number>()
+  })
 
-    // Array index with default
-    expect(
-      read(
-        [0, 1],
-        0
-      )([
-        [1, 2],
-        [3, 4],
-      ])
-    ).type.toBe<number>()
+  test("read - optional key", () => {
+    const config: Config = { host: "localhost" }
+
+    expect(read("port")(config)).type.toBe<number | undefined>()
+
+    expect(read("port", config)).type.toBe<number | undefined>()
   })
 
   test("read - readonly path", () => {
@@ -67,9 +61,15 @@ describe("read", () => {
   })
 
   test("read - invalid input", () => {
-    // Mismatched default type (uncurried) - default is number, value is string
-    // @ts-expect-error Argument of type 'number' is not assignable to parameter of type ...
-    read("name", 42, { name: "alice" })
+    const user: User = { name: "alice", age: 30 }
+
+    // A key the input does not have
+    // @ts-expect-error ... has no properties in common with type ...
+    read("email")(user)
+
+    // The removed default
+    // @ts-expect-error Expected 1-2 arguments, but got 3.
+    read("name", "unknown", user)
 
     // Invalid path types
     // @ts-expect-error Argument of type 'number' is not assignable to parameter of type ...

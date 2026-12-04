@@ -4,49 +4,35 @@ import { isSomething } from "../is/is.js"
 import { type } from "../type/type.js"
 
 type ReadFn = {
-  // Deep path with default, uncurried
-  <I, P extends readonly (string | number)[], D extends DeepValue<I, P>>(
+  // Deep path, uncurried
+  <I, P extends readonly (string | number)[]>(
     path: readonly [...P],
-    defaultValue: D,
     input: I
-  ): DeepValue<I, P> extends undefined ? D : DeepValue<I, P> | D
+  ): DeepValue<I, P>
 
-  // Deep path with default, curried
-  <P extends readonly (string | number)[], D>(
-    path: readonly [...P],
-    defaultValue: D
-  ): <I>(
-    input: I
-  ) => DeepValue<I, P> extends undefined ? D : DeepValue<I, P> | D
+  // Single key, uncurried
+  <I, K extends keyof I>(path: K, input: I): I[K]
 
-  // Single key with default, uncurried
-  <I, K extends keyof I>(path: K, defaultValue: I[K], input: I): I[K]
+  // Single key, curried. Partial, so an optional key reads as `T | undefined`
+  <K extends string>(
+    path: K
+  ): <I extends Partial<Record<K, unknown>>>(input: I) => I[K]
 
-  // Single key with default, curried
-  <K extends string, D>(
-    path: K,
-    defaultValue: D
-  ): <I extends Record<K, unknown>>(input: I) => I[K] | D
-
-  // Single key without default, curried
-  <K extends string>(path: K): <I extends Record<K, unknown>>(input: I) => I[K]
-
-  // Deep path without default, curried
+  // Deep path, curried
   <P extends readonly (string | number)[]>(
     path: readonly [...P]
   ): <I>(input: I) => DeepValue<I, P>
 
-  // Fallback: plain string without default
+  // Fallback: plain string
   (path: string): (input: unknown) => unknown
 }
 
 const _read = (
   path: string | readonly (string | number)[],
-  defaultValue: unknown,
   input: unknown
 ): unknown => {
   if (!isSomething(input) || typeof input !== "object") {
-    return defaultValue
+    return undefined
   }
 
   const segments: readonly (string | number)[] = Array.isArray(path)
@@ -56,8 +42,7 @@ const _read = (
 
   for (let i = 0, length = segments.length; i < length; i++) {
     if (result === null || typeof result !== "object") {
-      result = undefined
-      break
+      return undefined
     }
 
     const segment = segments[i]!
@@ -68,24 +53,22 @@ const _read = (
       : undefined
   }
 
-  return result === undefined && defaultValue !== undefined
-    ? defaultValue
-    : result
+  return result
 }
 
 /**
- * Read a value from an object by key or deep path. Returns `undefined`
- * for missing paths, or an optional default value. Only own keys count:
- * `read("toString")({})` is `undefined`.
+ * Read a value from an object by key or deep path. Returns `undefined` for a
+ * missing path. Only own keys count: `read("toString")({})` is `undefined`.
+ *
+ * For a default, pipe the value into `defaultTo`.
  *
  * @param {string|Array} path - Property key or array of keys for deep access
- * @param {unknown} [defaultValue] - Value to return when path is missing
  * @param {unknown} [input] - Source object to read from
  *
- * @returns {unknown} The value at path, or defaultValue if missing
+ * @returns {unknown} The value at path, or `undefined` if missing
  *
  * @example
- * read("name", "unknown", { name: "alice", age: 30 })
+ * read("name", { name: "alice", age: 30 })
  * // => "alice"
  *
  * read("name")({ name: "alice", age: 30 })
@@ -97,14 +80,17 @@ const _read = (
  * read(["a", "b"])({ a: { b: "deep" } })
  * // => "deep"
  *
- * read(["a", "missing"], "default", { a: {} })
- * // => "default"
+ * // In a pipe, with a default
+ * type Config = { port?: number }
  *
- * // In a pipe - extract and transform
- * pipe(read("name"), name => name.toUpperCase())({ name: "alice" })
- * // => "ALICE"
+ * type ToPort = (input: Config) => number
  *
- * // With filter and predicate pipes
+ * const toPort: ToPort = pipe(read("port"), defaultTo(3000))
+ *
+ * toPort({})
+ * // => 3000
+ *
+ * // In a pipe array, typed from the input
  * filter([read("id"), isSomething], [{ id: 1 }, {}, { id: 0 }])
  * // => [{ id: 1 }, { id: 0 }]
  *
@@ -112,6 +98,7 @@ const _read = (
  * @tag Object
  * @alias get
  *
+ * @see {@link defaultTo} to read with a default
  * @see {@link pick}
  * @see {@link update}
  * @see {@link write}
@@ -127,16 +114,11 @@ const read = ((...params: unknown[]) => {
 
   // @signature (path) => (input)
   if (params.length === 1) {
-    return (input: unknown) => _read(path, undefined, input)
+    return (input: unknown) => _read(path, input)
   }
 
-  // @signature (path, defaultValue) => (input)
-  if (params.length === 2) {
-    return (input: unknown) => _read(path, params[1], input)
-  }
-
-  // @signature (path, defaultValue, input)
-  return _read(path, params[1], params[2])
+  // @signature (path, input)
+  return _read(path, params[1])
 }) as ReadFn
 
 export { read, read as get }
