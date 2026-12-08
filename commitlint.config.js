@@ -3,12 +3,12 @@ import { readdirSync } from "node:fs"
 /**
  * Each folder in `src/` is a scope, eg. `src/filter/` gives `feat(filter): …`,
  * so a new function brings its scope with it. A commit with no scope stays
- * valid, eg. `docs: …`
+ * valid, eg. `docs: …`. A private folder, eg. `src/_utils/`, gives no scope
  */
 const FOLDER_SCOPES = readdirSync(new URL("src", import.meta.url), {
   withFileTypes: true,
 })
-  .filter(entry => entry.isDirectory())
+  .filter(entry => entry.isDirectory() && !entry.name.startsWith("_"))
   .map(entry => entry.name)
 
 /** @type {import("@commitlint/types").UserConfig} */

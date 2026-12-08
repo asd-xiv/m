@@ -1,9 +1,9 @@
 import type { ToArray } from "../../types/array.js"
 import type { DeepWrite, PlainObject } from "../../types/object.js"
 
+import { _setOwn } from "../_utils/set-own.js"
 import { isPlainObject } from "../is/is.js"
 import { type } from "../type/type.js"
-import { _setOwn } from "../utils/set-own.js"
 
 type WritePath = readonly [string | number, ...(string | number)[]]
 

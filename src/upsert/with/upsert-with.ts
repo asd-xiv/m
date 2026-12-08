@@ -1,8 +1,8 @@
 import type { PlainObject } from "../../../types/object.js"
 import type { MatcherFor, MatcherInput } from "../../../types/object.matcher.js"
+import { _buildMatch } from "../../_utils/build-match.js"
 import { isPlainObject } from "../../is/is.js"
 import { type } from "../../type/type.js"
-import { _buildMatch } from "../../utils/build-match.js"
 
 // The item to insert, of the item type the matcher is checked against
 type UpsertItemFor<T, I, Input> = Input extends readonly [readonly (infer U)[]]

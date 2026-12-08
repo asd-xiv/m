@@ -1,5 +1,5 @@
+import { _parseTimerOptions } from "../_utils/parse-timer-options.js"
 import { type } from "../type/type.js"
-import { _parseTimerOptions } from "../utils/parse-timer-options.js"
 
 type DebounceOptions = {
   /** Milliseconds to wait after the last call, at most 2,147,483,647, default `50` */

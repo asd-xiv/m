@@ -1,7 +1,7 @@
 import type { PredicatePipe, UnaryPredicate } from "../../types/function.js"
 
+import { _toFunction } from "../_utils/to-function.js"
 import { type } from "../type/type.js"
-import { _toFunction } from "../utils/to-function.js"
 
 // The members of T that a generic type guard F narrows to `never`, checked one
 // member at a time, because a type cannot call a generic function type

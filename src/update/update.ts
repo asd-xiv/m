@@ -1,6 +1,6 @@
 import type { Patcher } from "../../types/object.patcher.ts"
 import type { PlainObject } from "../../types/object.ts"
-import { _buildPatch } from "../utils/build-patch.ts"
+import { _buildPatch } from "../_utils/build-patch.ts"
 
 type UpdateFn = {
   <T extends PlainObject>(patcher: Patcher<T>, input: T): T

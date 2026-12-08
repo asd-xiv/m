@@ -1,7 +1,7 @@
 import { isPlainObject } from "../is/is.js"
 import { type } from "../type/type.js"
-import { _getChars, _trim } from "./utils/trim.js"
-import type { TrimFn, TrimOptions } from "./utils/trim.js"
+import { _getChars, _trim } from "./_utils/trim.js"
+import type { TrimFn, TrimOptions } from "./_utils/trim.js"
 
 /**
  * Remove whitespace, or the characters of `chars`, from the start and end of a

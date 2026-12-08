@@ -5,8 +5,8 @@ import type {
   UnaryPredicate,
 } from "../../types/function.js"
 
+import { _toFunction } from "../_utils/to-function.js"
 import { i } from "../i/i.js"
-import { _toFunction } from "../utils/to-function.js"
 
 type WhenFn = {
   // 4-arg: uncurried with else (primitive branches first)

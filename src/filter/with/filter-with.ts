@@ -1,8 +1,8 @@
 import type { PlainObject } from "../../../types/object.js"
 import type { MatcherFor, MatcherInput } from "../../../types/object.matcher.js"
 
+import { _buildMatch } from "../../_utils/build-match.js"
 import { type } from "../../type/type.js"
-import { _buildMatch } from "../../utils/build-match.js"
 import { filter } from "../filter.js"
 
 // What a call returns: the filtered input, or a step without it. A step whose

@@ -1,7 +1,7 @@
 import { isPlainObject } from "../../is/is.js"
 import { type } from "../../type/type.js"
-import { _getChars, _trim } from "../utils/trim.js"
-import type { TrimFn } from "../utils/trim.js"
+import { _getChars, _trim } from "../_utils/trim.js"
+import type { TrimFn } from "../_utils/trim.js"
 
 type TrimStartFn = TrimFn
 

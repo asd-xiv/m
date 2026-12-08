@@ -19,7 +19,7 @@ helper, `_fn`, that guards the input and does the work.
 import type { AnyMorphism, UnaryPredicate } from "../../types/function.js"
 
 import { type } from "../type/type.js"
-import { _toFunction } from "../utils/to-function.js"
+import { _toFunction } from "../_utils/to-function.js"
 
 // --- Types ---
 
@@ -96,9 +96,9 @@ function is a leaf in the dependency graph — it should not pull in siblings.
 
 Four exceptions:
 
-- **`src/utils/`** — the private primitives every function shares: `_toFunction`
-  turns a function slot into one function, a pipe array included (see
-  [pipe arrays](./pipe-arrays.md)). `_buildMatch` and `_buildPatch` check a
+- **`src/_utils/`** — the private primitives every function shares:
+  `_toFunction` turns a function slot into one function, a pipe array included
+  (see [pipe arrays](./pipe-arrays.md)). `_buildMatch` and `_buildPatch` check a
   matcher or a patcher once. `_setOwn` writes an own key
 - **`isEqual`** — every value comparison uses SameValueZero, so `NaN` equals
   `NaN` everywhere. A copied comparison drifts
@@ -329,13 +329,12 @@ src/
       round.test.ts
     _utils/
       build-rounding.ts   # a private primitive of the group
-  utils/
+  _utils/
     to-function.ts        # a private primitive, never exported from index.ts
     to-function.test.ts
 ```
 
 Variants (`*With`, `*By`) go in subdirectories. Everything about `partition`
 lives under `src/partition/`. Elevate a private primitive that a second function
-needs to the utils folder of the nearest folder above both, eg.
-`src/trim/utils/`, `src/number/_utils/` or `src/utils/`. It keeps its `_`
-prefix.
+needs to the `_utils/` of the nearest folder above both, eg. `src/trim/_utils/`,
+`src/number/_utils/` or `src/_utils/`. It keeps its `_` prefix.

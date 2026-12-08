@@ -1,4 +1,5 @@
 import type { AnyMorphism, UnaryMorphism } from "../../types/function.js"
+import { _toFunction } from "../_utils/to-function.js"
 import type {
   PipeMorphisms1,
   PipeMorphisms2,
@@ -13,7 +14,6 @@ import type {
 } from "../pipe/pipe.js"
 
 import { type } from "../type/type.js"
-import { _toFunction } from "../utils/to-function.js"
 
 type ForEachCallback<T> = UnaryMorphism<T, void>
 

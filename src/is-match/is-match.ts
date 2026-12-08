@@ -3,7 +3,7 @@ import type { PlainObject } from "../../types/object.js"
 import type { KeyMatcher, Matcher } from "../../types/object.matcher.js"
 import type { Simplify } from "../../types/simplify.js"
 
-import { _buildMatch } from "../utils/build-match.js"
+import { _buildMatch } from "../_utils/build-match.js"
 
 // The keys of every member of a union, not only the ones all members share
 type AnyKey<T> = T extends unknown ? keyof T : never

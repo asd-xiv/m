@@ -4,8 +4,8 @@ import type {
   MatcherInput,
 } from "../../../../types/object.matcher.js"
 
+import { _buildMatch } from "../../../_utils/build-match.js"
 import { type } from "../../../type/type.js"
-import { _buildMatch } from "../../../utils/build-match.js"
 import { findIndex } from "../find-index.js"
 
 // What a call returns: the result for the input, or a step without it. A step
