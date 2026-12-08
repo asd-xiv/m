@@ -1,4 +1,5 @@
 import { Property } from "./basic.js"
+import type { Simplify } from "./simplify.js"
 
 /**
  * Widen a literal type, as a `let` does: `"done"` to `string`, `0` to
@@ -149,7 +150,8 @@ export type DeepWrite<
           : (Item | Widen<V>)[]
         : (Item | DeepWrite<Item, Rest, V>)[]
       : unknown
-    : {
+    : Simplify<
+        {
           [
             K in keyof T as [K] extends [First]
               ? [First] extends [K]
@@ -176,9 +178,8 @@ export type DeepWrite<
                 Rest,
                 V
               >
-        } extends infer O
-      ? { [K in keyof O]: O[K] }
-      : never
+        }
+      >
   : unknown
 
 /**

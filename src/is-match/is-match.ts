@@ -1,6 +1,7 @@
 import type { AnyMorphism } from "../../types/function.js"
 import type { PlainObject } from "../../types/object.js"
 import type { KeyMatcher, Matcher } from "../../types/object.matcher.js"
+import type { Simplify } from "../../types/simplify.js"
 
 import { _buildMatch } from "../utils/build-match.js"
 
@@ -54,21 +55,25 @@ type NarrowValue<V, F> = undefined extends F
 // The member U with each key of N narrowed to its type in N. A key whose type
 // excludes `undefined` becomes required, eg. `at?: number` matched by
 // `isSomething`
-type NarrowKeys<U, N> = {
-  [
-    K in keyof U as K extends keyof N ? (undefined extends N[K] ? K : never) : K
-  ]: K extends keyof N ? N[K] : U[K]
-} & {
-  [
-    K in keyof U as K extends keyof N
-      ? undefined extends N[K]
-        ? never
+type NarrowKeys<U, N> = Simplify<
+  {
+    [
+      K in keyof U as K extends keyof N
+        ? undefined extends N[K]
+          ? K
+          : never
         : K
-      : never
-  ]-?: K extends keyof N ? N[K] : never
-} extends infer R
-  ? { [K in keyof R]: R[K] }
-  : never
+    ]: K extends keyof N ? N[K] : U[K]
+  } & {
+    [
+      K in keyof U as K extends keyof N
+        ? undefined extends N[K]
+          ? never
+          : K
+        : never
+    ]-?: K extends keyof N ? N[K] : never
+  }
+>
 
 // The members of U that can match the matcher M, with each key of M narrowed
 // to the values that pass. A member with a key no value can pass drops out.
