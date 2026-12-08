@@ -10,6 +10,14 @@ export type Predicate<T extends unknown[]> = Morphism<T, boolean>
 export type UnaryPredicate<T> = UnaryMorphism<T, boolean>
 
 /**
+ * A value, or a promise of it, eg. what a step of `pipeP` returns.
+ *
+ * @example
+ * type LoadName = (id: number) => MaybePromise<string>
+ */
+export type MaybePromise<T> = T | Promise<T>
+
+/**
  * A chain of unary morphisms where each function's output feeds the next.
  * `MorphismPipe<I, O>` starts with type `I` and ends with type `O`,
  * intermediates can be any type.
