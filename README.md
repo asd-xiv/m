@@ -192,6 +192,7 @@ npx tsc --noEmit src/all/all.ts  # typecheck
 Thank you for contributing your time and knowledge:
 
 - [David Gil](https://github.com/dgilperez)
+- [Tom Mrazauskas](https://github.com/mrazauskas)
 
 ## Changelog
 
