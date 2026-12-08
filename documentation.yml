@@ -99,11 +99,16 @@ toc:
   - trimEnd
   - trimStart
   - name: "Number"
+  - ceil
   - dec
+  - floor
+  - formatDuration
   - inc
   - max
   - min
+  - round
   - sum
+  - trunc
   - name: "Type guard"
   - isArray
   - isBoolean

@@ -104,11 +104,16 @@ export * from "./trim/end/trim-end.js"
 export * from "./trim/start/trim-start.js"
 
 // Number
+export * from "./ceil/ceil.js"
 export * from "./dec/dec.js"
+export * from "./floor/floor.js"
+export * from "./format-duration/format-duration.js"
 export * from "./inc/inc.js"
 export * from "./max/max.js"
 export * from "./min/min.js"
+export * from "./round/round.js"
 export * from "./sum/sum.js"
+export * from "./trunc/trunc.js"
 
 // Type guard
 export * from "./is/is.js"
