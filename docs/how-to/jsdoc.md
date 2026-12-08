@@ -119,6 +119,13 @@ the user might reach for next. Say why the reader would go there:
 ### `@name` and `@tag`
 
 - `@name` matches the exported function name
-- `@tag` categorizes by what the function takes as input: `Function`,
-  `Any value`, `Array`, `Object`, `String`, `Number`, `Type guard`. The same
-  groups head `documentation.yml` and the sections of `src/index.ts`
+- `@tag` names the group of the function: `Function`, `Any value`, `Array`,
+  `Object`, `String`, `Number`, `Type guard`. The same groups head
+  `documentation.yml` and the sections of `src/index.ts`
+  - Pick the group by the values the function works on, even inside an array
+    - `max` takes `number[]`, so it is a `Number` function
+    - `partition` takes an array of any items, so it is an `Array` function
+  - A group with its own folder names it after its tag, in kebab case, eg.
+    `src/number/`
+  - `package.json` exports the `index.ts` of that folder, eg. as
+    `@asd14/m/number`

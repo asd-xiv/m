@@ -1,17 +1,17 @@
-import { _buildRounding } from "../utils/round-decimals.js"
-import type { RoundFn } from "../utils/round-decimals.js"
+import { _buildRounding } from "../_utils/build-rounding.js"
+import type { RoundFn } from "../_utils/build-rounding.js"
 
-type FloorFn = RoundFn
+type CeilFn = RoundFn
 
 /**
- * Round a number down, toward -Infinity, to `decimals` decimals, as with
- * `Math.floor`.
+ * Round a number up, toward +Infinity, to `decimals` decimals, as with
+ * `Math.ceil`.
  *
- * `floor` shifts the decimal point in the number's text, not by multiplying,
+ * `ceil` shifts the decimal point in the number's text, not by multiplying,
  * so a binary fraction does not round the wrong way. NaN and ±Infinity pass
  * through.
  *
- * With one argument, `floor` takes a number as the input. It takes a plain
+ * With one argument, `ceil` takes a number as the input. It takes a plain
  * object as the options, and returns a step for `pipe` or `map`.
  *
  * @param {Object} [options] - { decimals?: number }, an integer from 0 up, 0 by default
@@ -20,40 +20,40 @@ type FloorFn = RoundFn
  * @returns {number} The rounded number
  *
  * @throws {TypeError} When `decimals` is not an integer from 0 up, eg. `1.5`:
- * `@asd14/m/floor: expected 'options.decimals' to be 'NonNegativeInteger', got '1.5'`
+ * `@asd14/m/ceil: expected 'options.decimals' to be 'NonNegativeInteger', got '1.5'`
  *
  * @example
- * floor(2.9)
- * // => 2
+ * ceil(2.1)
+ * // => 3
  *
- * floor(-2.1)
- * // => -3
+ * ceil(-2.7)
+ * // => -2
  *
- * map(floor, [1.1, 1.9])
- * // => [1, 1]
+ * map(ceil, [1.1, 1.9])
+ * // => [2, 2]
  *
- * floor({ decimals: 2 }, 1.019)
+ * ceil({ decimals: 2 }, 1.001)
  * // => 1.01
  *
  * type FindDurationMs = (input: { durationMs: number }) => number
  *
  * const findDurationMs: FindDurationMs = pipe(
  *   read("durationMs"),
- *   floor({ decimals: 2 })
+ *   ceil({ decimals: 2 })
  * )
  *
  * findDurationMs({ durationMs: 842.376 })
- * // => 842.37
+ * // => 842.38
  *
- * @name floor
+ * @name ceil
  * @tag Number
  *
  * @see {@link round} to round to the nearest value
- * @see {@link ceil} to round up
+ * @see {@link floor} to round down
  * @see {@link trunc} to drop the decimals past `decimals`
  * @see {@link formatDuration} to format milliseconds as text
  */
-const floor: FloorFn = _buildRounding({ name: "floor", mode: Math.floor })
+const ceil: CeilFn = _buildRounding({ name: "ceil", mode: Math.ceil })
 
-export { floor }
-export type { FloorFn }
+export { ceil }
+export type { CeilFn }

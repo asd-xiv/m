@@ -2,11 +2,11 @@ import { describe, expect, test } from "tstyche"
 
 import { formatDuration } from "./format-duration.js"
 import type { Rounding } from "./format-duration.js"
-import { map } from "../map/map.js"
-import { pipe } from "../pipe/pipe.js"
-import { read } from "../read/read.js"
+import { map } from "../../map/map.js"
+import { pipe } from "../../pipe/pipe.js"
+import { read } from "../../read/read.js"
+import type { RoundFn } from "../_utils/build-rounding.js"
 import { trunc } from "../trunc/trunc.js"
-import type { RoundFn } from "../utils/round-decimals.js"
 
 describe("formatDuration", () => {
   test("formatDuration - uncurried", () => {

@@ -2,8 +2,8 @@ import test from "tape"
 
 import { converge } from "./converge.js"
 import { count } from "../count/count.js"
-import { inc } from "../inc/inc.js"
-import { sum } from "../sum/sum.js"
+import { inc } from "../number/inc/inc.js"
+import { sum } from "../number/sum/sum.js"
 
 const add = (a: number, b: number) => a + b
 const divide = (a: number, b: number) => a / b

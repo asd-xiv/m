@@ -1,7 +1,7 @@
-import { isFunction, isPlainObject } from "../is/is.js"
+import { isFunction, isPlainObject } from "../../is/is.js"
+import { type } from "../../type/type.js"
+import { _getDecimals } from "../_utils/build-rounding.js"
 import { round } from "../round/round.js"
-import { type } from "../type/type.js"
-import { _getDecimals } from "../utils/round-decimals.js"
 
 /**
  * Round a number to a count of decimals, eg. `round`, `trunc`, `ceil` or

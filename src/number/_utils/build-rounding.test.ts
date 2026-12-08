@@ -1,9 +1,9 @@
 import test from "tape"
 
-import { _buildRounding, _getDecimals } from "./round-decimals.js"
-import { map } from "../map/map.js"
-import { pipe } from "../pipe/pipe.js"
-import { read } from "../read/read.js"
+import { _buildRounding, _getDecimals } from "./build-rounding.js"
+import { map } from "../../map/map.js"
+import { pipe } from "../../pipe/pipe.js"
+import { read } from "../../read/read.js"
 
 const round = _buildRounding({ name: "round", mode: Math.round })
 const trunc = _buildRounding({ name: "trunc", mode: Math.trunc })

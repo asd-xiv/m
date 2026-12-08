@@ -1,8 +1,8 @@
 import test from "tape"
 
 import { evolveWith } from "./evolve-with.js"
-import { inc } from "../../inc/inc.js"
 import { isNothing } from "../../is/is.js"
+import { inc } from "../../number/inc/inc.js"
 
 test("evolveWith - uncurried", t => {
   t.deepEqual(

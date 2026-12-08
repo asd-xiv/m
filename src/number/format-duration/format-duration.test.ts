@@ -1,10 +1,10 @@
 import test from "tape"
 
 import { formatDuration } from "./format-duration.js"
+import { map } from "../../map/map.js"
+import { pipe } from "../../pipe/pipe.js"
+import { read } from "../../read/read.js"
 import { ceil } from "../ceil/ceil.js"
-import { map } from "../map/map.js"
-import { pipe } from "../pipe/pipe.js"
-import { read } from "../read/read.js"
 import { round } from "../round/round.js"
 import { trunc } from "../trunc/trunc.js"
 

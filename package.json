@@ -44,6 +44,10 @@
       "types": "./dist/src/index.d.ts",
       "default": "./dist/src/index.js"
     },
+    "./number": {
+      "types": "./dist/src/number/index.d.ts",
+      "default": "./dist/src/number/index.js"
+    },
     "./types": {
       "types": "./dist/types/index.d.ts"
     },

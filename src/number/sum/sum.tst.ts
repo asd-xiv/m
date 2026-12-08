@@ -1,7 +1,7 @@
 import { describe, expect, test } from "tstyche"
 
 import { sum } from "./sum.js"
-import { map } from "../map/map.js"
+import { map } from "../../map/map.js"
 
 describe("sum", () => {
   test("sum - uncurried", () => {

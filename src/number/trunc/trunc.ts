@@ -1,5 +1,5 @@
-import { _buildRounding } from "../utils/round-decimals.js"
-import type { RoundFn } from "../utils/round-decimals.js"
+import { _buildRounding } from "../_utils/build-rounding.js"
+import type { RoundFn } from "../_utils/build-rounding.js"
 
 type TruncFn = RoundFn
 

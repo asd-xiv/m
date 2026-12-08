@@ -1,5 +1,5 @@
-import { _buildRounding } from "../utils/round-decimals.js"
-import type { RoundFn, RoundOptions } from "../utils/round-decimals.js"
+import { _buildRounding } from "../_utils/build-rounding.js"
+import type { RoundFn, RoundOptions } from "../_utils/build-rounding.js"
 
 /**
  * Round a number to the nearest value with `decimals` decimals. A half rounds

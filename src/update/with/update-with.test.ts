@@ -1,8 +1,8 @@
 import test from "tape"
 
 import { updateWith } from "./update-with.js"
-import { inc } from "../../inc/inc.js"
 import { isNothing, isSomething } from "../../is/is.js"
+import { inc } from "../../number/inc/inc.js"
 
 test("updateWith - uncurried", t => {
   t.deepEqual(

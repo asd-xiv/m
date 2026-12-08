@@ -1,4 +1,4 @@
-import { type } from "../type/type.js"
+import { type } from "../../type/type.js"
 
 type SumFn = {
   // Numbers as arguments

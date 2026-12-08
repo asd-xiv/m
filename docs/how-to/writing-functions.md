@@ -305,7 +305,9 @@ and delegates to the base function. No duplicated loop logic.
 
 ## File structure (HMVC + colocation)
 
-Each function lives in its own directory with tests colocated:
+Each function lives in its own directory with tests colocated. A group with its
+own folder, eg. `src/number/`, holds the directories of its functions, see
+`@tag` in [JSDoc](./jsdoc.md):
 
 ```text
 src/
@@ -320,6 +322,13 @@ src/
       partition-with.ts
       partition-with.tst.ts
       test/
+  number/
+    index.ts              # exports each function of the group
+    round/
+      round.ts
+      round.test.ts
+    _utils/
+      build-rounding.ts   # a private primitive of the group
   utils/
     to-function.ts        # a private primitive, never exported from index.ts
     to-function.test.ts
@@ -327,5 +336,6 @@ src/
 
 Variants (`*With`, `*By`) go in subdirectories. Everything about `partition`
 lives under `src/partition/`. Elevate a private primitive that a second function
-needs to the `utils/` of the nearest folder above both, eg. `src/trim/utils/` or
-`src/utils/`. It keeps its `_` prefix.
+needs to the utils folder of the nearest folder above both, eg.
+`src/trim/utils/`, `src/number/_utils/` or `src/utils/`. It keeps its `_`
+prefix.
