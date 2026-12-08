@@ -8,12 +8,22 @@ import type {
 import { _toFunction } from "../_utils/to-function.js"
 import { i } from "../i/i.js"
 
+// A type guard as the predicate, eg. `isString`, narrows the input of thenFn to
+// S, the type it guards. P is the type of its parameter
 type WhenFn = {
-  // 4-arg: uncurried with else (primitive branches first)
+  // 4-arg: uncurried with else (primitive branches first). It stays the first
+  // overload, because TypeScript types a failed call by it
   <T, TThen extends Primitive, TElse extends Primitive>(
     predicate: UnaryPredicate<T> | AnyMorphism[],
     thenFn: TThen,
     elseFn: TElse,
+    input: T
+  ): TThen | TElse
+  // 4-arg, a type guard: thenFn gets S, elseFn gets the rest of the input
+  <P, S extends P, TThen, TElse, T extends P>(
+    predicate: (input: P) => input is S,
+    thenFn: UnaryMorphism<S, TThen>,
+    elseFn: UnaryMorphism<Exclude<T, S>, TElse>,
     input: T
   ): TThen | TElse
   <T, TThen, TElse>(
@@ -23,6 +33,12 @@ type WhenFn = {
     input: T
   ): TThen | TElse
 
+  // 3-arg, a type guard: the step takes what the guard and elseFn both take
+  <P, S extends P, TThen, E, TElse>(
+    predicate: (input: P) => input is S,
+    thenFn: UnaryMorphism<S, TThen>,
+    elseFn: UnaryMorphism<E, TElse>
+  ): (input: P & (S | E)) => TThen | TElse
   // 3-arg: curried with else (primitive branches first)
   <T, TThen extends Primitive, TElse extends Primitive>(
     predicate: UnaryPredicate<T> | AnyMorphism[],
@@ -35,6 +51,16 @@ type WhenFn = {
     elseFn: UnaryMorphism<T, TElse> | AnyMorphism[]
   ): (input: T) => TThen | TElse
 
+  // 2-arg, a type guard: the step returns each other input as it is, so its
+  // type flows through, eg. from the items of `map`
+  <P, S extends P, TThen extends Primitive>(
+    predicate: (input: P) => input is S,
+    thenFn: TThen
+  ): <T extends P>(input: T) => Exclude<T, S> | TThen
+  <P, S extends P, TThen>(
+    predicate: (input: P) => input is S,
+    thenFn: UnaryMorphism<S, TThen>
+  ): <T extends P>(input: T) => Exclude<T, S> | TThen
   // 2-arg: curried without else (primitive branch first)
   <T, TThen extends Primitive>(
     predicate: UnaryPredicate<T> | AnyMorphism[],
@@ -66,6 +92,10 @@ const _toBranch = (branch: unknown, parameterName: string): AnyMorphism =>
  *
  * The predicate passes only when it returns `=== true`. Calling `when` with
  * the predicate alone throws.
+ *
+ * A type guard as the predicate, eg. `isString`, narrows the input of
+ * `thenFn`. The step then takes any value, and returns each other value as it
+ * is, with its own type.
  *
  * @param {Function|Array} predicate - Predicate or pipe chain ending in one
  * @param {Function|Array|*} thenFn - Branch run when the predicate passes
@@ -100,6 +130,9 @@ const _toBranch = (branch: unknown, parameterName: string): AnyMorphism =>
  *
  * toSumOfNonNegatives([-1, 2, -3, 4])
  * // => 6
+ *
+ * map(when(isString, trim), [" ana ", 7])
+ * // => ["ana", 7]
  *
  * @name when
  * @tag Function
