@@ -10,7 +10,11 @@ const SRC_FILES = ["src/**/*.ts", "types/**/*.ts"]
 const EXAMPLE_FILES = ["examples/**/*.ts"]
 const TEST_FILES = ["src/**/*.test.ts", "src/**/test/*.ts"]
 const TYPE_TEST_FILES = ["src/**/*.tst.ts"]
-const DEV_FILES = ["eslint.config.js", "src/**/bench/*.ts"]
+const DEV_FILES = [
+  "eslint.config.js",
+  "src/**/bench/*.ts",
+  ".ai/skills/*/scripts/**/*.js",
+]
 
 /** @type {import("eslint").Linter.Config[]} */
 export default [
