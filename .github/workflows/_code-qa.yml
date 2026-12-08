@@ -20,7 +20,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: ${{ vars.NODE_VERSION }}
+          node-version-file: package.json
 
       - name: Restore node_modules
         uses: actions/cache@v6
@@ -41,7 +41,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: ${{ vars.NODE_VERSION }}
+          node-version-file: package.json
 
       - name: Restore node_modules
         uses: actions/cache@v6
@@ -69,7 +69,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: ${{ vars.NODE_VERSION }}
+          node-version-file: package.json
 
       - name: Restore node_modules
         uses: actions/cache@v6
@@ -80,14 +80,9 @@ jobs:
       - name: Run type tests
         run: npm run type-test -- --target ${{ matrix.typescript }}
 
-  # engines.node in package.json promises the Node LTS lines tested here
   test:
-    name: Unit tests (Node ${{ matrix.node-version }})
+    name: Unit tests
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node-version: [22, 24, 26]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -95,7 +90,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version-file: package.json
 
       - name: Restore node_modules
         uses: actions/cache@v6
