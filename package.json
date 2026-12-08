@@ -84,7 +84,7 @@
     "release": "semantic-release"
   },
   "devDependencies": {
-    "@asd14/eslint-config": "^17.1.0",
+    "@asd14/eslint-config": "^17.2.0",
     "@asd14/eslint-plugin": "^3.5.0",
     "@asd14/prettier-config": "^1.6.0",
     "@asd14/semantic-release-config": "^2.0.0",
@@ -92,7 +92,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@swc/cli": "^0.8.2",
-    "@swc/core": "^1.16.22",
+    "@swc/core": "^1.16.30",
     "@types/lodash": "^4.17.28",
     "@types/ramda": "^0.32.0",
     "@types/tape": "^5.8.1",
@@ -107,7 +107,7 @@
     "prettier": "^3.10.2",
     "rambda": "^11.4.0",
     "ramda": "^0.32.0",
-    "semantic-release": "^26.0.1",
+    "semantic-release": "^26.0.2",
     "tape": "^5.11.0",
     "tinybench": "^6.2.5",
     "tstyche": "^8.0.0-rc.0",
