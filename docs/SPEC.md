@@ -55,6 +55,7 @@ function and the bad part
 | Strategy       | `(left, right) =>` one of the two values, eg. `definedWins`.                                                                                                                                                            |
 | Comparator     | `(a, b) =>` a number that orders `a` and `b`, as `Array.prototype.sort` accepts, eg. the callback of `sortBy`. It returns an order, where a strategy returns one of the values.                                         |
 | Reducer        | `(acc, item) =>` the next `acc`, eg. the callback of `reduce`.                                                                                                                                                          |
+| Rounding       | `(options, input) =>` the input rounded to `options.decimals` decimals, eg. `round`.                                                                                                                                    |
 | Matcher        | An object, sugar over a predicate. Each key accepts a value, a predicate or an array of steps, see [Read a matcher as sugar over `isMatch`](#5-read-a-matcher-as-sugar-over-ismatch).                                   |
 | Patcher        | An object, sugar over a setter. Each key accepts a value, a function `(currentValue, source) => newValue` or an array of steps. `update` and `evolve` write the result to the key. In `evolve`, a key accepts no value. |
 
@@ -207,8 +208,8 @@ sort("asc", ids)
 
 A function slot is a parameter that accepts a function. The function also
 accepts an array of steps there, and pipes them. A slot for a reducer, a
-comparator or a strategy accepts a function only: m calls it with two values at
-once, and a pipe calls each step with one.
+comparator, a strategy or a rounding accepts a function only: m calls it with
+two values at once, and a pipe calls each step with one.
 
 ```ts
 // Effort: pipe() wraps the steps
@@ -285,8 +286,8 @@ remove(NaN, [NaN, 1])
 ### 7. Pass a callback only the item
 
 A function should pass its callback the item and nothing else, unless the
-position of the item is the function's job. A reducer, a comparator and a
-strategy get the two values of their definition.
+position of the item is the function's job. A reducer, a comparator, a strategy
+and a rounding get the two values of their definition.
 
 ```ts
 // Bad: map passes (item, index, array), and parseInt reads the index as its radix
