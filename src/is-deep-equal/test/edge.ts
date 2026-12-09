@@ -1,3 +1,4 @@
+import { createContext, runInContext } from "node:vm"
 import test from "tape"
 
 import { isDeepEqual } from "../is-deep-equal.js"
@@ -251,6 +252,52 @@ test("isDeepEqual - edge", t => {
     RangeError,
     "given [two objects nested 100,000 levels deep] should [throw the engine's RangeError]"
   )
+
+  // Values from another realm, eg. a vm context, fail instanceof, and their
+  // methods are not this realm's Object.prototype methods
+  {
+    const context = createContext({})
+    const fromVm = (code: string): unknown => runInContext(code, context)
+
+    t.equal(
+      isDeepEqual(fromVm("({ a: [1] })"), fromVm("({ a: [1] })")),
+      true,
+      "given [two equal plain objects from another realm] should [return true]"
+    )
+    t.equal(
+      isDeepEqual(fromVm("({ a: 1 })"), fromVm("({ a: 2 })")),
+      false,
+      "given [two plain objects from another realm with a different value] should [return false]"
+    )
+    t.equal(
+      isDeepEqual(fromVm('new Map([["a", 1]])'), fromVm('new Map([["a", 1]])')),
+      true,
+      "given [two equal Maps from another realm] should [return true]"
+    )
+    t.equal(
+      isDeepEqual(fromVm('new Map([["a", 1]])'), fromVm('new Map([["a", 2]])')),
+      false,
+      "given [two Maps from another realm with a different value] should [return false]"
+    )
+    t.equal(
+      isDeepEqual(fromVm("new Set([1])"), fromVm("new Set([2])")),
+      false,
+      "given [two Sets from another realm with a different item] should [return false]"
+    )
+    t.equal(
+      isDeepEqual(fromVm("/a/i"), fromVm("/a/i")),
+      true,
+      "given [two equal RegExps from another realm] should [return true]"
+    )
+    t.equal(
+      isDeepEqual(
+        fromVm("new Uint8Array([1]).buffer"),
+        fromVm("new Uint8Array([2]).buffer")
+      ),
+      false,
+      "given [two ArrayBuffers from another realm with different bytes] should [return false]"
+    )
+  }
 
   t.end()
 })

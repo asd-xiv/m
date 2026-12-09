@@ -15,17 +15,25 @@ type Stringable = { toString: () => string }
 
 type Binary = ArrayBuffer | SharedArrayBuffer | DataView
 
-// A browser defines SharedArrayBuffer only on a cross-origin isolated page
-const _isBinary = (input: object): input is Binary =>
-  input instanceof ArrayBuffer ||
-  input instanceof DataView ||
-  (typeof SharedArrayBuffer === "function" &&
-    input instanceof SharedArrayBuffer)
-
 const _toBytes = (input: Binary): Uint8Array =>
-  input instanceof DataView
+  ArrayBuffer.isView(input)
     ? new Uint8Array(input.buffer, input.byteOffset, input.byteLength)
     : new Uint8Array(input)
+
+// The last object of a prototype chain: the Object.prototype of the value's
+// realm, or an object made with Object.create(null)
+const _getRootPrototype = (input: object): object => {
+  let root = input
+  let parent: unknown = Object.getPrototypeOf(root)
+
+  // Object.getPrototypeOf returns an object or null
+  while (parent !== null) {
+    root = parent as object
+    parent = Object.getPrototypeOf(root)
+  }
+
+  return root
+}
 
 const _isBytesEqual = (left: Uint8Array, right: Uint8Array): boolean => {
   if (left.length !== right.length) {
@@ -76,19 +84,32 @@ const _isDeepEqual = (left: unknown, right: unknown): boolean => {
     return true
   }
 
-  if (left instanceof Map && right instanceof Map) {
-    if (left.size !== right.size) {
+  // instanceof compares with the constructors of this realm only. The tag
+  // names the built-in type of a value from any realm, eg. a vm context. The
+  // constructors match, so `right` has the same type. A plain object of this
+  // realm, the common case, skips the tag, which made the 100-user bench 18%
+  // slower
+  const tag =
+    left.constructor === Object
+      ? "[object Object]"
+      : Object.prototype.toString.call(left)
+
+  if (tag === "[object Map]") {
+    const leftMap = left as ReadonlyMap<unknown, unknown>
+    const rightMap = right as ReadonlyMap<unknown, unknown>
+
+    if (leftMap.size !== rightMap.size) {
       return false
     }
 
-    for (const key of left.keys()) {
-      if (!right.has(key)) {
+    for (const key of leftMap.keys()) {
+      if (!rightMap.has(key)) {
         return false
       }
     }
 
-    for (const [key, item] of left) {
-      if (!_isDeepEqual(item, right.get(key))) {
+    for (const [key, item] of leftMap) {
+      if (!_isDeepEqual(item, rightMap.get(key))) {
         return false
       }
     }
@@ -96,13 +117,16 @@ const _isDeepEqual = (left: unknown, right: unknown): boolean => {
     return true
   }
 
-  if (left instanceof Set && right instanceof Set) {
-    if (left.size !== right.size) {
+  if (tag === "[object Set]") {
+    const leftSet = left as ReadonlySet<unknown>
+    const rightSet = right as ReadonlySet<unknown>
+
+    if (leftSet.size !== rightSet.size) {
       return false
     }
 
-    for (const item of left) {
-      if (!right.has(item)) {
+    for (const item of leftSet) {
+      if (!rightSet.has(item)) {
         return false
       }
     }
@@ -112,9 +136,13 @@ const _isDeepEqual = (left: unknown, right: unknown): boolean => {
 
   // A buffer and a DataView have no keys and no length, so compare their
   // bytes. fast-deep-equal 3.1.3 calls two different buffers equal, and loops
-  // forever on a DataView. The constructors match, so `right` has the same type
-  if (_isBinary(left)) {
-    return _isBytesEqual(_toBytes(left), _toBytes(right as Binary))
+  // forever on a DataView
+  if (
+    tag === "[object ArrayBuffer]" ||
+    tag === "[object SharedArrayBuffer]" ||
+    tag === "[object DataView]"
+  ) {
+    return _isBytesEqual(_toBytes(left as Binary), _toBytes(right as Binary))
   }
 
   if (ArrayBuffer.isView(left) && ArrayBuffer.isView(right)) {
@@ -134,15 +162,25 @@ const _isDeepEqual = (left: unknown, right: unknown): boolean => {
     return true
   }
 
-  if (left instanceof RegExp && right instanceof RegExp) {
-    return left.source === right.source && left.flags === right.flags
+  if (tag === "[object RegExp]") {
+    const leftRegExp = left as RegExp
+    const rightRegExp = right as RegExp
+
+    return (
+      leftRegExp.source === rightRegExp.source &&
+      leftRegExp.flags === rightRegExp.flags
+    )
   }
 
   // A null-prototype object has neither `valueOf` nor `toString`: it falls
   // through to the keys. fast-deep-equal 3.1.3 throws a TypeError here
+  //
+  // Each realm has its own Object.prototype, so a method is the default when
+  // it is the one at the root of the value's prototype chain
   if (
     typeof left.valueOf === "function" &&
-    left.valueOf !== Object.prototype.valueOf
+    left.valueOf !== Object.prototype.valueOf &&
+    left.valueOf !== _getRootPrototype(left).valueOf
   ) {
     return left.valueOf() === right.valueOf()
   }
@@ -150,7 +188,8 @@ const _isDeepEqual = (left: unknown, right: unknown): boolean => {
   // An own `toString` stringifies the object, not the `[object Object]` default
   if (
     typeof left.toString === "function" &&
-    left.toString !== Object.prototype.toString
+    left.toString !== Object.prototype.toString &&
+    left.toString !== _getRootPrototype(left).toString
   ) {
     return (left as Stringable).toString() === (right as Stringable).toString()
   }
@@ -195,6 +234,10 @@ const _isDeepEqual = (left: unknown, right: unknown): boolean => {
  * own `valueOf` or `toString` by that result, other objects by own enumerable
  * keys. Objects of different constructors are never equal. A React element
  * skips its `_owner`, which is circular. Two `NaN` are equal.
+ *
+ * Each realm, eg. a `vm` context or an iframe, has its own constructors. Two
+ * values from the same realm compare as above. Two from different realms have
+ * different constructors, so they are never equal.
  *
  * State a JS program cannot read is not compared, eg. the contents of a `Blob`,
  * the value of a `Promise` or a `#private` field.
