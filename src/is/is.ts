@@ -40,20 +40,30 @@ const isSomething = <T>(input: T): input is Exclude<T, null | undefined> =>
 const isNothing = <T>(input: T): input is T & (null | undefined) =>
   input === null || input === undefined || Number.isNaN(input)
 
+// The source text of `Object`, the same in each realm
+const OBJECT_SOURCE = Function.prototype.toString.call(Object)
+
 /**
  * Test if a value is a plain object: its prototype is `Object.prototype` or
  * `null`. An array, a `Date`, a `Map` or a class instance is not.
+ *
+ * Each realm, eg. a `vm` context or an iframe, has its own `Object.prototype`,
+ * whose constructor has the same source text as `Object`. `isPlainObject` reads
+ * that text, so it accepts a plain object from any realm, and rejects an object
+ * that inherits from a null-prototype object, eg.
+ * `Object.create(Object.create(null))`.
  *
  * @param {unknown} input - Value to test
  *
  * @returns {boolean} True if a plain object
  *
  * @example
- * isPlainObject({})                  // => true
- * isPlainObject(Object.create(null)) // => true
- * isPlainObject([])                  // => false
- * isPlainObject(new Date())          // => false
- * isPlainObject(null)                // => false
+ * isPlainObject({})                     // => true
+ * isPlainObject(Object.create(null))    // => true
+ * isPlainObject(runInNewContext("({})")) // => true
+ * isPlainObject([])                     // => false
+ * isPlainObject(new Date())             // => false
+ * isPlainObject(null)                   // => false
  *
  * @name isPlainObject
  * @tag Type guard
@@ -65,7 +75,25 @@ const isPlainObject = (input: unknown): input is Record<string, unknown> => {
 
   const prototype: unknown = Object.getPrototypeOf(input)
 
-  return prototype === Object.prototype || prototype === null
+  if (prototype === null || prototype === Object.prototype) {
+    return true
+  }
+
+  // Another realm's Object.prototype has no prototype, and its own constructor
+  // is that realm's Object
+  if (Object.getPrototypeOf(prototype) !== null) {
+    return false
+  }
+
+  const constructor: unknown = Object.getOwnPropertyDescriptor(
+    prototype,
+    "constructor"
+  )?.value
+
+  return (
+    typeof constructor === "function" &&
+    Function.prototype.toString.call(constructor) === OBJECT_SOURCE
+  )
 }
 
 /**

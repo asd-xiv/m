@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm"
 import test from "tape"
 
 import {
@@ -96,6 +97,31 @@ test("isPlainObject - uncurried", t => {
     ),
     false,
     "given [a class instance] should [return false]"
+  )
+  t.equal(
+    isPlainObject(runInNewContext("({ a: 1 })")),
+    true,
+    "given [a plain object from another realm] should [return true]"
+  )
+  t.equal(
+    isPlainObject(runInNewContext("[]")),
+    false,
+    "given [an array from another realm] should [return false]"
+  )
+  t.equal(
+    isPlainObject(runInNewContext("new (class User {})()")),
+    false,
+    "given [a class instance from another realm] should [return false]"
+  )
+  t.equal(
+    isPlainObject(Object.create({ __proto__: null })),
+    false,
+    "given [an object that inherits from a null-prototype object] should [return false]"
+  )
+  t.equal(
+    isPlainObject(Object.create({ __proto__: null, constructor: Map })),
+    false,
+    "given [an object whose prototype has no prototype, and a constructor other than Object] should [return false]"
   )
 
   t.end()
