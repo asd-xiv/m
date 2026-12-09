@@ -61,7 +61,7 @@
     "dist/src",
     "dist/types",
     "docs/**/*.md",
-    ".ai"
+    ".ai/skills"
   ],
   "scripts": {
     "----UTIL": "",
