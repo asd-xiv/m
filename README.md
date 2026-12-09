@@ -66,10 +66,13 @@ const renameFile = newName =>
   pipe(
     removeTrailingSlash,
     split(sep),
-    dropLast,
+    dropLast(1),
     push(trim({ chars: sep }, newName)),
     join(sep)
   )
+
+renameFile("b.md")("/docs/a.md")
+// => "/docs/b.md"
 ```
 
 ## "With" pattern
@@ -128,20 +131,20 @@ context. The transformations are applied in a certain order with time as a
 medium - `input -> t0 -> t1 -> tn -> output`.
 
 ```js
-const { sep } = require("path")
-const { pipe, compose, join, push, dropLast, split } = require("@asd14/m")
+import { sep } from "node:path"
+import { pipe, join, push, dropLast, split } from "@asd14/m"
 
-// Compose: g(f(x))
-const renameFile = newName => filePath =>
-  compose(join(sep), push(newName), dropLast, split(sep))(filePath)
+// Compose: g(f(x)), read from the inside out
+const renameFileComposed = newName => filePath =>
+  join(sep)(push(newName)(dropLast(1)(split(sep)(filePath))))
 
-// Pipe: x -> f -> g
-const renameFile = newName => filePath =>
-  pipe(split(sep), dropLast, push(newName), join(sep))(filePath)
+// Pipe: x -> f -> g, read left to right
+const renameFilePiped = newName => filePath =>
+  pipe(split(sep), dropLast(1), push(newName), join(sep))(filePath)
 
-// More expressive with pipeline operator
-const renameFile = newName => filePath =>
-  filePath |> split(sep) |> dropLast |> push(newName) |> join(sep)
+// Pipeline operator: a TC39 proposal, not in JavaScript yet
+const renameFileOperator = newName => filePath =>
+  filePath |> split(sep) |> dropLast(1) |> push(newName) |> join(sep)
 ```
 
 ### An array is a pipe
