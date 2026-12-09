@@ -17,7 +17,11 @@ toc:
   - isEqual
   - rightWins
   - somethingWins
+  - toJsonNode
+  - toJsonValue
   - type
+  - walk
+  - walkIndexed
   - name: "Array"
   - all
   - allWith

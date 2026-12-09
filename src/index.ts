@@ -17,7 +17,11 @@ export * from "./is-empty/is-empty.js"
 export * from "./is-equal/is-equal.js"
 export * from "./merge/right-wins/right-wins.js"
 export * from "./merge/something-wins/something-wins.js"
+export * from "./to-json-value/node/to-json-node.js"
+export * from "./to-json-value/to-json-value.js"
 export * from "./type/type.js"
+export * from "./walk/indexed/walk-indexed.js"
+export * from "./walk/walk.js"
 
 // Array
 export * from "./all/all.js"
