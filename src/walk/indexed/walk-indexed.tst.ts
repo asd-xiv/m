@@ -1,9 +1,9 @@
 import { describe, expect, test } from "tstyche"
 
+import { walkIndexed } from "./walk-indexed.js"
 import { pipe } from "../../pipe/pipe.js"
 import { read } from "../../read/read.js"
 import type { WalkPath } from "../walk.js"
-import { walkIndexed } from "./walk-indexed.js"
 
 type Log = { user: { name: string; password: string } }
 
