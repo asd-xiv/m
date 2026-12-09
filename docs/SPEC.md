@@ -47,17 +47,19 @@ function and the bad part
 
 ## Domain Vocabulary
 
-| Term           | Means                                                                                                                                                                                                                   |
-| :------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Step           | A one-argument function in a pipe, eg. `trim({ chars: "/" })`.                                                                                                                                                          |
-| Predicate      | A function that returns a boolean, eg. `x => x > 18`.                                                                                                                                                                   |
-| Predicate step | A step that returns a boolean, eg. `isEqual(1)`.                                                                                                                                                                        |
-| Strategy       | `(left, right) =>` one of the two values, eg. `definedWins`.                                                                                                                                                            |
-| Comparator     | `(a, b) =>` a number that orders `a` and `b`, as `Array.prototype.sort` accepts, eg. the callback of `sortBy`. It returns an order, where a strategy returns one of the values.                                         |
-| Reducer        | `(acc, item) =>` the next `acc`, eg. the callback of `reduce`.                                                                                                                                                          |
-| Rounding       | `(options, input) =>` the input rounded to `options.decimals` decimals, eg. `round`.                                                                                                                                    |
-| Matcher        | An object, sugar over a predicate. Each key accepts a value, a predicate or an array of steps, see [Read a matcher as sugar over `isMatch`](#5-read-a-matcher-as-sugar-over-ismatch).                                   |
-| Patcher        | An object, sugar over a setter. Each key accepts a value, a function `(currentValue, source) => newValue` or an array of steps. `update` and `evolve` write the result to the key. In `evolve`, a key accepts no value. |
+| Term             | Means                                                                                                                                                                                                                   |
+| :--------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Step             | A one-argument function in a pipe, eg. `trim({ chars: "/" })`.                                                                                                                                                          |
+| Predicate        | A function that returns a boolean, eg. `x => x > 18`.                                                                                                                                                                   |
+| Predicate step   | A step that returns a boolean, eg. `isEqual(1)`.                                                                                                                                                                        |
+| Strategy         | `(left, right) =>` one of the two values, eg. `definedWins`.                                                                                                                                                            |
+| Comparator       | `(a, b) =>` a number that orders `a` and `b`, as `Array.prototype.sort` accepts, eg. the callback of `sortBy`. It returns an order, where a strategy returns one of the values.                                         |
+| Reducer          | `(acc, item) =>` the next `acc`, eg. the callback of `reduce`.                                                                                                                                                          |
+| Rounding         | `(options, input) =>` the input rounded to `options.decimals` decimals, eg. `round`.                                                                                                                                    |
+| Indexed callback | A callback that also gets the position of the item, eg. `(item, index) =>` in `mapIndexed`. In `walkIndexed`, the position is the path to the value, eg. `["todos", 0, "title"]`.                                       |
+| Matcher          | An object, sugar over a predicate. Each key accepts a value, a predicate or an array of steps, see [Read a matcher as sugar over `isMatch`](#5-read-a-matcher-as-sugar-over-ismatch).                                   |
+| Patcher          | An object, sugar over a setter. Each key accepts a value, a function `(currentValue, source) => newValue` or an array of steps. `update` and `evolve` write the result to the key. In `evolve`, a key accepts no value. |
+| Walk             | A visit to a value and to each value inside it, eg. `walk(when(isString, trim))`. The walk calls the step on a value, then enters what the step returns, if it is an array or a plain object.                           |
 
 ## Principles
 
@@ -137,6 +139,25 @@ type FindTagIds = (todo: Todo) => number[]
 const findTagIds: FindTagIds = pipe(read("tags"), flatten(1))
 ```
 
+TypeScript cannot compute some output types, eg. what `walk` returns depends on
+what its step returns at runtime. Type such an output with a type parameter that
+only the user sets, behind `NoInfer`. The user then writes no step or cast that
+only TypeScript needs.
+
+```ts
+type Todo = { title: string }
+
+// Effort: a step only for TypeScript
+const findTitle = pipe(
+  walk(when(isString, trim)),
+  value => value as Todo,
+  read("title")
+)
+
+// Effortless: the user names the output type
+const findTitle = pipe(walk<Todo>(when(isString, trim)), read("title"))
+```
+
 ## Rules
 
 The rules below make the principles testable.
@@ -208,8 +229,8 @@ sort("asc", ids)
 
 A function slot is a parameter that accepts a function. The function also
 accepts an array of steps there, and pipes them. A slot for a reducer, a
-comparator, a strategy or a rounding accepts a function only: m calls it with
-two values at once, and a pipe calls each step with one.
+comparator, a strategy, a rounding or an indexed callback accepts a function
+only: m calls it with two values at once, and a pipe calls each step with one.
 
 ```ts
 // Effort: pipe() wraps the steps
@@ -264,14 +285,15 @@ returns `true`:
 
 ### 6. Give each concept one rule, in every function
 
-| Concept              | Rule                                                                                                                                            |
-| :------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
-| A predicate passes   | when it returns `true`, not a truthy value                                                                                                      |
-| Two values are equal | SameValueZero, as `Array.prototype.includes`                                                                                                    |
-| A key                | an own key, read with `Object.hasOwn`, `__proto__` included                                                                                     |
-| A prototype          | never changes: m writes every key as an own key                                                                                                 |
-| An object            | a plain object: its prototype is `Object.prototype` or null                                                                                     |
-| A sequence           | a string or an array. A function that cuts one returns the same kind. An item of a string is a UTF-16 code unit, as with `.length` and `.slice` |
+| Concept              | Rule                                                                                                                                                                                                        |
+| :------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A predicate passes   | when it returns `true`, not a truthy value                                                                                                                                                                  |
+| Two values are equal | SameValueZero, as `Array.prototype.includes`                                                                                                                                                                |
+| A key                | an own key, read with `Object.hasOwn`, `__proto__` included                                                                                                                                                 |
+| A prototype          | never changes: m writes every key as an own key                                                                                                                                                             |
+| An object            | a plain object: its prototype is the `Object.prototype` of any realm, or null                                                                                                                               |
+| A cycle              | an object that contains itself, at any depth, eg. `a.self = a`. m never enters an object from inside itself. An object under two keys, eg. `{ left: a, right: a }`, is no cycle: m enters it under each key |
+| A sequence           | a string or an array. A function that cuts one returns the same kind. An item of a string is a UTF-16 code unit, as with `.length` and `.slice`                                                             |
 
 ```ts
 // Bad: remove compares with `===`, while distinct uses SameValueZero
