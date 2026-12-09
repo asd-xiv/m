@@ -34,8 +34,9 @@ const _formatCycle = (path: readonly (string | number)[]): string =>
  * object in which `toJsonValue` changes no value.
  *
  * It recurses once per level, and throws a `RangeError` on an input nested
- * deeper than the stack allows, about 4,000 levels. `JSON.stringify` throws at
- * about the same depth.
+ * deeper than the stack allows, about 4,000 levels. `JSON.stringify` and
+ * `JSON.parse` accept over a million levels, so a parsed JSON text can be too
+ * deep for `toJsonValue`.
  *
  * @param {*} input - Any value
  *
