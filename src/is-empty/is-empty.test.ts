@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm"
 import test from "tape"
 
 import { isEmpty } from "./is-empty.js"
@@ -50,6 +51,24 @@ test("isEmpty - edge input", t => {
     isEmpty({ a: undefined }),
     false,
     "given [an object with an undefined key] should [return false, it has a key]"
+  )
+
+  // runInNewContext returns any. The test names the type of what it builds
+  const otherRealmMap = runInNewContext('new Map([["a", 1]])') as ReadonlyMap<
+    unknown,
+    unknown
+  >
+  const otherRealmSet = runInNewContext("new Set()") as ReadonlySet<unknown>
+
+  t.equal(
+    isEmpty(otherRealmMap),
+    false,
+    "given [a Map with an entry, from another realm] should [return false]"
+  )
+  t.equal(
+    isEmpty(otherRealmSet),
+    true,
+    "given [an empty Set from another realm] should [return true]"
   )
 
   t.end()

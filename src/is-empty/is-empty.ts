@@ -60,12 +60,19 @@ const isEmpty: IsEmptyFn = input => {
     return input.length === 0
   }
 
-  if (input instanceof Map || input instanceof Set) {
-    return input.size === 0
-  }
-
   if (isPlainObject(input)) {
     return Object.keys(input).length === 0
+  }
+
+  // instanceof compares with the constructors of this realm only. The tag
+  // names a Map or a Set from any realm, eg. a vm context. TypeScript cannot
+  // read the tag, and Array.isArray leaves a readonly array in the type
+  const tag = Object.prototype.toString.call(input)
+
+  if (tag === "[object Map]" || tag === "[object Set]") {
+    return (
+      (input as ReadonlyMap<unknown, unknown> | ReadonlySet<unknown>).size === 0
+    )
   }
 
   throw new TypeError(
