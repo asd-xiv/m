@@ -149,6 +149,38 @@ test("_walk - valid", t => {
     )
   }
 
+  {
+    const todo: Record<string, unknown> = { id: 1 }
+
+    todo["self"] = todo
+
+    t.deepEqual(
+      walkWith(trimString, todo, "[Circular]"),
+      { id: 1, self: "[Circular]" },
+      "given [a cycle and a value as cycle] should [put the value in place of the cycle]"
+    )
+  }
+
+  {
+    const user: Record<string, unknown> = { name: "ana" }
+    const input = { users: [user] }
+    const paths: unknown[] = []
+
+    user["team"] = input
+
+    walkWith(trimString, input, (path: unknown) => {
+      paths.push(path)
+
+      return "[Circular]"
+    })
+
+    t.deepEqual(
+      paths,
+      [[]],
+      "given [a function as cycle] should [pass it the path to the ancestor]"
+    )
+  }
+
   t.end()
 })
 
@@ -252,42 +284,6 @@ test("_walk - edge", t => {
     RangeError,
     "given [an object nested 100,000 levels deep] should [throw the engine's RangeError]"
   )
-
-  t.end()
-})
-
-test("_walk - cycle", t => {
-  {
-    const todo: Record<string, unknown> = { id: 1 }
-
-    todo["self"] = todo
-
-    t.deepEqual(
-      walkWith(trimString, todo, "[Circular]"),
-      { id: 1, self: "[Circular]" },
-      "given [a cycle and a value as cycle] should [put the value in place of the cycle]"
-    )
-  }
-
-  {
-    const user: Record<string, unknown> = { name: "ana" }
-    const input = { users: [user] }
-    const paths: unknown[] = []
-
-    user["team"] = input
-
-    walkWith(trimString, input, (path: unknown) => {
-      paths.push(path)
-
-      return "[Circular]"
-    })
-
-    t.deepEqual(
-      paths,
-      [[]],
-      "given [a function as cycle] should [pass it the path to the ancestor]"
-    )
-  }
 
   {
     const team: { name: string; members: unknown[] } = {
