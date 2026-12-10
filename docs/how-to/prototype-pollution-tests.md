@@ -42,34 +42,27 @@ test("write - prototype pollution", t => {
     const result = write(["__proto__", "x"], 1, {})
 
     t.deepEqual(
-      Object.keys(result),
-      ["__proto__"],
-      "given [a __proto__ segment] should [write an own key]"
-    )
-    t.equal(
-      Object.getPrototypeOf(result),
-      Object.prototype,
-      "given [a __proto__ segment] should [keep the prototype]"
-    )
-    t.equal(
-      "x" in {},
-      false,
-      "given [a __proto__ segment] should [not pollute other objects]"
+      {
+        keys: Object.keys(result),
+        isPrototypeKept: Object.getPrototypeOf(result) === Object.prototype,
+        isOtherObjectPolluted: "x" in {},
+      },
+      {
+        keys: ["__proto__"],
+        isPrototypeKept: true,
+        isOtherObjectPolluted: false,
+      },
+      "given [a __proto__ segment] should [write an own key, and not change the prototype]"
     )
   }
 
   {
     const result = write("constructor", 2, {})
 
-    t.equal(
-      result.constructor,
-      2,
-      "given [the key constructor] should [read back the written value with a dot]"
-    )
-    t.equal(
-      read("constructor")(result),
-      2,
-      "given [the key constructor] should [read back the written value with read]"
+    t.deepEqual(
+      { withDot: result.constructor, withRead: read("constructor")(result) },
+      { withDot: 2, withRead: 2 },
+      "given [the key constructor] should [read back the written value, with a dot and with read]"
     )
   }
 
@@ -79,7 +72,7 @@ test("write - prototype pollution", t => {
 
 ## Rules
 
-### Assert four facts per payload
+### Assert four facts per payload, in one `deepEqual`
 
 | Fact                    | Assert                                                 |
 | :---------------------- | :----------------------------------------------------- |
@@ -90,6 +83,8 @@ test("write - prototype pollution", t => {
 
 One fact alone misses a case. A result with a replaced prototype still reads
 `result.x` as `1`, so only the prototype check catches it.
+
+Name each fact as a key of the compared object, so a failure names the fact.
 
 ### Expose before you fix
 

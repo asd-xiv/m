@@ -81,24 +81,19 @@ test("walkIndexed - valid", t => {
     const result = walkIndexed<Record<string, unknown>>(hidePassword, body)
 
     t.deepEqual(
-      Object.keys(result),
-      ["__proto__"],
-      "given [a JSON __proto__ key] should [keep an own key]"
-    )
-    t.deepEqual(
-      result["__proto__"],
-      { password: "[Hidden]" },
-      "given [a JSON __proto__ key] should [read back the walked value]"
-    )
-    t.equal(
-      Object.getPrototypeOf(result),
-      Object.prototype,
-      "given [a JSON __proto__ key] should [keep the prototype]"
-    )
-    t.equal(
-      "password" in {},
-      false,
-      "given [a JSON __proto__ key] should [not pollute other objects]"
+      {
+        keys: Object.keys(result),
+        value: result["__proto__"],
+        isPrototypeKept: Object.getPrototypeOf(result) === Object.prototype,
+        isOtherObjectPolluted: "password" in {},
+      },
+      {
+        keys: ["__proto__"],
+        value: { password: "[Hidden]" },
+        isPrototypeKept: true,
+        isOtherObjectPolluted: false,
+      },
+      "given [a JSON __proto__ key] should [keep an own key with the walked value, and not change the prototype]"
     )
   }
 

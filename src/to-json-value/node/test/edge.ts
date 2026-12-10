@@ -85,24 +85,19 @@ test("toJsonNode - edge", t => {
     )
 
     t.deepEqual(
-      Object.keys(result),
-      ["__proto__"],
-      "given [a Map with a __proto__ key] should [return an own key]"
-    )
-    t.deepEqual(
-      result["__proto__"],
-      { isAdmin: true },
-      "given [a Map with a __proto__ key] should [read back the value]"
-    )
-    t.equal(
-      Object.getPrototypeOf(result),
-      Object.prototype,
-      "given [a Map with a __proto__ key] should [keep the prototype]"
-    )
-    t.equal(
-      "isAdmin" in {},
-      false,
-      "given [a Map with a __proto__ key] should [not pollute other objects]"
+      {
+        keys: Object.keys(result),
+        value: result["__proto__"],
+        isPrototypeKept: Object.getPrototypeOf(result) === Object.prototype,
+        isOtherObjectPolluted: "isAdmin" in {},
+      },
+      {
+        keys: ["__proto__"],
+        value: { isAdmin: true },
+        isPrototypeKept: true,
+        isOtherObjectPolluted: false,
+      },
+      "given [a Map with a __proto__ key] should [return an own key with its value, and not change the prototype]"
     )
   }
 

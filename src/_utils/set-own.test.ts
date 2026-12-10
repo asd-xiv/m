@@ -29,24 +29,19 @@ test("_setOwn - edge", t => {
   _setOwn(target, "__proto__", { polluted: true })
 
   t.deepEqual(
-    Object.keys(target),
-    ["__proto__"],
-    "given [__proto__] should [set an own key]"
-  )
-  t.equal(
-    Object.getPrototypeOf(target),
-    Object.prototype,
-    "given [__proto__] should [keep the prototype]"
-  )
-  t.equal(
-    Object.hasOwn(target, "polluted"),
-    false,
-    "given [__proto__] should [not copy the value's keys]"
-  )
-  t.equal(
-    ({} as PlainObject)["polluted"],
-    undefined,
-    "given [__proto__] should [not pollute other objects]"
+    {
+      keys: Object.keys(target),
+      isPrototypeKept: Object.getPrototypeOf(target) === Object.prototype,
+      hasCopiedValueKeys: Object.hasOwn(target, "polluted"),
+      isOtherObjectPolluted: "polluted" in {},
+    },
+    {
+      keys: ["__proto__"],
+      isPrototypeKept: true,
+      hasCopiedValueKeys: false,
+      isOtherObjectPolluted: false,
+    },
+    "given [__proto__] should [set an own key, copy none of the value's keys, and not change the prototype]"
   )
 
   t.end()

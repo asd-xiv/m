@@ -79,24 +79,19 @@ test("toJsonValue - valid", t => {
     const result = toJsonValue<Record<string, unknown>>(body)
 
     t.deepEqual(
-      Object.keys(result),
-      ["__proto__", "tags"],
-      "given [a JSON __proto__ key] should [keep an own key in the copy]"
-    )
-    t.deepEqual(
-      result["__proto__"],
-      { isAdmin: true },
-      "given [a JSON __proto__ key] should [read back its value]"
-    )
-    t.equal(
-      Object.getPrototypeOf(result),
-      Object.prototype,
-      "given [a JSON __proto__ key] should [keep the prototype]"
-    )
-    t.equal(
-      "isAdmin" in {},
-      false,
-      "given [a JSON __proto__ key] should [not pollute other objects]"
+      {
+        keys: Object.keys(result),
+        value: result["__proto__"],
+        isPrototypeKept: Object.getPrototypeOf(result) === Object.prototype,
+        isOtherObjectPolluted: "isAdmin" in {},
+      },
+      {
+        keys: ["__proto__", "tags"],
+        value: { isAdmin: true },
+        isPrototypeKept: true,
+        isOtherObjectPolluted: false,
+      },
+      "given [a JSON __proto__ key] should [keep an own key with its value in the copy, and not change the prototype]"
     )
   }
 
