@@ -51,6 +51,11 @@ type WalkIndexedFn = {
  * `Object.prototype` and loses its non-enumerable keys. When no value changes,
  * `walkIndexed` returns the input itself.
  *
+ * The walk enters an object once for each key that points to it. When the
+ * input contains the same object under two keys, level after level, the work
+ * doubles with each level. What `JSON.parse` returns never contains the same
+ * object under two keys.
+ *
  * @param {Function|Object} options - A callback that gets the value and its
  * path, or `{ enter, cycle }`
  * @param {*} input - Any value
