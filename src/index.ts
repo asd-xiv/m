@@ -22,6 +22,7 @@ export * from "./to-json-value/to-json-value.js"
 export * from "./type/type.js"
 export * from "./walk/indexed/walk-indexed.js"
 export * from "./walk/walk.js"
+export * from "./walk/walked/walked.js"
 
 // Array
 export * from "./all/all.js"

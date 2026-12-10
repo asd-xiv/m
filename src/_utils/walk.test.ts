@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { _walk } from "./walk.js"
+import { _walk, _Walked } from "./walk.js"
 import { isPlainObject } from "../is/is.js"
 
 const trimString = (value: unknown): unknown =>
@@ -150,6 +150,51 @@ test("_walk - valid", t => {
   }
 
   {
+    const seen: unknown[] = []
+    const input = [" a ", " b "]
+
+    const result = walkWith(value => {
+      seen.push(value)
+
+      return Array.isArray(value)
+        ? [value[0], new _Walked(" … 1 more ")]
+        : trimString(value)
+    }, input)
+
+    t.deepEqual(
+      [result, seen],
+      [
+        ["a", " … 1 more "],
+        [input, " a "],
+      ],
+      "given [a walked value inside what enter returns] should [put its value in place without calling enter on it]"
+    )
+  }
+
+  {
+    const raw = { isRaw: true, name: " ana " }
+    const result = walkWith<{ raw: unknown; name: string }>(
+      value =>
+        isPlainObject(value) && value["isRaw"] === true
+          ? new _Walked(value)
+          : trimString(value),
+      { raw, name: " bo " }
+    )
+
+    t.deepEqual(
+      [result.raw === raw, result.name],
+      [true, "bo"],
+      "given [enter returns a walked value] should [put its value in place without entering it]"
+    )
+  }
+
+  t.deepEqual(
+    walkWith(trimString, { name: new _Walked(" ana "), title: " a " }),
+    { name: " ana ", title: "a" },
+    "given [a walked value in the input] should [put its value in place]"
+  )
+
+  {
     const todo: Record<string, unknown> = { id: 1 }
 
     todo["self"] = todo
@@ -158,6 +203,24 @@ test("_walk - valid", t => {
       walkWith(trimString, todo, "[Circular]"),
       { id: 1, self: "[Circular]" },
       "given [a cycle and a value as cycle] should [put the value in place of the cycle]"
+    )
+  }
+
+  {
+    const todo: Record<string, unknown> = { id: 1 }
+
+    todo["self"] = todo
+
+    t.deepEqual(
+      [
+        walkWith(trimString, todo, new _Walked("[Circular]")),
+        walkWith(trimString, todo, () => new _Walked("[Circular]")),
+      ],
+      [
+        { id: 1, self: "[Circular]" },
+        { id: 1, self: "[Circular]" },
+      ],
+      "given [a walked value as cycle, or a function that returns one] should [put its value in place of the cycle]"
     )
   }
 
@@ -284,6 +347,18 @@ test("_walk - edge", t => {
     RangeError,
     "given [an object nested 100,000 levels deep] should [throw the engine's RangeError]"
   )
+
+  {
+    const todo: Record<string, unknown> = { id: 1 }
+
+    todo["self"] = new _Walked(todo)
+
+    t.equal(
+      walkWith<{ self: unknown }>(trimString, todo).self,
+      todo,
+      "given [a walked value that contains an ancestor] should [put it in place without a cycle check]"
+    )
+  }
 
   {
     const team: { name: string; members: unknown[] } = {

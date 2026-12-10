@@ -105,7 +105,7 @@ examples, eg. `filter/with/filter-with.d.ts` for `filterWith`:
   `when`
 - Any value: `defaultTo`, `definedWins`, `i`, `isDeepEqual`, `isEmpty`,
   `isEqual`, `rightWins`, `somethingWins`, `toJsonNode`, `toJsonValue`, `type`,
-  `walk`, `walkIndexed`
+  `walk`, `walkIndexed`, `walked`
 - Array: `all`, `allWith`, `any`, `anyWith`, `count`, `countBy`, `countWith`,
   `distinct`, `distinctBy`, `drop`, `dropLast`, `endsWith`, `evolveMany`,
   `evolveWith`, `filter`, `filterWith`, `find`, `findIndex`, `findIndexWith`,

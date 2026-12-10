@@ -32,6 +32,22 @@ type State = Options & {
   path: (string | number)[]
 }
 
+/**
+ * A value the walk puts in place as it is, without calling `enter` on it or
+ * entering it. `walked` is the public function that builds one
+ */
+class _Walked<T> {
+  readonly value: T
+
+  constructor(value: T) {
+    this.value = value
+    Object.freeze(this)
+  }
+}
+
+const _isWalked = (value: unknown): value is _Walked<unknown> =>
+  value instanceof _Walked
+
 const _isReference = (value: unknown): value is object =>
   (typeof value === "object" && value !== null) || typeof value === "function"
 
@@ -47,16 +63,29 @@ const _toCycle = (depth: number, state: State): unknown => {
 
   // The public function turned a pipe array into a function. `WalkCycle`
   // types that function to take a path
-  return typeof cycle === "function"
-    ? (cycle as (path: Path) => unknown)(ancestorPath)
-    : cycle
+  const result =
+    typeof cycle === "function"
+      ? (cycle as (path: Path) => unknown)(ancestorPath)
+      : cycle
+
+  return _isWalked(result) ? result.value : result
 }
 
 // The stack limits the depth of the walk, and the size of this frame sets the
 // limit. Two index loops and no destructuring keep it small: with a `for…of`
 // loop and destructuring, the walk overflowed at 3,200 levels, not 4,600
 const _visit = (value: unknown, state: State): unknown => {
+  // A walked value is final, wherever the walk meets it: in the input, inside
+  // what enter returned, or as what enter returned
+  if (_isWalked(value)) {
+    return value.value
+  }
+
   const result = state.enter(value, state.path)
+
+  if (_isWalked(result)) {
+    return result.value
+  }
 
   if (!Array.isArray(result) && !isPlainObject(result)) {
     return result
@@ -141,6 +170,8 @@ const _visit = (value: unknown, state: State): unknown => {
  * ancestor, the walk puts `cycle` in its place. An object under two keys, eg.
  * `{ left: a, right: a }`, is no cycle: the walk enters it under each key.
  *
+ * The walk puts a walked value, see `_Walked`, in place as it is.
+ *
  * @example
  * const trimString = (value: unknown) =>
  *   typeof value === "string" ? value.trim() : value
@@ -151,4 +182,4 @@ const _visit = (value: unknown, state: State): unknown => {
 const _walk = (input: unknown, options: Options): unknown =>
   _visit(input, { ...options, ancestors: new Map(), path: [] })
 
-export { _walk }
+export { _walk, _Walked }

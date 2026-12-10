@@ -22,6 +22,7 @@ toc:
   - type
   - walk
   - walkIndexed
+  - walked
   - name: "Array"
   - all
   - allWith

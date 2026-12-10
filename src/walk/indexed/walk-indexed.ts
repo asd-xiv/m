@@ -98,6 +98,8 @@ type WalkIndexedFn = {
  * @name walkIndexed
  * @tag Any value
  *
+ * @see {@link walked} to put a value in place as it is, without calling the
+ * callback on it
  * @see {@link walk} to call a step on each value, without the path
  */
 const walkIndexed = ((...params: unknown[]) => {

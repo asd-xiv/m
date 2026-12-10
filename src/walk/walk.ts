@@ -127,6 +127,8 @@ type WalkFn = {
  * @tag Any value
  *
  * @see {@link walkIndexed} to pass the step the path to each value
+ * @see {@link walked} to put a value in place as it is, without calling the step
+ * on it
  * @see {@link toJsonValue} to turn any value into data that `JSON.stringify` accepts
  */
 const walk = ((...params: unknown[]) => {
