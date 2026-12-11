@@ -92,13 +92,12 @@
     "release": "semantic-release"
   },
   "devDependencies": {
-    "@asd14/eslint-config": "^17.2.0",
-    "@asd14/eslint-plugin": "^3.5.0",
-    "@asd14/prettier-config": "^1.6.0",
-    "@asd14/semantic-release-config": "^2.0.0",
-    "@asd14/ts-config": "^2.1.0",
+    "@asd14/eslint-config": "^18.0.0",
+    "@asd14/eslint-plugin": "^4.0.0",
+    "@asd14/prettier-config": "^1.7.0",
+    "@asd14/release-config": "^1.0.0",
+    "@asd14/ts-config": "^2.2.0",
     "@commitlint/cli": "^21.3.0",
-    "@commitlint/config-conventional": "^21.3.0",
     "@swc/cli": "^0.8.2",
     "@swc/core": "^1.16.30",
     "@types/lodash": "^4.17.28",

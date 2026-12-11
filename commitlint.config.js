@@ -13,7 +13,7 @@ const FOLDER_SCOPES = readdirSync(new URL("src", import.meta.url), {
 
 /** @type {import("@commitlint/types").UserConfig} */
 const config = {
-  extends: ["@commitlint/config-conventional"],
+  extends: ["@asd14/release-config/commitlint"],
   rules: {
     // The parts outside `src/`
     "scope-enum": [
