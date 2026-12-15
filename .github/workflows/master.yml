@@ -10,56 +10,57 @@ permissions:
 
 jobs:
   detect-secrets:
-    name: Detect Secrets
-    uses: ./.github/workflows/_detect-secrets.yml
-
-  install-dependencies:
-    name: Install Dependencies
-    uses: ./.github/workflows/_install-dependencies.yml
-
-  build:
-    name: Build
-    needs: [install-dependencies]
-    uses: ./.github/workflows/_build.yml
-    with:
-      cache-key: ${{ needs.install-dependencies.outputs.cache-key }}
-
-  code-qa:
-    name: Code QA
-    needs: [detect-secrets, install-dependencies, build]
-    uses: ./.github/workflows/_code-qa.yml
-    with:
-      cache-key: ${{ needs.install-dependencies.outputs.cache-key }}
-
-  release:
-    name: Release
-    needs: [install-dependencies, build, code-qa]
     runs-on: ubuntu-latest
-    permissions:
-      id-token: write
-      pages: write
-    # Let a running release finish, a newer one waits for it
-    concurrency:
-      group: release
-      cancel-in-progress: false
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          # Auth for git commands later in the job (commit, tag, push)
-          token: ${{ secrets.GH_TOKEN }}
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: package.json
+      - name: Detect secrets
+        uses: asd-xiv/github-actions/detect-secrets@v1
 
-      - name: Restore node_modules
-        uses: actions/cache@v6
+  build:
+    uses: ./.github/workflows/_build.yml
+
+  audit-dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup node_modules
+        uses: asd-xiv/github-actions/setup-node-modules@v1
+
+      - name: Audit dependencies
+        uses: asd-xiv/github-actions/audit-dependencies@v1
+
+  code-qa:
+    needs: [detect-secrets, audit-dependencies]
+    uses: ./.github/workflows/_code-qa.yml
+
+  release:
+    needs: [build, code-qa]
+    runs-on: ubuntu-latest
+    environment: release # contains only RELEASE_APP_* vars
+    permissions:
+      contents: read
+      id-token: write # trade github's ID token for a npm OIDC publish token
+      pages: write
+    concurrency:
+      group: release # make `release` sequential, first come first served
+      cancel-in-progress: false # don't interrupt mid release
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
         with:
-          path: node_modules
-          key: node-modules-${{ needs.install-dependencies.outputs.cache-key }}
+          fetch-depth: 0
+          # Else git pushes with the job's read-only token in place of the
+          # release app's, and GitHub answers 403
+          persist-credentials: false
+
+      - name: Setup node_modules
+        uses: asd-xiv/github-actions/setup-node-modules@v1
 
       - name: Download dist
         uses: actions/download-artifact@v8
@@ -67,24 +68,28 @@ jobs:
           name: dist
           path: dist
 
-      - name: Release
-        env:
-          # Auth for GitHub REST API (create release, comment on issues/PRs)
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
-          # Credit the last commit's author or who triggered the manual
-          # workflow instead of @semantic-release/git's "semantic-release-bot"
-          # prettier-ignore
-          GIT_AUTHOR_NAME: ${{ github.event.head_commit.author.name || github.actor }}
-          # prettier-ignore
-          GIT_AUTHOR_EMAIL: ${{ github.event.head_commit.author.email || format('{0}+{1}@users.noreply.github.com', github.actor_id, github.actor) }}
-          GIT_COMMITTER_NAME: ${{ github.actor }}
-          # prettier-ignore
-          GIT_COMMITTER_EMAIL: ${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com
-        run: npx semantic-release
+      # - Keep step after `npm i` to reduce the token's exposure in
+      #   `post-install` scripts
+      # - Generate 1h release token via custom GitHub App since plain job tokens
+      #   cant bypass the ruleset which allows only admins to push on the
+      #   default branch
+      - name: Create the release token
+        id: release-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
 
-      # Build with the new version semantic-release bumped
+      - name: Release
+        uses: asd-xiv/github-actions/semantic-release@v1
+        with:
+          github-token: ${{ steps.release-token.outputs.token }}
+
       # documentation.js reads the version from package.json and ignores
-      # --project-version, so the site must build after the release
+      # --project-version, so the site builds after the release bumped it
       - name: Build the API site
         run: npm run build:docs
 
@@ -98,7 +103,6 @@ jobs:
 
   # A job of its own, so a failed deploy re-runs without the release
   deploy-site:
-    name: Deploy docs
     needs: [release]
     runs-on: ubuntu-latest
     permissions:

@@ -1,38 +1,24 @@
-name: Build
 on:
   workflow_call:
-    inputs:
-      cache-key:
-        required: true
-        type: string
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: dist
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: package.json
-
-      - name: Restore node_modules
-        uses: actions/cache@v6
-        with:
-          path: node_modules
-          key: node-modules-${{ inputs.cache-key }}
+      - name: Setup node_modules
+        uses: asd-xiv/github-actions/setup-node-modules@v1
 
       - name: Build
         run: npm run build
 
-      # Every later job of the run downloads this build, so lint and npm get
-      # the same files
+      # Every later job of the run downloads this build, so npm publishes the
+      # files the checks ran on
       - name: Upload dist
         uses: actions/upload-artifact@v7
         with:

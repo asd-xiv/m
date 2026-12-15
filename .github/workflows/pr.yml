@@ -1,0 +1,73 @@
+name: Check
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  detect-secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Detect secrets
+        uses: asd-xiv/github-actions/detect-secrets@v1
+
+  lint-commit-msg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # commitlint reads each commit of the range
+
+      - name: Setup node_modules
+        uses: asd-xiv/github-actions/setup-node-modules@v1
+
+      - name: Lint the title and the commits
+        uses: asd-xiv/github-actions/lint-commit-msg@v1
+        with:
+          text: ${{ github.event.pull_request.title }}
+          from: ${{ github.event.pull_request.base.sha }}
+          to: ${{ github.event.pull_request.head.sha }}
+
+  build:
+    uses: ./.github/workflows/_build.yml
+
+  audit-dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup node_modules
+        uses: asd-xiv/github-actions/setup-node-modules@v1
+
+      - name: Audit dependencies
+        uses: asd-xiv/github-actions/audit-dependencies@v1
+
+  code-qa:
+    needs: [detect-secrets, audit-dependencies]
+    uses: ./.github/workflows/_code-qa.yml
+
+  # - The ruleset requires only this job, so a check can change without an
+  #   edit of the ruleset
+  # - Run `always()`, else GitHub skips the gate when a job it needs fails,
+  #   and counts the skipped gate as passed
+  verify-checks:
+    if: always()
+    needs: [detect-secrets, lint-commit-msg, build, audit-dependencies, code-qa]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail when a needed job did not pass
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            [ "$result" = success ] || exit 1
+          done

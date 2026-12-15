@@ -1,53 +1,30 @@
-name: Code QA
 on:
   workflow_call:
-    inputs:
-      cache-key:
-        required: true
-        type: string
 
 permissions:
   contents: read
 
 jobs:
   lint:
-    name: Lint
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: package.json
-
-      - name: Restore node_modules
-        uses: actions/cache@v6
-        with:
-          path: node_modules
-          key: node-modules-${{ inputs.cache-key }}
+      - name: Setup node_modules
+        uses: asd-xiv/github-actions/setup-node-modules@v1
 
       - name: Run linting
         run: npm run lint
 
   typecheck:
-    name: Typecheck
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: package.json
-
-      - name: Restore node_modules
-        uses: actions/cache@v6
-        with:
-          path: node_modules
-          key: node-modules-${{ inputs.cache-key }}
+      - name: Setup node_modules
+        uses: asd-xiv/github-actions/setup-node-modules@v1
 
       - name: Run type checking
         run: npm run typecheck
@@ -56,7 +33,6 @@ jobs:
   # the types on TypeScript's nightly. It can fail without m changing, so a
   # failure there asks for a fix
   type-test:
-    name: Type tests (TS ${{ matrix.typescript }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -66,37 +42,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: package.json
-
-      - name: Restore node_modules
-        uses: actions/cache@v6
-        with:
-          path: node_modules
-          key: node-modules-${{ inputs.cache-key }}
+      - name: Setup node_modules
+        uses: asd-xiv/github-actions/setup-node-modules@v1
 
       - name: Run type tests
         run: npm run type-test -- --target ${{ matrix.typescript }}
 
   test:
-    name: Unit tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: package.json
-
-      - name: Restore node_modules
-        uses: actions/cache@v6
-        with:
-          path: node_modules
-          key: node-modules-${{ inputs.cache-key }}
+      - name: Setup node_modules
+        uses: asd-xiv/github-actions/setup-node-modules@v1
 
       - name: Run unit tests with coverage
         run: npm run coverage
