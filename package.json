@@ -96,7 +96,7 @@
     "@asd14/eslint-plugin": "^4.0.0",
     "@asd14/prettier-config": "^1.7.0",
     "@asd14/release-config": "^1.0.0",
-    "@asd14/ts-config": "^2.2.0",
+    "@asd14/ts-config": "^3.2.0",
     "@commitlint/cli": "^21.3.0",
     "@swc/cli": "^0.8.2",
     "@swc/core": "^1.16.30",
