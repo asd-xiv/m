@@ -1,5 +1,3 @@
-// Private to m: `index.ts` does not export it
-
 /**
  * Resolve an intersection into one object type, so an editor lists its keys.
  *
