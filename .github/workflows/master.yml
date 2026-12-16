@@ -41,8 +41,6 @@ jobs:
 
   release:
     needs: [build, code-qa]
-    # A private repo publishes nothing. Making it public turns the release
-    # on, with no edit of this workflow
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment: release # contains only RELEASE_APP_* vars
