@@ -1,4 +1,4 @@
-import { Property } from "./basic.js"
+import type { Property } from "./basic.js"
 import type { Simplify } from "./simplify.js"
 
 /**

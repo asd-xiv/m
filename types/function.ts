@@ -1,4 +1,4 @@
-import { PlainObject } from "./object.js"
+import type { PlainObject } from "./object.js"
 
 export type Morphism<I extends unknown[], O> = (...input: I) => O
 export type UnaryMorphism<I, O> = (input: I) => O
