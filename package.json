@@ -9,12 +9,6 @@
   "publishConfig": {
     "access": "public"
   },
-  "nx": {
-    "tags": [
-      "type:library",
-      "target:any"
-    ]
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/asd-xiv/m.git"
@@ -59,7 +53,7 @@
   },
   "files": [
     "dist/src",
-    "dist/types",
+    "dist/types/**/*.d.ts",
     "docs/**/*.md",
     ".ai/skills"
   ],
@@ -70,11 +64,9 @@
     "postupdate": "npm audit fix",
     "format": "prettier --write --prose-wrap=always . && eslint --fix src",
     "----BUNDLE": "",
-    "build:code": "swc src -d 'dist' --ignore '**/*.test.ts,**/*.tst.ts,**/test/**,**/bench/**'",
-    "build:types": "tsc --declaration --emitDeclarationOnly --project ./.tsconfig/code.json",
+    "build": "tsc --project ./.tsconfig/code.json",
     "build:docs": "documentation build dist/src/index.js --project-name '@asd14/m' -f html -o dist/docs -c documentation.yml --infer-private '^_'",
     "prebuild": "rm -rf dist/* node_modules/.tmp/tsconfig.*.tsbuildinfo",
-    "build": "npm run build:code && npm run build:types",
     "----LINT": "",
     "lint": "eslint --quiet .",
     "typecheck:code": "tsc --noEmit --project ./.tsconfig/code.json",
@@ -96,10 +88,8 @@
     "@asd14/eslint-plugin": "^4.1.0",
     "@asd14/prettier-config": "^1.10.0",
     "@asd14/release-config": "^1.2.0",
-    "@asd14/ts-config": "^4.0.0",
+    "@asd14/ts-config": "^4.1.0",
     "@commitlint/cli": "^21.3.0",
-    "@swc/cli": "^0.8.2",
-    "@swc/core": "^1.16.31",
     "@types/lodash": "^4.17.28",
     "@types/ramda": "^0.32.0",
     "@types/tape": "^5.8.1",
