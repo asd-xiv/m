@@ -1,12 +1,12 @@
+import { _readCycle } from "./_utils/read-cycle.js"
 import type { Primitive } from "../../types/basic.js"
 import type { MorphismPipe } from "../../types/function.js"
 import type { PlainObject } from "../../types/object.js"
 
-import { _toFunction } from "../_utils/to-function.js"
-import { _walk } from "../_utils/walk.js"
 import { isPlainObject } from "../is/is.js"
 import { type } from "../type/type.js"
-import { _readCycle } from "./_utils/read-cycle.js"
+import { _toFunction } from "#self/_utils/to-function.ts"
+import { _walk } from "#self/_utils/walk.ts"
 
 /** The keys from the input to a value, eg. `["todos", 0, "title"]` */
 type WalkPath = readonly (string | number)[]

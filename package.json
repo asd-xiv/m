@@ -53,6 +53,12 @@
     },
     "./package.json": "./package.json"
   },
+  "imports": {
+    "#self/*.ts": {
+      "@asd14/m/source": "./src/*.ts",
+      "default": "./dist/src/*.js"
+    }
+  },
   "files": [
     "dist/src",
     "dist/types/**/*.d.ts",
@@ -77,7 +83,7 @@
     "typecheck:examples": "tsc --project ./.tsconfig/examples.json",
     "typecheck": "npm run typecheck:code && npm run typecheck:other && npm run typecheck:tests && npm run typecheck:examples",
     "----TEST": "",
-    "unit-test": "node --import tsx --test 'src/**/*.test.ts' 'src/**/test/*.ts'",
+    "unit-test": "node --conditions=@asd14/m/source --import tsx --test 'src/**/*.test.ts' 'src/**/test/*.ts'",
     "type-test": "tstyche",
     "bench": "for file in $(find src -path '*/bench/*.ts' ! -name '_*'); do echo \"# $file\"; node --import tsx \"$file\"; done",
     "tdd": "nodemon --watch src --exec 'npm run unit-test && npm run type-test'",

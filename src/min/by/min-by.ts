@@ -1,5 +1,4 @@
 import type { AnyMorphism, UnaryMorphism } from "../../../types/function.js"
-import { _toFunction } from "../../_utils/to-function.js"
 import type {
   PipeMorphisms1,
   PipeMorphisms2,
@@ -14,6 +13,7 @@ import type {
 } from "../../pipe/pipe.js"
 
 import { type } from "../../type/type.js"
+import { _toFunction } from "#self/_utils/to-function.ts"
 
 type MinByFn = {
   // Morphism pipe overloads (most specific first, least common)

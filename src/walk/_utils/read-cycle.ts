@@ -1,6 +1,6 @@
 import type { PlainObject } from "../../../types/object.js"
 
-import { _toFunction } from "../../_utils/to-function.js"
+import { _toFunction } from "#self/_utils/to-function.ts"
 
 /**
  * Read the `cycle` option of `walk` and `walkIndexed`, and turn a pipe array

@@ -1,5 +1,4 @@
 import type { PlainObject } from "../../../types/object.js"
-import { _setOwn } from "../../_utils/set-own.js"
 import { isPlainObject } from "../../is/is.js"
 import { type } from "../../type/type.js"
 import type {
@@ -7,6 +6,7 @@ import type {
   PickStrategy,
   ReplaceStrategy,
 } from "../types/strategy.js"
+import { _setOwn } from "#self/_utils/set-own.ts"
 
 /**
  * A strategy for one key in `fields`: `left` from the base, `right` from the

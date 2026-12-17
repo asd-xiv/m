@@ -1,6 +1,6 @@
-import { _formatPath } from "../_utils/format-path.js"
-import { _walk } from "../_utils/walk.js"
 import { toJsonNode } from "./node/to-json-node.js"
+import { _formatPath } from "#self/_utils/format-path.ts"
+import { _walk } from "#self/_utils/walk.ts"
 
 // Only the user sets Output, see SPEC principle 2
 type ToJsonValueFn = {

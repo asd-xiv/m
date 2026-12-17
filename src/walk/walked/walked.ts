@@ -1,4 +1,4 @@
-import { _Walked } from "../../_utils/walk.js"
+import { _Walked } from "#self/_utils/walk.ts"
 
 /** A value that `walk` and `walkIndexed` put in place as it is */
 type Walked<T> = _Walked<T>

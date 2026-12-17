@@ -1,5 +1,4 @@
 import type { AnyMorphism, UnaryPredicate } from "../../../types/function.js"
-import { _toFunction } from "../../_utils/to-function.js"
 import type {
   PipePredicates1,
   PipePredicates2,
@@ -14,6 +13,7 @@ import type {
 } from "../../pipe/pipe.js"
 
 import { type } from "../../type/type.js"
+import { _toFunction } from "#self/_utils/to-function.ts"
 
 type CountByFn = {
   // Predicate pipe overloads (most specific first, least common)

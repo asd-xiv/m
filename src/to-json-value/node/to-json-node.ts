@@ -5,8 +5,8 @@
 
 import type { PlainObject } from "../../../types/object.js"
 
-import { _setOwn } from "../../_utils/set-own.js"
 import { isPlainObject } from "../../is/is.js"
+import { _setOwn } from "#self/_utils/set-own.ts"
 
 // Only the user sets Output, see SPEC principle 2
 type ToJsonNodeFn = {

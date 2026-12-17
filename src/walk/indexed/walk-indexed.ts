@@ -1,8 +1,8 @@
-import { _walk } from "../../_utils/walk.js"
 import { isPlainObject } from "../../is/is.js"
 import { type } from "../../type/type.js"
 import { _readCycle } from "../_utils/read-cycle.js"
 import type { WalkCycle, WalkPath } from "../walk.js"
+import { _walk } from "#self/_utils/walk.ts"
 
 /**
  * The callback the walk calls on each value, with the path to the value. It

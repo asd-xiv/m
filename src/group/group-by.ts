@@ -1,6 +1,4 @@
 import type { AnyMorphism } from "../../types/function.js"
-import { _setOwn } from "../_utils/set-own.js"
-import { _toFunction } from "../_utils/to-function.js"
 import type {
   PipeMorphisms2,
   PipeMorphisms3,
@@ -13,6 +11,8 @@ import type {
   PipeMorphisms10,
 } from "../pipe/pipe.js"
 import { type } from "../type/type.js"
+import { _setOwn } from "#self/_utils/set-own.ts"
+import { _toFunction } from "#self/_utils/to-function.ts"
 
 type GroupByFn = {
   // Pipe arrays, the last function returns the key

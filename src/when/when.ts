@@ -5,8 +5,8 @@ import type {
   UnaryPredicate,
 } from "../../types/function.js"
 
-import { _toFunction } from "../_utils/to-function.js"
 import { i } from "../i/i.js"
+import { _toFunction } from "#self/_utils/to-function.ts"
 
 // A type guard as the predicate, eg. `isString`, narrows the input of thenFn to
 // S, the type it guards. P is the type of its parameter

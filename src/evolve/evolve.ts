@@ -4,7 +4,7 @@ import type {
   Evolved,
   Evolver,
 } from "../../types/object.patcher.js"
-import { _buildPatch } from "../_utils/build-patch.js"
+import { _buildPatch } from "#self/_utils/build-patch.ts"
 
 type EvolveFn = {
   <T extends PlainObject, P extends Evolver<T>>(

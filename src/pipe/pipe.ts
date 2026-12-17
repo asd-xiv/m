@@ -4,8 +4,8 @@ import type {
   UnaryPredicate,
 } from "../../types/function.js"
 
-import { _pipe } from "../_utils/pipe.js"
 import { type } from "../type/type.js"
+import { _pipe } from "#self/_utils/pipe.ts"
 
 // -- Reusable pipe tuple types ------------------------------------------------
 

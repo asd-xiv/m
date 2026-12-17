@@ -1,5 +1,5 @@
-import { _setOwn } from "../_utils/set-own.js"
 import { type } from "../type/type.js"
+import { _setOwn } from "#self/_utils/set-own.ts"
 
 type ZipToObjectFn = {
   <K extends string, V>(keys: readonly K[], values: readonly V[]): Record<K, V>

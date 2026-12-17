@@ -1,5 +1,4 @@
 import type { AnyMorphism, UnaryPredicate } from "../../types/function.js"
-import { _toFunction } from "../_utils/to-function.js"
 import { isEqual } from "../is-equal/is-equal.js"
 import type {
   PipePredicates1,
@@ -14,6 +13,7 @@ import type {
   PipePredicates10,
 } from "../pipe/pipe.js"
 import { type } from "../type/type.js"
+import { _toFunction } from "#self/_utils/to-function.ts"
 
 type AnyFn = {
   // Predicate pipe overloads (most specific first, least common)

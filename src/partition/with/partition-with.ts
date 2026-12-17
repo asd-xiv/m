@@ -1,9 +1,9 @@
 import type { PlainObject } from "../../../types/object.js"
 import type { MatcherFor, MatcherInput } from "../../../types/object.matcher.js"
 
-import { _buildMatch } from "../../_utils/build-match.js"
 import { type } from "../../type/type.js"
 import { partition } from "../partition.js"
+import { _buildMatch } from "#self/_utils/build-match.ts"
 
 // What a call returns: the result for the input, or a step without it. A step
 // whose item type nothing gives takes it from the input it gets later
