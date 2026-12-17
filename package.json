@@ -39,10 +39,12 @@
   "type": "module",
   "exports": {
     ".": {
+      "@asd14/m/source": "./src/index.ts",
       "types": "./dist/src/index.d.ts",
       "default": "./dist/src/index.js"
     },
     "./number": {
+      "@asd14/m/source": "./src/number/index.ts",
       "types": "./dist/src/number/index.d.ts",
       "default": "./dist/src/number/index.js"
     },
@@ -64,16 +66,16 @@
     "postupdate": "npm audit fix",
     "format": "prettier --write --prose-wrap=always . && eslint --fix src",
     "----BUNDLE": "",
-    "build": "tsc --project ./.tsconfig/code.json",
+    "build": "tsc --noEmit false --project ./.tsconfig/code.json",
     "build:docs": "documentation build dist/src/index.js --project-name '@asd14/m' -f html -o dist/docs -c documentation.yml --infer-private '^_'",
-    "prebuild": "rm -rf dist/* node_modules/.tmp/tsconfig.*.tsbuildinfo",
+    "prebuild": "rm -rf dist node_modules/.tmp/tsconfig.code.tsbuildinfo",
     "----LINT": "",
     "lint": "eslint --quiet .",
-    "typecheck:code": "tsc --noEmit --project ./.tsconfig/code.json",
-    "typecheck:config": "tsc --noEmit --project ./.tsconfig/config.json",
-    "typecheck:tests": "tsc --noEmit --project ./.tsconfig/tests.json",
-    "typecheck:examples": "tsc --noEmit --project ./.tsconfig/examples.json",
-    "typecheck": "npm run typecheck:code && npm run typecheck:config && npm run typecheck:tests && npm run typecheck:examples",
+    "typecheck:code": "tsc --project ./.tsconfig/code.json",
+    "typecheck:other": "tsc --project ./.tsconfig/other.json",
+    "typecheck:tests": "tsc --project ./.tsconfig/tests.json",
+    "typecheck:examples": "tsc --project ./.tsconfig/examples.json",
+    "typecheck": "npm run typecheck:code && npm run typecheck:other && npm run typecheck:tests && npm run typecheck:examples",
     "----TEST": "",
     "unit-test": "node --import tsx --test 'src/**/*.test.ts' 'src/**/test/*.ts'",
     "type-test": "tstyche",
@@ -84,11 +86,11 @@
     "release": "semantic-release"
   },
   "devDependencies": {
-    "@asd14/eslint-config": "^19.0.0",
+    "@asd14/eslint-config": "^20.1.0",
     "@asd14/eslint-plugin": "^4.1.0",
     "@asd14/prettier-config": "^1.10.0",
     "@asd14/release-config": "^1.2.0",
-    "@asd14/ts-config": "^4.1.0",
+    "@asd14/ts-config": "^5.0.0",
     "@commitlint/cli": "^21.3.0",
     "@types/lodash": "^4.17.28",
     "@types/ramda": "^0.32.0",

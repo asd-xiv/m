@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "@asd14/ts-config/targets/node",
+  "compilerOptions": {
+    "rootDir": "../",
+    // Resolve the package's own name and its `#self/*` imports to src/, as the
+    // tests do with `node --conditions=@asd14/m/source`. The condition carries
+    // the package's name, because Node applies it to every package
+    "customConditions": ["@asd14/m/source"]
+  },
+  "exclude": ["../node_modules", "../dist", "../coverage"]
+}
