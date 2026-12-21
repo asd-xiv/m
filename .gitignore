@@ -69,3 +69,6 @@ web_modules/
 .serverless/
 .fusebox/
 .dynamodb/
+
+# Requests and replies of the evals
+evals/runs/

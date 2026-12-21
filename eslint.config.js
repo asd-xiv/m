@@ -13,7 +13,8 @@ const TYPE_TEST_FILES = ["src/**/*.tst.ts"]
 const DEV_FILES = [
   "eslint.config.js",
   "src/**/bench/*.ts",
-  ".ai/skills/*/scripts/**/*.js",
+  "bin/**/*.js",
+  "evals/**/*.js",
 ]
 
 /** @type {import("eslint").Linter.Config[]} */

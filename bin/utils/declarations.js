@@ -1,21 +1,20 @@
 import { readdirSync, readFileSync } from "node:fs"
-import { createRequire } from "node:module"
-import { dirname, resolve } from "node:path"
+import { resolve } from "node:path"
 
 import {
   distinct,
   filter,
   find,
+  findWith,
   flatten,
-  isSomething,
-  join,
   map,
   mapIndexed,
-  pipe,
-  read,
-  split,
   splitInGroupsWhen,
-} from "@asd14/m"
+} from "@asd14/m/array"
+import { pipe } from "@asd14/m/function"
+import { read } from "@asd14/m/object"
+import { join, split } from "@asd14/m/string"
+import { isSomething } from "@asd14/m/type-guard"
 
 /**
  * @typedef {object} Declaration
@@ -23,7 +22,8 @@ import {
  * @property {"function" | "type"} kind
  * @property {string} name
  * @property {string} [typeName] The type a function declares by name, eg.
- *   `FilterWithFn`. A function with its type in its declaration has none
+ *   `FilterWithFn`. `undefined` for a function with its type in its
+ *   declaration
  * @property {string} text The declaration, with the JSDoc above it
  */
 
@@ -136,27 +136,29 @@ const findDeclarations = dir =>
   )(readdirSync(dir, { encoding: "utf8", recursive: true }))
 
 /**
- * Get the `dist/` folder of the `@asd14/m` a project installs, as Node
- * resolves it from the project's folder.
+ * Get the JSDoc above a declaration.
  *
- * @param {string} dir The project's folder
- * @returns {string}
- * @throws {Error} When the project has no `@asd14/m` installed
+ * @param {string} text A declaration, as in `Declaration.text`
+ * @returns {string} `""` for a declaration without JSDoc
+ *
+ * @example
+ * toJsdoc("/**\n * Add one to a number.\n *\/\ndeclare const inc: IncFn;")
+ * // => "Add one to a number."
+ *
+ * toJsdoc("/** A number. *\/\ntype Count = number;")
+ * // => "A number."
  */
-const getBuildDir = dir =>
-  resolve(
-    dirname(
-      createRequire(resolve(dir, "package.json")).resolve(
-        "@asd14/m/package.json"
-      )
-    ),
-    "dist"
-  )
+const toJsdoc = pipe(
+  split("\n"),
+  filter(isJsdocLine),
+  map(line => line.replaceAll(/^\/\*\*\s*|\s*\*\/\s*$|^ \* ?/g, "")),
+  join("\n"),
+  jsdoc => jsdoc.trim()
+)
 
 /**
  * Find the names that start with a capital letter in the code of a
- * declaration, not in its JSDoc: the types it names, its own name and its type
- * parameters.
+ * declaration, outside its JSDoc.
  *
  * @param {string} text A declaration, as in `Declaration.text`
  * @returns {string[]} Each name once, in the order the code first names it
@@ -188,10 +190,52 @@ const formatDeclarations = pipe(
   join("\n")
 )
 
+/**
+ * Find the type a function declares by name, eg. `FilterWithFn`, in the file
+ * of the function.
+ *
+ * @param {Declaration} declaration The declaration of a function
+ * @param {Declaration[]} declarations
+ * @returns {Declaration | undefined} `undefined` for a function with its type
+ *   in its declaration
+ */
+const findFunctionType = (declaration, declarations) =>
+  declaration.typeName === undefined
+    ? undefined
+    : findWith(
+        { kind: "type", name: declaration.typeName, file: declaration.file },
+        declarations
+      )
+
+/**
+ * Get the first sentence of a JSDoc.
+ *
+ * @param {string} jsdoc A JSDoc without its comment marks, as `toJsdoc`
+ *   returns it
+ * @returns {string}
+ *
+ * @example
+ * toFirstSentence("Add one to a number. Throws on NaN.\n\n@example …")
+ * // => "Add one to a number."
+ *
+ * toFirstSentence("Split an array, eg. by a predicate. Throws.")
+ * // => "Split an array, eg. by a predicate."
+ */
+const toFirstSentence = jsdoc => {
+  const [paragraph = ""] = jsdoc.split(/\n\s*\n/)
+  const [sentence = ""] = paragraph
+    .replaceAll(/\s+/g, " ")
+    .split(/(?<=\.)(?<!\beg\.)(?<!\bie\.)\s+(?=[A-Z`{[])/)
+
+  return sentence.trim()
+}
+
 export {
   findDeclarations,
+  findFunctionType,
   findTypeNames,
   formatDeclarations,
-  getBuildDir,
   toDeclarations,
+  toFirstSentence,
+  toJsdoc,
 }

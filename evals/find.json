@@ -1,0 +1,28 @@
+{
+  "model": "jev-1.16.0",
+  "usdPerMillionInputTokens": 0.042,
+  "minProbability": 0.7,
+  "contents": ["jsdoc-first-sentence", "jsdoc", "jsdoc+types"],
+  "cases": [
+    {
+      "kind": "clear",
+      "usecase": "Split an array into the items that pass a check and the items that fail it",
+      "expected": ["partition", "partitionWith"]
+    },
+    {
+      "kind": "noisy",
+      "usecase": "ugh the users endpoint sends some users twice, same id but sometimes the name has different casing?? I just want each user once, keep whichever came first",
+      "expected": ["distinctBy"]
+    },
+    {
+      "kind": "ambiguous",
+      "usecase": "combine two lists",
+      "expected": ["unite", "uniteBy", "push", "zipToObject"]
+    },
+    {
+      "kind": "absent",
+      "usecase": "Parse an ISO 8601 date string into a Date",
+      "expected": []
+    }
+  ]
+}

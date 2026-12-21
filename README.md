@@ -32,6 +32,7 @@
 
 - [Install](#install)
 - [Use](#use)
+- [Find a function](#find-a-function)
 - ["With" pattern](#with-pattern)
 - [|> pipe](#-pipe)
   - [An array is a pipe](#an-array-is-a-pipe)
@@ -78,6 +79,35 @@ const renameFile = newName =>
 renameFile("b.md")("/docs/a.md")
 // => "/docs/b.md"
 ```
+
+## Find a function
+
+```sh
+export TYPESAFE_API_KEY="…"
+npx @asd14/m find "split an array by a predicate"
+# => ---
+# => function: partition
+# => probability: 0.98
+# => imports_from:
+# =>   - "@asd14/m/array"
+# => file: …/dist/src/partition/partition.d.ts
+# => ---
+# => …
+npx @asd14/m fn take
+# => ---
+# => function: take
+# => imports_from:
+# =>   - "@asd14/m/array"
+# =>   - "@asd14/m/string"
+# => …
+npx @asd14/m list fn
+# => all       array          Test if all elements of an array satisfy …
+# => …
+```
+
+> [!WARNING]\
+> `find` sends `<usecase>` and the JSDoc of each function to TypeSafe: describe
+> the job without PII, domain entities or concepts.
 
 ## "With" pattern
 
