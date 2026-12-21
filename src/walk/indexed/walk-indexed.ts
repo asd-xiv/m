@@ -96,7 +96,7 @@ type WalkIndexedFn = {
  * // => "[…]"
  *
  * @name walkIndexed
- * @tag Any value
+ * @tag AnyValue
  *
  * @see {@link walked} to put a value in place as it is, without calling the
  * callback on it

@@ -93,6 +93,7 @@ const _slice = (
  *
  * @name slice
  * @tag Array
+ * @tag String
  *
  * @see {@link take} to cut a count of items from the start
  * @see {@link takeLast} to cut a count of items from the end

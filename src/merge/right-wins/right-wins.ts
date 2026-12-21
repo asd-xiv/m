@@ -25,7 +25,7 @@ import type { ReplaceStrategy } from "../types/strategy.js"
  * // => { selectedId: undefined, mode: "view" }
  *
  * @name rightWins
- * @tag Any value
+ * @tag AnyValue
  *
  * @see {@link definedWins} to keep the base value where the patch's value is `undefined`
  */

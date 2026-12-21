@@ -278,7 +278,7 @@ const _isDeepEqual = (left: unknown, right: unknown): boolean => {
  * // => true
  *
  * @name isDeepEqual
- * @tag Any value
+ * @tag AnyValue
  *
  * @see {@link isEqual}
  */

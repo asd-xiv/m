@@ -94,6 +94,38 @@ type PipePFn = {
   ): UnaryMorphism<T1, Promise<O>>
 }
 
+const _guardedPipeP = (...fns: unknown[]) => {
+  if (fns.length === 0) {
+    throw new TypeError(
+      "@asd14/m/pipeP: expected 'fns' to be 'NonEmpty', got 'Empty'"
+    )
+  }
+
+  for (let index = 0, length = fns.length; index < length; index++) {
+    if (typeof fns[index] !== "function") {
+      throw new TypeError(
+        `@asd14/m/pipeP: expected 'fns[${index}]' to be 'Function', got '${type(fns[index])}'`
+      )
+    }
+  }
+
+  // Each item is a function, checked above
+  const finalFns = fns as AnyMorphism[]
+
+  return (input: unknown) => {
+    // The executor turns a throw of the first function into a rejection
+    let acc = new Promise<unknown>(resolve => {
+      resolve(finalFns[0]!(input))
+    })
+
+    for (let index = 1, length = fns.length; index < length; index++) {
+      acc = acc.then((result): unknown => finalFns[index]!(result))
+    }
+
+    return acc
+  }
+}
+
 /**
  * Performs left-to-right unary function composition where each function may
  * return a value or a Promise. Each step waits for the previous to resolve
@@ -127,38 +159,6 @@ type PipePFn = {
  *
  * @see {@link pipe}
  */
-const _guardedPipeP = (...fns: unknown[]) => {
-  if (fns.length === 0) {
-    throw new TypeError(
-      "@asd14/m/pipeP: expected 'fns' to be 'NonEmpty', got 'Empty'"
-    )
-  }
-
-  for (let index = 0, length = fns.length; index < length; index++) {
-    if (typeof fns[index] !== "function") {
-      throw new TypeError(
-        `@asd14/m/pipeP: expected 'fns[${index}]' to be 'Function', got '${type(fns[index])}'`
-      )
-    }
-  }
-
-  // Each item is a function, checked above
-  const finalFns = fns as AnyMorphism[]
-
-  return (input: unknown) => {
-    // The executor turns a throw of the first function into a rejection
-    let acc = new Promise<unknown>(resolve => {
-      resolve(finalFns[0]!(input))
-    })
-
-    for (let index = 1, length = fns.length; index < length; index++) {
-      acc = acc.then((result): unknown => finalFns[index]!(result))
-    }
-
-    return acc
-  }
-}
-
 const pipeP = _guardedPipeP as PipePFn
 
 export { pipeP }

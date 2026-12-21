@@ -58,6 +58,7 @@ const _drop = (count: number, input: unknown): string | unknown[] => {
  *
  * @name drop
  * @tag Array
+ * @tag String
  *
  * @see {@link dropLast} to remove from the end
  * @see {@link take} to keep the start and remove the rest

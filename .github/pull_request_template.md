@@ -23,6 +23,8 @@ Before submitting your PR:
 - [ ] Consult the rules in `docs/SPEC.md`, the how-tos in `docs/how-to/` and
       `docs/DECISIONS.md`
 - [ ] Tests (runtime + type), 100% coverage
-- [ ] JSDoc with pipe example, and the `@tag` of its group
-- [ ] Export in `src/index.ts` and list in `documentation.yml`, under the same
-      group
+- [ ] JSDoc with pipe example, and a `@tag` per kind of value it takes, eg.
+      `@tag Array` and `@tag String` for `take`
+- [ ] Export from the entry file of each `@tag`, eg. `src/index.array.ts` and
+      `src/index.string.ts`, and list in `documentation.yml` under the first
+      `@tag`

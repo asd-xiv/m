@@ -58,6 +58,7 @@ const _max = (input: unknown): number | undefined => {
  *
  * @name max
  * @tag Number
+ * @tag Array
  *
  * @see {@link min}
  * @see {@link maxBy}

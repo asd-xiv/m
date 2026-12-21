@@ -41,7 +41,7 @@ type WalkedFn = <T>(value: T) => Walked<T>
  * // => ["alp", "bet", "… 2 more"]
  *
  * @name walked
- * @tag Any value
+ * @tag AnyValue
  *
  * @see {@link walk} to call a step on a value and on each value inside it
  * @see {@link walkIndexed} to pass the step the path to each value

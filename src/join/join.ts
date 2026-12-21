@@ -47,6 +47,7 @@ const _join = (separator: string, input: readonly string[]): string => {
  *
  * @name join
  * @tag String
+ * @tag Array
  *
  * @see {@link split}
  */

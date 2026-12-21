@@ -40,6 +40,7 @@ type LastFn = <S extends Sequence>(input: S) => LastItem<S>
  *
  * @name last
  * @tag Array
+ * @tag String
  * @alias tail
  *
  * @see {@link first} to get the first item

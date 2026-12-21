@@ -73,7 +73,7 @@ const _formatCycle = (path: readonly (string | number)[]): string =>
  * // => '{"ratio":null}'
  *
  * @name toJsonValue
- * @tag Any value
+ * @tag AnyValue
  *
  * @see {@link toJsonNode} to turn one value, eg. in a walk of your own
  * @see {@link walk} to call a step of your own on each value

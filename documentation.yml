@@ -8,17 +8,17 @@ toc:
   - pipeP
   - throttle
   - when
-  - name: "Any value"
+  - name: "AnyValue"
   - defaultTo
   - definedWins
   - i
   - isDeepEqual
-  - isEmpty
   - isEqual
   - rightWins
   - somethingWins
   - toJsonNode
   - toJsonValue
+  - toString
   - type
   - walk
   - walkIndexed
@@ -51,6 +51,7 @@ toc:
   - indexBy
   - intersect
   - intersectBy
+  - isEmpty
   - last
   - map
   - mapIndexed
@@ -99,7 +100,6 @@ toc:
   - isURI
   - join
   - split
-  - toString
   - trim
   - trimEnd
   - trimStart
@@ -114,7 +114,7 @@ toc:
   - round
   - sum
   - trunc
-  - name: "Type guard"
+  - name: "TypeGuard"
   - isArray
   - isBoolean
   - isFalse

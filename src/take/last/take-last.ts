@@ -61,6 +61,7 @@ const _takeLast = (count: number, input: unknown): string | unknown[] => {
  *
  * @name takeLast
  * @tag Array
+ * @tag String
  *
  * @see {@link last} to get the last item on its own
  * @see {@link take} to take from the start

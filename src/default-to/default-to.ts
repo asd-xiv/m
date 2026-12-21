@@ -44,7 +44,7 @@ type DefaultToFn = {
  * // => 0
  *
  * @name defaultTo
- * @tag Any value
+ * @tag AnyValue
  */
 const defaultTo = ((...params: unknown[]) => {
   // @signature (defaultValue) => (input)

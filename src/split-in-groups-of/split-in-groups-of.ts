@@ -68,6 +68,7 @@ const _splitInGroupsOf = (
  *
  * @name splitInGroupsOf
  * @tag Array
+ * @tag String
  *
  * @see {@link partition} to split in two groups, by a predicate
  */

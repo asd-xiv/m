@@ -24,7 +24,7 @@ type TypeFn = (input?: unknown) => string
  * // => true
  *
  * @name type
- * @tag Any value
+ * @tag AnyValue
  */
 const type: TypeFn = input => {
   if (input === null) return "Null"

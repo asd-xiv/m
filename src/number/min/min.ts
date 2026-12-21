@@ -58,6 +58,7 @@ const _min = (input: unknown): number | undefined => {
  *
  * @name min
  * @tag Number
+ * @tag Array
  *
  * @see {@link max}
  * @see {@link minBy}

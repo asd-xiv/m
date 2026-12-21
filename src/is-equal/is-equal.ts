@@ -49,7 +49,7 @@ const _isEqual = (a: unknown, b: unknown): boolean =>
  * // => [{ id: 1 }]
  *
  * @name isEqual
- * @tag Any value
+ * @tag AnyValue
  */
 const isEqual = ((...params: unknown[]) => {
   // @signature (a) => (b)

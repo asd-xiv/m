@@ -87,6 +87,7 @@ const _startsWith = (
  *
  * @name startsWith
  * @tag Array
+ * @tag String
  *
  * @see {@link endsWith} to check the end of a string or an array
  */

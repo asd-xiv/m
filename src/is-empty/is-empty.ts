@@ -46,7 +46,9 @@ type IsEmptyFn = (input: IsEmptyInput) => boolean
  * // throws "@asd14/m/isEmpty: expected 'input' to be 'String', 'Array', 'Object', 'Map', 'Set', 'Null' or 'Undefined', got 'Number'"
  *
  * @name isEmpty
- * @tag Any value
+ * @tag Array
+ * @tag Object
+ * @tag String
  *
  * @see {@link isNothing}
  * @see {@link not}

@@ -22,7 +22,7 @@
  * // => "1, 2, 3"
  *
  * @name toString
- * @tag String
+ * @tag AnyValue
  */
 const toString = (input: unknown): string => String(input)
 

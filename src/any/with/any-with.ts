@@ -79,6 +79,7 @@ const _anyWith = (
  *
  * @name anyWith
  * @tag Array
+ * @alias hasWith
  *
  * @see {@link any}
  * @see {@link allWith}

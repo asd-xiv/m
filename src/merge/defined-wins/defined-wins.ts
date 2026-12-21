@@ -22,7 +22,7 @@ import type { PickStrategy } from "../types/strategy.js"
  * // => { port: 3000, debug: false }
  *
  * @name definedWins
- * @tag Any value
+ * @tag AnyValue
  *
  * @see {@link rightWins} to take the patch value, `undefined` included
  * @see {@link somethingWins} to keep the base value on `null` and `NaN` too

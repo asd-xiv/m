@@ -167,7 +167,7 @@ const _toJsonType = (input: unknown): unknown => {
  * // => { pattern: "^c_\\d+$", ids: ["1"] }
  *
  * @name toJsonNode
- * @tag Any value
+ * @tag AnyValue
  *
  * @see {@link toJsonValue} to turn any value, at any depth
  * @see {@link walk} to call a step of your own on each value

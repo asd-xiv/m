@@ -3,17 +3,13 @@
 m types a pipe from its input. You write a type only where nothing gives the
 input: a pipe you name, or a lambda whose input TypeScript cannot see.
 
-The reader should learn:
-
-- **Where TypeScript types the steps for you**: a pipe array, a function passed
-  as a step, an uncurried call
-- **Where you write one type**: the function type of a pipe you name, or the
-  input of a lambda
-
 ## Full example
 
 ```ts
-import { filter, filterWith, isEqual, map, pipe, read, sort } from "@asd14/m"
+import { filter, filterWith, map, sort } from "@asd14/m/array"
+import { isEqual } from "@asd14/m/any-value"
+import { pipe } from "@asd14/m/function"
+import { read } from "@asd14/m/object"
 
 type Todo = { id: number; done: boolean; title: string; ids: number[] }
 

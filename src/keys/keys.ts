@@ -27,6 +27,7 @@ type KeysFn = (input: readonly unknown[] | Record<string, unknown>) => string[]
  *
  * @name keys
  * @tag Object
+ * @tag Array
  */
 const keys = ((input: unknown) => {
   // A Map, a Set or a class instance throws: `[]` for a Map would look like an

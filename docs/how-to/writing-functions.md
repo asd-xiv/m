@@ -19,7 +19,7 @@ helper, `_fn`, that guards the input and does the work.
 import type { AnyMorphism, UnaryPredicate } from "../../types/function.js"
 
 import { type } from "../type/type.js"
-import { _toFunction } from "../_utils/to-function.js"
+import { _toFunction } from "#self/_utils/to-function.ts"
 
 // --- Types ---
 
@@ -305,36 +305,34 @@ and delegates to the base function. No duplicated loop logic.
 
 ## File structure (HMVC + colocation)
 
-Each function lives in its own directory with tests colocated. A group with its
-own folder, eg. `src/number/`, holds the directories of its functions, see
-`@tag` in [JSDoc](./jsdoc.md):
+The `@tag`s of a function pick the entry files that export it, see
+[`@name` and `@tag`](./jsdoc.md#name-and-tag):
 
 ```text
 src/
+  index.ts                # re-exports each entry file
+  index.array.ts          # re-exports each function tagged Array
   partition/
-    partition.ts          # implementation
+    partition.ts
     partition.tst.ts      # type tests (TSTyche)
     test/                 # runtime tests (Tape)
       valid.ts
       edge.ts
       invalid.ts
-    with/
+    with/                 # a variant: *With, *By
       partition-with.ts
       partition-with.tst.ts
       test/
-  number/
-    index.ts              # exports each function of the group
+  number/                 # the folders of the Number functions
     round/
       round.ts
       round.test.ts
     _utils/
-      build-rounding.ts   # a private primitive of the group
+      build-rounding.ts   # a private primitive of the Number functions
   _utils/
-    to-function.ts        # a private primitive, never exported from index.ts
+    to-function.ts        # a private primitive, never exported from an entry file
     to-function.test.ts
 ```
 
-Variants (`*With`, `*By`) go in subdirectories. Everything about `partition`
-lives under `src/partition/`. Elevate a private primitive that a second function
-needs to the `_utils/` of the nearest folder above both, eg. `src/trim/_utils/`,
-`src/number/_utils/` or `src/_utils/`. It keeps its `_` prefix.
+Elevate a private primitive that a second function needs to the `_utils/` of the
+nearest folder above both, eg. `src/trim/_utils/`. It keeps its `_` prefix.

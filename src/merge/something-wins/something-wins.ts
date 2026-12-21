@@ -29,7 +29,7 @@ import type { PickStrategy } from "../types/strategy.js"
  * // => { port: 3000, host: "example.com" }
  *
  * @name somethingWins
- * @tag Any value
+ * @tag AnyValue
  *
  * @see {@link definedWins} to let `null` and `NaN` win too
  * @see {@link defaultTo} to use a default where a value is `null`, `undefined` or `NaN`, in a pipe

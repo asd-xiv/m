@@ -55,9 +55,13 @@ npx skills add asd-xiv/m/.ai
 
 ## Use
 
+Import each function from the subpath of the kind of value you pass it:
+
 ```js
 import { sep } from "node:path"
-import { pipe, trim, split, dropLast, push, join } from "@asd14/m"
+import { pipe } from "@asd14/m/function"
+import { trim, split } from "@asd14/m/string"
+import { dropLast, push, join } from "@asd14/m/array"
 
 const removeTrailingSlash = source =>
   source[source.length - 1] === sep ? source.slice(0, -1) : source
@@ -77,12 +81,12 @@ renameFile("b.md")("/docs/a.md")
 
 ## "With" pattern
 
-Some functions have a `*With` variant. `find` has `findWith`, `filter` has
-`filterWith` etc. They allow for less boilerplate and more intuitive way of
-handling object arrays.
+Some functions have a `*With` variant: `find` has `findWith`, `filter` has
+`filterWith` etc. They take a matching object.
 
 ```js
-import { find, findWith, filterWith, isSomething } from "@asd14/m"
+import { find, findWith, filterWith } from "@asd14/m/array"
+import { isSomething } from "@asd14/m/type-guard"
 
 const todos = [
   { id: 1, name: "lorem", tagId: 2 },
@@ -112,13 +116,8 @@ filterWith(
 
 ## |> pipe
 
-There is no _structure_ difference between `pipe` and `compose`, both will use
-the same building blocks to get from A to B.
-
-A series of transformations over an initial input can be written as
-`x -> f -> g -> result`, _piping_, or as `result = g(f(x))`, _composing_. The
-difference is only _syntactic_. Input is the same, transformations **and** order
-of application are the same, the result will be the same.
+`x -> f -> g -> result`, _piping_, and `result = g(f(x))`, _composing_, differ
+only in syntax: same input, same transformations, same order, same result.
 
 Given that:
 
@@ -126,13 +125,13 @@ Given that:
 - [left/back is in the past, right/front is the future](https://medium.com/@cwodtke/the-intuitive-and-the-unlearnable-cccffd9a762)
 - a lot of piping going on in your terminal or your CI _pipelines_
 
-It makes sense to choose the _syntax_ more aligned with our intuition and
-context. The transformations are applied in a certain order with time as a
-medium - `input -> t0 -> t1 -> tn -> output`.
+Choose the syntax that follows time: `input -> t0 -> t1 -> tn -> output`.
 
 ```js
 import { sep } from "node:path"
-import { pipe, join, push, dropLast, split } from "@asd14/m"
+import { pipe } from "@asd14/m/function"
+import { split } from "@asd14/m/string"
+import { join, push, dropLast } from "@asd14/m/array"
 
 // Compose: g(f(x)), read from the inside out
 const renameFileComposed = newName => filePath =>
@@ -150,8 +149,7 @@ const renameFileOperator = newName => filePath =>
 ### An array is a pipe
 
 Where a function takes a function param, it also takes an array of functions and
-pipes them. TypeScript types each step from the input, which an inline `pipe()`
-cannot do:
+pipes them. TypeScript types each step from the input, which `pipe()` cannot do:
 
 ```js
 filter([read("id"), isEqual(1)], [{ id: 1 }, { id: 2 }])
@@ -165,11 +163,18 @@ Why, and what it costs a patcher or a matcher:
 
 **Rules**:
 
-- Each function in its own folder: `src/<function-name>/`
-- Export from `src/index.ts`
-- Test code `tape` in collocated `*.test.ts` files
-- Test types `tstyche` in collocated `*.tst.ts` files
-- 100% coverage enforced via `c8 --100`
+```text
+src/
+  index.<tag>.ts       # re-exports each function with that @tag
+  partition/
+    partition.ts
+    partition.test.ts  # runtime tests (tape)
+    partition.tst.ts   # type tests (tstyche)
+```
+
+- The `@tag`s of a function pick its entry files, see
+  [`@name` and `@tag`](docs/how-to/jsdoc.md#name-and-tag)
+- 100% coverage, enforced by `c8 --100`
 
 **Tools**:
 

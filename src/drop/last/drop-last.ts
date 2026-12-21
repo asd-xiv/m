@@ -61,6 +61,7 @@ const _dropLast = (count: number, input: unknown): string | unknown[] => {
  *
  * @name dropLast
  * @tag Array
+ * @tag String
  *
  * @see {@link last} to get the last item on its own
  * @see {@link drop} to remove from the start

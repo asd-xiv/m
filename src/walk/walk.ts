@@ -124,7 +124,7 @@ type WalkFn = {
  * // => true: no value changed, so the walk copied nothing
  *
  * @name walk
- * @tag Any value
+ * @tag AnyValue
  *
  * @see {@link walkIndexed} to pass the step the path to each value
  * @see {@link walked} to put a value in place as it is, without calling the step

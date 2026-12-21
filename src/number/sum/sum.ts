@@ -32,6 +32,7 @@ type SumFn = {
  *
  * @name sum
  * @tag Number
+ * @tag Array
  */
 const sum = ((...params: unknown[]): number => {
   const items =

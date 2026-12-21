@@ -6,12 +6,6 @@ slot is a pipe. `filter([read("id"), isEqual(1)], items)` runs as
 types each step of the array from `items`. See
 [decision 05](../decisions/05.read-an-array-as-a-pipe.md).
 
-The reader should learn:
-
-- **Where it applies** — every function slot, and why a value slot never takes
-  an array as its value
-- **How a function supports it** — one call in the shell, one error format
-
 A pipe array is not a function: it works only where an m function takes it. To
 name a pipe and reuse it elsewhere, eg. in `Array.prototype.filter`, write
 `pipe(...)`. When its first step is generic, declare its function type, eg.
@@ -20,7 +14,9 @@ name a pipe and reuse it elsewhere, eg. in `Array.prototype.filter`, write
 ## Full example
 
 ```ts
-import { evolve, filter, filterWith, isEqual, read } from "@asd14/m"
+import { filter, filterWith } from "@asd14/m/array"
+import { evolve, read } from "@asd14/m/object"
+import { isEqual } from "@asd14/m/any-value"
 
 const todo = { id: 1, tags: ["a"] }
 const todos = [todo, { id: 2, tags: [] }]

@@ -233,6 +233,7 @@ const _flattenKeys = (separator: string, input: unknown): unknown => {
  *
  * @name flatten
  * @tag Array
+ * @tag Object
  *
  * @see {@link unflatten} to rebuild the nested object from the flat keys
  */

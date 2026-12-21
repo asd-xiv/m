@@ -43,10 +43,40 @@
       "types": "./dist/src/index.d.ts",
       "default": "./dist/src/index.js"
     },
+    "./function": {
+      "@asd14/m/source": "./src/index.function.ts",
+      "types": "./dist/src/index.function.d.ts",
+      "default": "./dist/src/index.function.js"
+    },
+    "./any-value": {
+      "@asd14/m/source": "./src/index.any-value.ts",
+      "types": "./dist/src/index.any-value.d.ts",
+      "default": "./dist/src/index.any-value.js"
+    },
+    "./array": {
+      "@asd14/m/source": "./src/index.array.ts",
+      "types": "./dist/src/index.array.d.ts",
+      "default": "./dist/src/index.array.js"
+    },
+    "./object": {
+      "@asd14/m/source": "./src/index.object.ts",
+      "types": "./dist/src/index.object.d.ts",
+      "default": "./dist/src/index.object.js"
+    },
+    "./string": {
+      "@asd14/m/source": "./src/index.string.ts",
+      "types": "./dist/src/index.string.d.ts",
+      "default": "./dist/src/index.string.js"
+    },
     "./number": {
-      "@asd14/m/source": "./src/number/index.ts",
-      "types": "./dist/src/number/index.d.ts",
-      "default": "./dist/src/number/index.js"
+      "@asd14/m/source": "./src/index.number.ts",
+      "types": "./dist/src/index.number.d.ts",
+      "default": "./dist/src/index.number.js"
+    },
+    "./type-guard": {
+      "@asd14/m/source": "./src/index.type-guard.ts",
+      "types": "./dist/src/index.type-guard.d.ts",
+      "default": "./dist/src/index.type-guard.js"
     },
     "./types": {
       "types": "./dist/types/index.d.ts"

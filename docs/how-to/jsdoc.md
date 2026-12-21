@@ -118,14 +118,41 @@ the user might reach for next. Say why the reader would go there:
 
 ### `@name` and `@tag`
 
-- `@name` matches the exported function name
-- `@tag` names the group of the function: `Function`, `Any value`, `Array`,
-  `Object`, `String`, `Number`, `Type guard`. The same groups head
-  `documentation.yml` and the sections of `src/index.ts`
-  - Pick the group by the values the function works on, even inside an array
-    - `max` takes `number[]`, so it is a `Number` function
-    - `partition` takes an array of any items, so it is an `Array` function
-  - A group with its own folder names it after its tag, in kebab case, eg.
-    `src/number/`
-  - `package.json` exports the `index.ts` of that folder, eg. as
-    `@asd14/m/number`
+Add a `@tag` for each kind of input the function accepts, so a user finds it
+under the namespace its most likely to be in:
+
+```ts
+// take(2, "abc") and take(2, [1, 2, 3])
+/**
+ * @name take
+ * @tag Array
+ * @tag String
+ */
+
+// max([3, 1, 2]) returns 3
+/**
+ * @name max
+ * @tag Number
+ * @tag Array
+ */
+
+// filterWith({ done: true }, todos): its matcher runs isMatch, which has
+// @tag Object
+/**
+ * @name filterWith
+ * @tag Array
+ */
+```
+
+- Tags: `Function`, `AnyValue`, `Array`, `Object`, `String`, `Number`,
+  `TypeGuard`. `@name` is the exported name
+- Export the function from the entry file of each `@tag`:
+  ```ts
+  // src/index.array.ts, imported as @asd14/m/array
+  export * from "./take/take.js"
+
+  // src/index.string.ts, imported as @asd14/m/string
+  export * from "./take/take.js"
+  ```
+- An entry file takes its tag in kebab case, eg. `src/index.any-value.ts` for
+  `@tag AnyValue`. `src/index.ts` re-exports all 7

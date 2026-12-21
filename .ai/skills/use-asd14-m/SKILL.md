@@ -3,7 +3,7 @@ name: use-asd14-m
 description: |
   Writes point-free pipelines with @asd14/m: finds, filters, sorts and updates
   arrays of objects without mutation. Use when the project's package.json has
-  @asd14/m, or the code imports from "@asd14/m".
+  @asd14/m, or the code imports from @asd14/m.
 metadata:
   version: "0.1.0"
 ---

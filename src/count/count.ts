@@ -29,6 +29,7 @@ type CountFn = (input: readonly unknown[] | string) => number
  *
  * @name count
  * @tag Array
+ * @tag String
  * @alias length
  * @alias size
  *

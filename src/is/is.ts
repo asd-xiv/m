@@ -14,7 +14,7 @@
  * isSomething(NaN)       // => false
  *
  * @name isSomething
- * @tag Type guard
+ * @tag TypeGuard
  */
 const isSomething = <T>(input: T): input is Exclude<T, null | undefined> =>
   input !== null && input !== undefined && !Number.isNaN(input)
@@ -35,7 +35,7 @@ const isSomething = <T>(input: T): input is Exclude<T, null | undefined> =>
  * isNothing(NaN)       // => true
  *
  * @name isNothing
- * @tag Type guard
+ * @tag TypeGuard
  */
 const isNothing = <T>(input: T): input is T & (null | undefined) =>
   input === null || input === undefined || Number.isNaN(input)
@@ -66,7 +66,7 @@ const OBJECT_SOURCE = Function.prototype.toString.call(Object)
  * isPlainObject(null)                   // => false
  *
  * @name isPlainObject
- * @tag Type guard
+ * @tag TypeGuard
  */
 const isPlainObject = (input: unknown): input is Record<string, unknown> => {
   if (input === null || input === undefined) {
@@ -109,7 +109,7 @@ const isPlainObject = (input: unknown): input is Record<string, unknown> => {
  * isTrue("")    // => false
  *
  * @name isTrue
- * @tag Type guard
+ * @tag TypeGuard
  */
 const isTrue = (input: unknown): input is true => input === true
 
@@ -126,7 +126,7 @@ const isTrue = (input: unknown): input is true => input === true
  * isFalse("")    // => false
  *
  * @name isFalse
- * @tag Type guard
+ * @tag TypeGuard
  */
 const isFalse = (input: unknown): input is false => input === false
 
@@ -145,7 +145,7 @@ const isFalse = (input: unknown): input is false => input === false
  * isNumber(Infinity)  // => true
  *
  * @name isNumber
- * @tag Type guard
+ * @tag TypeGuard
  */
 const isNumber = (input: unknown): input is number =>
   typeof input === "number" && !Number.isNaN(input)
@@ -164,7 +164,7 @@ const isNumber = (input: unknown): input is number =>
  * isString(null)    // => false
  *
  * @name isString
- * @tag Type guard
+ * @tag TypeGuard
  */
 const isString = (input: unknown): input is string => typeof input === "string"
 
@@ -182,7 +182,7 @@ const isString = (input: unknown): input is string => typeof input === "string"
  * isBoolean("")    // => false
  *
  * @name isBoolean
- * @tag Type guard
+ * @tag TypeGuard
  */
 const isBoolean = (input: unknown): input is boolean =>
   typeof input === "boolean"
@@ -201,7 +201,7 @@ const isBoolean = (input: unknown): input is boolean =>
  * isArray({})      // => false
  *
  * @name isArray
- * @tag Type guard
+ * @tag TypeGuard
  */
 const isArray = (input: unknown): input is unknown[] => Array.isArray(input)
 
@@ -219,7 +219,7 @@ const isArray = (input: unknown): input is unknown[] => Array.isArray(input)
  * isFunction(null)        // => false
  *
  * @name isFunction
- * @tag Type guard
+ * @tag TypeGuard
  */
 const isFunction = (
   input: unknown

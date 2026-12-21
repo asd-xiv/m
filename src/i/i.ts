@@ -15,7 +15,7 @@
  * // => 6 (uses identity internally for elseFn)
  *
  * @name i
- * @tag Any value
+ * @tag AnyValue
  *
  * @see {@link when}
  */

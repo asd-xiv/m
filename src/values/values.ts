@@ -39,6 +39,7 @@ type ValuesFn = <I extends readonly unknown[] | Record<string, unknown>>(
  *
  * @name values
  * @tag Object
+ * @tag Array
  *
  * @see {@link keys}
  */
