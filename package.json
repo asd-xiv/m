@@ -38,11 +38,6 @@
   ],
   "type": "module",
   "exports": {
-    ".": {
-      "@asd14/m/source": "./src/index.ts",
-      "types": "./dist/src/index.d.ts",
-      "default": "./dist/src/index.js"
-    },
     "./function": {
       "@asd14/m/source": "./src/index.function.ts",
       "types": "./dist/src/index.function.d.ts",
@@ -108,7 +103,7 @@
     "format": "prettier --write --prose-wrap=always . && eslint --fix src",
     "----BUNDLE": "",
     "build": "tsc --noEmit false --project ./.tsconfig/code.json",
-    "build:docs": "documentation build dist/src/index.js --project-name '@asd14/m' -f html -o dist/docs -c documentation.yml --infer-private '^_'",
+    "build:docs": "documentation build dist/src/index.*.js --project-name '@asd14/m' -f html -o dist/docs -c documentation.yml --infer-private '^_'",
     "prebuild": "rm -rf dist node_modules/.tmp/tsconfig.code.tsbuildinfo",
     "----LINT": "",
     "lint": "eslint --quiet .",

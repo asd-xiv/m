@@ -76,8 +76,6 @@ export type {
   EvolvedValue,
   Evolver,
   KeyEvolver,
-  KeyMorphism,
   KeyPatcher,
-  MorphismPipe,
   Patcher,
 }

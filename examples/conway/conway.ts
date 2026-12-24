@@ -1,14 +1,7 @@
-import {
-  converge,
-  isEqual,
-  join,
-  map,
-  mapMatrix,
-  pipe,
-  read,
-  sum,
-  when,
-} from "@asd14/m"
+import { isEqual } from "@asd14/m/any-value"
+import { join, map, mapMatrix, sum } from "@asd14/m/array"
+import { converge, pipe, when } from "@asd14/m/function"
+import { read } from "@asd14/m/object"
 
 const NEIGHBOUR_OFFSETS: [number, number][] = [
   [-1, 1],

@@ -155,4 +155,4 @@ under the namespace its most likely to be in:
   export * from "./take/take.ts"
   ```
 - An entry file takes its tag in kebab case, eg. `src/index.any-value.ts` for
-  `@tag AnyValue`. `src/index.ts` re-exports all 7
+  `@tag AnyValue`

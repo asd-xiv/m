@@ -88,7 +88,7 @@ const findExportedNames = file => {
 
 /**
  * Find the subpaths of a package and the .d.ts file of each, from the `types`
- * condition of its `exports`. Leaves out the root, `.`.
+ * condition of its `exports`.
  *
  * @param {string} packageDir
  * @returns {{ subpath: string, file: string }[]}
@@ -103,9 +103,7 @@ const findSubpaths = packageDir => {
   }
 
   return Object.entries(packageJson["exports"]).flatMap(([key, conditions]) =>
-    key !== "." &&
-    isPlainObject(conditions) &&
-    typeof conditions["types"] === "string"
+    isPlainObject(conditions) && typeof conditions["types"] === "string"
       ? [
           {
             subpath: key.slice(2),

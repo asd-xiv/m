@@ -310,7 +310,6 @@ The `@tag`s of a function pick the entry files that export it, see
 
 ```text
 src/
-  index.ts                # re-exports each entry file
   index.array.ts          # re-exports each function tagged Array
   partition/
     partition.ts
