@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@asd14/m",
-  "version": "14.7.0",
+  "version": "15.0.0",
   "description": "A point free style, functional library for TypeScript, with a focus on object arrays",
   "license": "MIT",
   "homepage": "https://github.com/asd-xiv/m",
