@@ -20,8 +20,8 @@ Before submitting your PR:
 
 ## Checklist
 
-- [ ] Consult the rules in `docs/SPEC.md`, the how-tos in `docs/how-to/` and
-      `docs/DECISIONS.md`
+- [ ] Consult the rules in `docs/spec/rules.md`, the how-tos in `docs/how-to/`
+      and `docs/DECISIONS.md`
 - [ ] Tests (runtime + type), 100% coverage
 - [ ] JSDoc with pipe example, and a `@tag` per kind of value it takes, eg.
       `@tag Array` and `@tag String` for `take`

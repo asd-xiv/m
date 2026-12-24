@@ -8,25 +8,90 @@ metadata:
   version: "0.1.0"
 ---
 
-@asd14/m is a point-free functional library for TypeScript, with a focus on
-arrays of objects, like Ramda. It does not export a `compose`: a `pipe` reads
+@asd14/m is a point free style, functional library for TypeScript, with a focus
+on object arrays, like Ramda. It does not export a `compose`: a `pipe` reads
 left to right.
 
 ## Features
 
-<!-- sh41: a short form of the principles of docs/SPEC.md. Update both
+<!-- sh41: copied from the code and the text above the 'should' rule of each
+principle in docs/SPEC.md, as the features of README.md are. Update the three
 together -->
 
-- Data flows top-down through a pipe of steps, without a lambda to route it
-  - An array of steps takes the place of a function, and TypeScript types each
-    step from the input
-  - An object filters or updates
-- Types stay out of the way of the verbs
-  - A pipe takes its types from a declared function type, so its steps read as
-    plain JavaScript
-- A function never mutates its input
-- An error names the function and the bad part:
-  `@asd14/m/filter: expected 'fn[1]' to be 'Function', got 'String'`
+**🪶 Data flows top-down through pipes**
+
+```ts
+type FindTitles = (todos: Todo[]) => string[]
+
+const findOpenTitles: FindTitles = pipe(
+  filterWith({ isDone: false, tagId: isSomething }),
+  sortWith({ createdAt: "desc" }),
+  map([read("title"), trim, take(20)])
+)
+
+findOpenTitles(todos)
+// => ["Buy milk", "Release v1"]
+```
+
+Where a function accepts a function param, it also allows an array of functions
+which work as a pipe on the original function's input.
+
+Some have a `*With` variant that takes a matcher object and works only on object
+arrays: `find` has `findWith`, `filter` has `filterWith` etc. No extra routing
+lambda, no `pipe` inside the `pipe`
+
+**🧩 Types (try to) stay out of the way**
+
+```ts
+type FindTagIds = (todo: Todo) => number[]
+
+// The declared type gives the pipe its input
+const findTagIds: FindTagIds = pipe(read("tags"), flatten(1))
+
+// `todos` gives the array of functions its input
+filter([read("tagId"), isEqual(1)], todos)
+```
+
+Smart sounding names like `UnaryMorphism` and other-worldly psychedelic types
+like `ConvergeFn` do the work, so your verbs read as plain JavaScript
+
+**🌲 Immutable**
+
+```ts
+const todo = { title: "Buy milk", isDone: false }
+
+update({ isDone: true }, todo)
+// => { title: "Buy milk", isDone: true }
+// `todo` is still { title: "Buy milk", isDone: false }
+```
+
+Functions return new data, input is never mutated
+
+**🧭 Complete and actionable errors**
+
+```ts
+type SortIds = (response: { ids: number[] }) => number[]
+
+const sortIds: SortIds = pipe(read("ids"), sort("desc"))
+
+sortIds(JSON.parse("{}"))
+// throws "@asd14/m/sort: expected 'input' to be 'Array', got 'Undefined'"
+```
+
+Broken pipes name the function, the part at fault, what it expected and what it
+got, instead of `cannot read property of undefined`
+
+**📖 Intuition driven**
+
+```ts
+first([3, 1, 2])
+// => 3
+
+first("abc")
+// => "a"
+```
+
+`first` works on arrays and strings because both are ordered sequences
 
 ## TL;DR
 
@@ -118,6 +183,8 @@ in a project.
 
 - `README.md`
 - `docs/SPEC.md`
+- `docs/spec/vocabulary.md`
+- `docs/spec/rules.md`
 - `docs/how-to/pipe-arrays.md`
 - `docs/how-to/typing-your-code.md`
 - `docs/explanation/curried-type-inference.md`

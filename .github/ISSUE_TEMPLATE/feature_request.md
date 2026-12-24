@@ -36,8 +36,8 @@ Add any other context or screenshots about the feature request here.
 ## Rules
 
 Check the request against the rules in
-[`docs/SPEC.md`](https://github.com/asd-xiv/m/blob/master/docs/SPEC.md), eg.
-every function is a pipe step.
+[`docs/spec/rules.md`](https://github.com/asd-xiv/m/blob/master/docs/spec/rules.md),
+eg. every function is a pipe step.
 
 ## Acceptance criteria
 

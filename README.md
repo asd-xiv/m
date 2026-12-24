@@ -4,38 +4,100 @@
 
 # @asd14/m
 
-> [Point free](https://en.wikipedia.org/wiki/Tacit_programming) style,
-> functional library for JavaScript, with native TypeScript support and focus on
-> object arrays.
+> A [point free][point-free] style, functional library for TypeScript, with a
+> focus on object arrays.
+
+[point-free]: https://en.wikipedia.org/wiki/Tacit_programming
 
 > [!WARNING]\
-> Alpha: not recommended for production use.
+> Alpha: dont use in production.
 
-- :evergreen_tree: **Immutable** - functions return new data, input is never
-  mutated
-- :link: **Dual signature** - `sort("desc", items)` (uncurried) or
-  `sort("desc")(items)` (curried)
-- :brain: **TypeScript** - smart sounding names like `UnaryMorphism` and
-  other-worldly psychedelic types like
-  [`ConvergeFn`](src/converge/converge.ts#L5)
-- :shield: **100% test code coverage + type tests** via
-  [tstyche](https://github.com/tstyche/tstyche)
-- :boom: **Runtime validation** - Broken pipes say
-  `@asd14/m/sort: expected 'input' to be 'Array', got 'Undefined'` instead of
-  `cannot read property of undefined`
-- :book: **Intuition driven** - `first` works on arrays and strings because both
-  are ordered sequences
+<!-- The features copy the code and the text above the 'should' rule of each
+principle in docs/SPEC.md. Update them together -->
 
----
+**🪶 Data flows top-down through pipes**
+
+```ts
+type FindTitles = (todos: Todo[]) => string[]
+
+const findOpenTitles: FindTitles = pipe(
+  filterWith({ isDone: false, tagId: isSomething }),
+  sortWith({ createdAt: "desc" }),
+  map([read("title"), trim, take(20)])
+)
+
+findOpenTitles(todos)
+// => ["Buy milk", "Release v1"]
+```
+
+Where a function accepts a function param, it also allows an array of functions
+which work as a pipe on the original function's input.
+
+Some have a `*With` variant that takes a matcher object and works only on object
+arrays: `find` has `findWith`, `filter` has `filterWith` etc. No extra routing
+lambda, no `pipe` inside the `pipe`.
+
+**🧩 Types (try to) stay out of the way**
+
+```ts
+type FindTagIds = (todo: Todo) => number[]
+
+// The declared type gives the pipe its input
+const findTagIds: FindTagIds = pipe(read("tags"), flatten(1))
+
+// `todos` gives the array of functions its input
+filter([read("tagId"), isEqual(1)], todos)
+```
+
+Smart sounding names like `UnaryMorphism` and other-worldly psychedelic types
+like `ConvergeFn` do the work, so your verbs read as plain JavaScript.
+
+**🌲 Immutable**
+
+```ts
+const todo = { title: "Buy milk", isDone: false }
+
+update({ isDone: true }, todo)
+// => { title: "Buy milk", isDone: true }
+// `todo` is still { title: "Buy milk", isDone: false }
+```
+
+Functions return new data, input is never mutated.
+
+**🧭 Complete and actionable errors**
+
+```ts
+type SortIds = (response: { ids: number[] }) => number[]
+
+const sortIds: SortIds = pipe(read("ids"), sort("desc"))
+
+sortIds(JSON.parse("{}"))
+// throws "@asd14/m/sort: expected 'input' to be 'Array', got 'Undefined'"
+```
+
+Broken pipes name the function, the part at fault, what it expected and what it
+got, instead of `cannot read property of undefined`.
+
+**📖 Intuition driven**
+
+```ts
+first([3, 1, 2])
+// => 3
+
+first("abc")
+// => "a"
+```
+
+`first` works on arrays and strings because both are ordered sequences.
+
+## Table of contents
 
 <!-- vim-markdown-toc GFM -->
 
 - [Install](#install)
 - [Use](#use)
 - [Find a function](#find-a-function)
-- ["With" pattern](#with-pattern)
-- [|> pipe](#-pipe)
-  - [An array is a pipe](#an-array-is-a-pipe)
+- [More docs](#more-docs)
 - [Develop](#develop)
 - [Contributors](#contributors)
 - [Changelog](#changelog)
@@ -55,8 +117,6 @@ npx skills add asd-xiv/m/.ai
 ```
 
 ## Use
-
-Import each function from the subpath of the kind of value you pass it:
 
 ```js
 import { sep } from "node:path"
@@ -109,85 +169,14 @@ npx @asd14/m list fn
 > `find` sends `<usecase>` and the JSDoc of each function to TypeSafe: describe
 > the job without PII, domain entities or concepts.
 
-## "With" pattern
+## More docs
 
-Some functions have a `*With` variant: `find` has `findWith`, `filter` has
-`filterWith` etc. They take a matching object.
-
-```js
-import { find, findWith, filterWith } from "@asd14/m/array"
-import { isSomething } from "@asd14/m/type-guard"
-
-const todos = [
-  { id: 1, name: "lorem", tagId: 2 },
-  { id: 2, name: "ipsum", tagId: null },
-  { id: 3, name: "dolor", tagId: null }
-]
-```
-
-```js
-/* Predicate fn */
-find(item => item.id === 1, todos)
-// => {id: 1, name: "lorem", tagId: 2}
-
-/* Matching object */
-findWith({ id: 1 }, todos)
-// => {id: 1, name: "lorem", tagId: 2}
-
-/* Matching object & predicate fn */
-filterWith(
-  {
-    tagId: isSomething // same as `tagId: source => isSomething(source)`
-  },
-  todos
-)
-// => [{id: 1, name: "lorem", tagId: 2}]
-```
-
-## |> pipe
-
-`x -> f -> g -> result`, _piping_, and `result = g(f(x))`, _composing_, differ
-only in syntax: same input, same transformations, same order, same result.
-
-Given that:
-
-- we read from left to right
-- [left/back is in the past, right/front is the future](https://medium.com/@cwodtke/the-intuitive-and-the-unlearnable-cccffd9a762)
-- a lot of piping going on in your terminal or your CI _pipelines_
-
-Choose the syntax that follows time: `input -> t0 -> t1 -> tn -> output`.
-
-```js
-import { sep } from "node:path"
-import { pipe } from "@asd14/m/function"
-import { split } from "@asd14/m/string"
-import { join, push, dropLast } from "@asd14/m/array"
-
-// Compose: g(f(x)), read from the inside out
-const renameFileComposed = newName => filePath =>
-  join(sep)(push(newName)(dropLast(1)(split(sep)(filePath))))
-
-// Pipe: x -> f -> g, read left to right
-const renameFilePiped = newName => filePath =>
-  pipe(split(sep), dropLast(1), push(newName), join(sep))(filePath)
-
-// Pipeline operator: a TC39 proposal, not in JavaScript yet
-const renameFileOperator = newName => filePath =>
-  filePath |> split(sep) |> dropLast(1) |> push(newName) |> join(sep)
-```
-
-### An array is a pipe
-
-Where a function takes a function param, it also takes an array of functions and
-pipes them. TypeScript types each step from the input, which `pipe()` cannot do:
-
-```js
-filter([read("id"), isEqual(1)], [{ id: 1 }, { id: 2 }])
-// => [{ id: 1 }]
-```
-
-Why, and what it costs a patcher or a matcher:
-[pipe arrays](docs/how-to/pipe-arrays.md).
+- **Pipe arrays**: what an array of functions costs a patcher or a matcher, in
+  [docs/how-to/pipe-arrays.md](docs/how-to/pipe-arrays.md)
+- **Types**: how to type your own functions and pipes, in
+  [docs/how-to/typing-your-code.md](docs/how-to/typing-your-code.md)
+- **Decisions**: why the code is this way, in
+  [docs/DECISIONS.md](docs/DECISIONS.md)
 
 ## Develop
 

@@ -1,0 +1,15 @@
+# Domain Vocabulary
+
+| Term             | Means                                                                                                                                                                                                                   |
+| :--------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Step             | A one-argument function in a pipe, eg. `trim({ chars: "/" })`.                                                                                                                                                          |
+| Predicate        | A function that returns a boolean, eg. `x => x > 18`.                                                                                                                                                                   |
+| Predicate step   | A step that returns a boolean, eg. `isEqual(1)`.                                                                                                                                                                        |
+| Strategy         | `(left, right) =>` one of the two values, eg. `definedWins`.                                                                                                                                                            |
+| Comparator       | `(a, b) =>` a number that orders `a` and `b`, as `Array.prototype.sort` accepts, eg. the callback of `sortBy`. It returns an order, where a strategy returns one of the values.                                         |
+| Reducer          | `(acc, item) =>` the next `acc`, eg. the callback of `reduce`.                                                                                                                                                          |
+| Rounding         | `(options, input) =>` the input rounded to `options.decimals` decimals, eg. `round`.                                                                                                                                    |
+| Indexed callback | A callback that also gets the position of the item, eg. `(item, index) =>` in `mapIndexed`. In `walkIndexed`, the position is the path to the value, eg. `["todos", 0, "title"]`.                                       |
+| Matcher          | An object, sugar over a predicate. Each key accepts a value, a predicate or an array of steps, see [Read a matcher as sugar over `isMatch`](rules.md#5-read-a-matcher-as-sugar-over-ismatch).                           |
+| Patcher          | An object, sugar over a setter. Each key accepts a value, a function `(currentValue, source) => newValue` or an array of steps. `update` and `evolve` write the result to the key. In `evolve`, a key accepts no value. |
+| Walk             | A visit to a value and to each value inside it, eg. `walk(when(isString, trim))`. The walk calls the step on a value, then enters what the step returns, if it is an array or a plain object.                           |
