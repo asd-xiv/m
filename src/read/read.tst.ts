@@ -53,6 +53,40 @@ describe("read", () => {
     expect(read("port", config)).type.toBe<number | undefined>()
   })
 
+  test("read - key of a Record", () => {
+    const usersById: Record<string, User> = {}
+
+    expect(read("8", usersById)).type.toBe<User | undefined>()
+    expect(read("8")(usersById)).type.toBe<User | undefined>()
+  })
+
+  test("read - key of a Record with number keys", () => {
+    const usersById: Record<number, User> = {}
+
+    expect(read("8")(usersById)).type.toBe<User | undefined>()
+  })
+
+  test("read - key that is not a literal", () => {
+    const user: User = { name: "alice", age: 30 }
+    const key: string = "name"
+    const path: readonly string[] = ["name"]
+
+    expect(read(key)(user)).type.toBe<unknown>()
+    expect(read(path, user)).type.toBe<unknown>()
+  })
+
+  test("read - declared key of a generic input", () => {
+    const readId = <T extends { id: number }>(input: T) => {
+      expect(read("id", input)).type.toBeAssignableTo<number>()
+      expect(read("id")(input)).type.toBeAssignableTo<number>()
+      expect(read(["id"], input)).type.toBeAssignableTo<number>()
+
+      return input
+    }
+
+    readId({ id: 1 })
+  })
+
   test("read - readonly path", () => {
     const user: User = { name: "alice", age: 30 }
     const path = ["name"] as const
@@ -70,6 +104,10 @@ describe("read", () => {
     // The removed default
     // @ts-expect-error Expected 1-2 arguments, but got 3.
     read("name", "unknown", user)
+
+    // A number is a key only in a path
+    // @ts-expect-error No overload matches this call.
+    read(0, ["alice"])
 
     // Invalid path types
     // @ts-expect-error Argument of type 'number' is not assignable to parameter of type ...

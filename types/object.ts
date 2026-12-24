@@ -1,4 +1,4 @@
-import type { Property } from "./basic.ts"
+import type { Primitive, Property } from "./basic.ts"
 import type { Simplify } from "./simplify.ts"
 
 /**
@@ -19,16 +19,45 @@ type Widen<V> = V extends string
  */
 type Fit<Current, V> = [V] extends [Current] ? Current : Widen<V>
 
-// The value at one segment of a path. An index into an array may miss, so its
-// value includes `undefined`, as with `noUncheckedIndexedAccess`. A tuple
-// index and `length` do not
+// The keys T declares by name. An empty object has every key of an index
+// signature, and lacks a declared one
+type DeclaredKey<T> = keyof {
+  // eslint-disable-next-line @typescript-eslint/no-generated-empty-object-type -- only an empty object tells the two apart
+  [K in keyof T as Record<never, never> extends Record<K, 1> ? never : K]: 1
+}
+
+// The value at one segment of a path. An index into an array, or a key of a
+// `Record`, may miss, so its value includes `undefined`, as with
+// `noUncheckedIndexedAccess`. A tuple index, `length` and a declared key do not
 type SegmentValue<T, K extends keyof T> = T extends readonly unknown[]
   ? K extends number
     ? number extends T["length"]
       ? T[K] | undefined
       : T[K]
     : T[K]
-  : T[K]
+  : K extends DeclaredKey<T>
+    ? T[K]
+    : T[K] | undefined
+
+// The other spelling of a segment, when T declares that one, or `never`.
+// JavaScript reads `8` and `"8"` as one key
+type OtherSpelling<T, K> = K extends number
+  ? Extract<`${K}`, keyof T>
+  : K extends `${infer N extends number}`
+    ? N extends keyof T
+      ? N
+      : never
+    : never
+
+// The value at a key T does not declare: `undefined` for a literal key, and
+// `unknown` where the type does not say which key it is, or what T contains
+type MissValue<T, K> = unknown extends T
+  ? unknown
+  : string extends K
+    ? unknown
+    : number extends K
+      ? unknown
+      : undefined
 
 export type PlainObject = Record<string, unknown>
 
@@ -73,8 +102,9 @@ export type DeepPartial<T> = T extends object
   : T
 
 /**
- * Resolve the type at a given path in T. An index into an array, or a path
- * through an optional key, may miss, so its type includes `undefined`.
+ * Resolve the type at a given path in T. An index into an array, a key of a
+ * `Record`, or a path through an optional key, may miss, so its type includes
+ * `undefined`. A path that is not a literal, eg. `string[]`, is `unknown`.
  *
  * @example
  * DeepValue<{ name: string }, ["name"]>
@@ -92,8 +122,14 @@ export type DeepPartial<T> = T extends object
  * DeepValue<[number, string], [1]>
  * // => string
  *
+ * DeepValue<Record<string, number>, ["total"]>
+ * // => number | undefined
+ *
  * DeepValue<{ a: string }, ["b"]>
  * // => undefined
+ *
+ * DeepValue<{ a: string }, string[]>
+ * // => unknown
  */
 export type DeepValue<
   T,
@@ -102,13 +138,18 @@ export type DeepValue<
   infer First,
   ...infer Rest extends readonly Property[],
 ]
-  ? // Distribute, so a path reads on through an optional key
-    T extends unknown
-    ? First extends keyof T
+  ? // Distribute, so a path reads on through an optional key. `read` stops at a
+    // primitive, so the `length` of a string is `undefined`
+    T extends Primitive | null | undefined
+    ? undefined
+    : First extends keyof T
       ? DeepValue<SegmentValue<T, First>, Rest>
-      : undefined
-    : never
-  : T
+      : [OtherSpelling<T, First>] extends [never]
+        ? MissValue<T, First>
+        : DeepValue<SegmentValue<T, OtherSpelling<T, First>>, Rest>
+  : Path extends readonly []
+    ? T
+    : unknown
 
 /**
  * Resolve the type of T after writing V at a given path. A missing step

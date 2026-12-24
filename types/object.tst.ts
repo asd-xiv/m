@@ -100,6 +100,61 @@ describe("DeepValue", () => {
     >()
   })
 
+  test("DeepValue - key of a Record", () => {
+    type Scores = Record<string, { points: number }>
+
+    expect<DeepValue<Scores, ["ada"]>>().type.toBe<
+      { points: number } | undefined
+    >()
+    expect<DeepValue<Scores, ["ada", "points"]>>().type.toBe<
+      number | undefined
+    >()
+    expect<DeepValue<Scores, [number, "points"]>>().type.toBe<
+      number | undefined
+    >()
+    expect<
+      DeepValue<Record<"ada" | "lin", number>, ["ada"]>
+    >().type.toBe<number>()
+    expect<
+      DeepValue<Record<`data-${string}`, number>, ["data-id"]>
+    >().type.toBe<number | undefined>()
+  })
+
+  test("DeepValue - declared key next to an index signature", () => {
+    type Totals = { [key: string]: number; all: number }
+
+    expect<DeepValue<Totals, ["all"]>>().type.toBe<number>()
+    expect<DeepValue<Totals, ["open"]>>().type.toBe<number | undefined>()
+  })
+
+  test("DeepValue - number key, as a number or as text", () => {
+    expect<DeepValue<{ "8": string }, [8]>>().type.toBe<string>()
+    expect<DeepValue<{ 8: string }, ["8"]>>().type.toBe<string>()
+    expect<DeepValue<Record<number, string>, [8]>>().type.toBe<
+      string | undefined
+    >()
+    expect<DeepValue<Record<number, string>, ["8"]>>().type.toBe<
+      string | undefined
+    >()
+    expect<DeepValue<string[], ["0"]>>().type.toBe<string | undefined>()
+  })
+
+  test("DeepValue - path that is not a literal", () => {
+    expect<DeepValue<{ a: string }, [string]>>().type.toBe<unknown>()
+    expect<DeepValue<{ a: string }, [number]>>().type.toBe<unknown>()
+    expect<DeepValue<{ a: string }, readonly string[]>>().type.toBe<unknown>()
+  })
+
+  test("DeepValue - unknown input", () => {
+    expect<DeepValue<unknown, ["a"]>>().type.toBe<unknown>()
+  })
+
+  test("DeepValue - key of a primitive", () => {
+    expect<
+      DeepValue<{ title: string }, ["title", "length"]>
+    >().type.toBe<undefined>()
+  })
+
   test("DeepValue - missing key", () => {
     expect<DeepValue<{ a: string }, ["b"]>>().type.toBe<undefined>()
     expect<DeepValue<{ a: string }, ["a", "x"]>>().type.toBe<undefined>()

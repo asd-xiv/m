@@ -1,6 +1,5 @@
 import type { DeepValue } from "../../types/object.ts"
 
-import { isSomething } from "../is/is.ts"
 import { type } from "../type/type.ts"
 
 type ReadFn = {
@@ -11,12 +10,12 @@ type ReadFn = {
   ): DeepValue<I, P>
 
   // Single key, uncurried
-  <I, K extends keyof I>(path: K, input: I): I[K]
+  <I, K extends keyof I & string>(path: K, input: I): DeepValue<I, [K]>
 
   // Single key, curried. Partial, so an optional key reads as `T | undefined`
   <K extends string>(
     path: K
-  ): <I extends Partial<Record<K, unknown>>>(input: I) => I[K]
+  ): <I extends Partial<Record<K, unknown>>>(input: I) => DeepValue<I, [K]>
 
   // Deep path, curried
   <P extends readonly (string | number)[]>(
@@ -31,10 +30,6 @@ const _read = (
   path: string | readonly (string | number)[],
   input: unknown
 ): unknown => {
-  if (!isSomething(input) || typeof input !== "object") {
-    return undefined
-  }
-
   const segments: readonly (string | number)[] = Array.isArray(path)
     ? (path as readonly (string | number)[])
     : [path as string]

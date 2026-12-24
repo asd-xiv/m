@@ -81,6 +81,7 @@ test("read - curried", t => {
   )
 
   t.equal(
+    // eslint-disable-next-line @typescript-eslint/no-confusing-void-expression
     read("constructor")({}),
     undefined,
     "given [a key only on the prototype] should [return undefined]"
@@ -115,6 +116,35 @@ test("read - curried", t => {
     undefined,
     "given [a deep path through a string] should [return undefined]"
   )
+
+  t.equal(
+    // eslint-disable-next-line @typescript-eslint/no-confusing-void-expression
+    read(["a", "b"])({ a: null }),
+    undefined,
+    "given [a deep path through null] should [return undefined]"
+  )
+
+  {
+    const usersById: Record<string, { name: string }> = {
+      "8": { name: "alice" },
+    }
+
+    t.equal(
+      read([8, "name"])(usersById),
+      "alice",
+      "given [a number in the path of a Record] should [read the key of that text]"
+    )
+  }
+
+  t.equal(
+    read("__proto__")(
+      JSON.parse('{ "__proto__": 1 }') as Record<string, number>
+    ),
+    1,
+    "given [an own __proto__ key] should [return its value]"
+  )
+
+  t.equal(read([], 5), 5, "given [an empty path] should [return the input]")
 
   t.end()
 })
