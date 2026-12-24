@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { sum } from "./sum.js"
+import { sum } from "./sum.ts"
 
 test("sum - uncurried", t => {
   t.equal(sum(1, 2), 3, "given [1, 2] should [return 3]")

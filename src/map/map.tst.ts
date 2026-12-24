@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { map } from "./map.js"
+import { map } from "./map.ts"
 
 const square = (input: number): number => input * input
 const inc = (input: number): number => input + 1

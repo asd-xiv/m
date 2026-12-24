@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { escapeHTML } from "../escape-html.js"
+import { escapeHTML } from "../escape-html.ts"
 
 test("escapeHTML - invalid", t => {
   t.throws(

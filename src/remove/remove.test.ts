@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { remove } from "./remove.js"
+import { remove } from "./remove.ts"
 
 test("remove - uncurried", t => {
   t.deepEqual(

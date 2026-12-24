@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { read, get } from "./read.js"
+import { read, get } from "./read.ts"
 
 test("read - uncurried", t => {
   t.equal(

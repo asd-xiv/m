@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { indexBy } from "./index-by.js"
-import { read } from "../read/read.js"
+import { indexBy } from "./index-by.ts"
+import { read } from "../read/read.ts"
 
 type Item = { id: number; name: string }
 

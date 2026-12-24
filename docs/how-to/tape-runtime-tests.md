@@ -22,8 +22,8 @@ The tests of `partition` live in `src/partition/test/`, one file per group:
 // src/partition/test/valid.ts
 import test from "tape"
 
-import { isSomething } from "../../is/is.js"
-import { partition } from "../partition.js"
+import { isSomething } from "../../is/is.ts"
+import { partition } from "../partition.ts"
 
 const isEven = (input: number): boolean => input % 2 === 0
 
@@ -74,7 +74,7 @@ test("partition - valid", t => {
 // src/partition/test/invalid.ts
 import test from "tape"
 
-import { partition } from "../partition.js"
+import { partition } from "../partition.ts"
 
 const isEven = (input: number): boolean => input % 2 === 0
 

@@ -1,13 +1,13 @@
 import test from "tape"
 
-import { not } from "./not.js"
-import { count } from "../count/count.js"
-import { filter } from "../filter/filter.js"
-import { filterWith } from "../filter/with/filter-with.js"
-import { isSomething } from "../is/is.js"
-import { isEqual } from "../is-equal/is-equal.js"
-import { map } from "../map/map.js"
-import { read } from "../read/read.js"
+import { not } from "./not.ts"
+import { count } from "../count/count.ts"
+import { filter } from "../filter/filter.ts"
+import { filterWith } from "../filter/with/filter-with.ts"
+import { isSomething } from "../is/is.ts"
+import { isEqual } from "../is-equal/is-equal.ts"
+import { map } from "../map/map.ts"
+import { read } from "../read/read.ts"
 
 test("not - a boolean", t => {
   t.equal(not(true), false, "given [true] should [return false]")

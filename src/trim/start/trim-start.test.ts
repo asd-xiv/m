@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { trimStart } from "./trim-start.js"
-import { map } from "../../map/map.js"
+import { trimStart } from "./trim-start.ts"
+import { map } from "../../map/map.ts"
 
 test("trimStart - uncurried", t => {
   t.equal(

@@ -1,5 +1,5 @@
-import { _buildRounding } from "../_utils/build-rounding.js"
-import type { RoundFn } from "../_utils/build-rounding.js"
+import { _buildRounding } from "../_utils/build-rounding.ts"
+import type { RoundFn } from "../_utils/build-rounding.ts"
 
 type FloorFn = RoundFn
 

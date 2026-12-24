@@ -1,8 +1,8 @@
 import { expect, test, describe } from "tstyche"
 
-import { find } from "./find.js"
-import { isSomething } from "../is/is.js"
-import { isMatch } from "../is-match/is-match.js"
+import { find } from "./find.ts"
+import { isSomething } from "../is/is.ts"
+import { isMatch } from "../is-match/is-match.ts"
 
 const isEven = (input: number): boolean => input % 2 === 0
 

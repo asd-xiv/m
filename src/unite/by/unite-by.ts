@@ -1,7 +1,7 @@
-import type { EqualityFn } from "../../distinct/by/distinct-by.js"
+import type { EqualityFn } from "../../distinct/by/distinct-by.ts"
 
-import { distinctBy } from "../../distinct/by/distinct-by.js"
-import { type } from "../../type/type.js"
+import { distinctBy } from "../../distinct/by/distinct-by.ts"
+import { type } from "../../type/type.ts"
 
 type UniteByFn = {
   <T>(fn: EqualityFn<T>, a: readonly T[], b: readonly T[]): T[]

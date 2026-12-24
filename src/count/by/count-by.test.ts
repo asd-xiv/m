@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { countBy } from "./count-by.js"
-import { isSomething } from "../../is/is.js"
+import { countBy } from "./count-by.ts"
+import { isSomething } from "../../is/is.ts"
 
 const isEven = (input: number): boolean => input % 2 === 0
 

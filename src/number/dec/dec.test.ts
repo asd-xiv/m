@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { dec } from "./dec.js"
+import { dec } from "./dec.ts"
 
 test("dec - uncurried", t => {
   t.equal(dec(0), -1, "given [0] should [return -1]")

@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { join } from "./join.js"
+import { join } from "./join.ts"
 
 test("join - uncurried", t => {
   t.equal(

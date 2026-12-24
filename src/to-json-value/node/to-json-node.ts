@@ -3,9 +3,9 @@
 // compiles this file
 /// <reference lib="esnext.error" />
 
-import type { PlainObject } from "../../../types/object.js"
+import type { PlainObject } from "../../../types/object.ts"
 
-import { isPlainObject } from "../../is/is.js"
+import { isPlainObject } from "../../is/is.ts"
 import { _setOwn } from "#self/_utils/set-own.ts"
 
 // Only the user sets Output, see SPEC principle 2

@@ -1,4 +1,4 @@
-import type { AnyMorphism } from "../../types/function.js"
+import type { AnyMorphism } from "../../types/function.ts"
 import type {
   PipeMorphisms2,
   PipeMorphisms3,
@@ -9,8 +9,8 @@ import type {
   PipeMorphisms8,
   PipeMorphisms9,
   PipeMorphisms10,
-} from "../pipe/pipe.js"
-import { type } from "../type/type.js"
+} from "../pipe/pipe.ts"
+import { type } from "../type/type.ts"
 import { _setOwn } from "#self/_utils/set-own.ts"
 import { _toFunction } from "#self/_utils/to-function.ts"
 

@@ -1,9 +1,9 @@
 import test from "tape"
 
-import { filterWith } from "./filter-with.js"
-import { isSomething } from "../../is/is.js"
-import { isEqual } from "../../is-equal/is-equal.js"
-import { not } from "../../not/not.js"
+import { filterWith } from "./filter-with.ts"
+import { isSomething } from "../../is/is.ts"
+import { isEqual } from "../../is-equal/is-equal.ts"
+import { not } from "../../not/not.ts"
 
 class Item {
   id = 1

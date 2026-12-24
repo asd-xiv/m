@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { rightWins } from "../right-wins.js"
+import { rightWins } from "../right-wins.ts"
 
 test("rightWins - valid", t => {
   t.equal(

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "tstyche"
 
-import { isURI } from "./is-uri.js"
-import { filter } from "../filter/filter.js"
+import { isURI } from "./is-uri.ts"
+import { filter } from "../filter/filter.ts"
 
 describe("isURI", () => {
   test("isURI - string input", () => {

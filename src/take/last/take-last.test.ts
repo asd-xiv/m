@@ -1,9 +1,9 @@
 import test from "tape"
 
-import { takeLast } from "./take-last.js"
-import { join } from "../../join/join.js"
-import { map } from "../../map/map.js"
-import { pipe } from "../../pipe/pipe.js"
+import { takeLast } from "./take-last.ts"
+import { join } from "../../join/join.ts"
+import { map } from "../../map/map.ts"
+import { pipe } from "../../pipe/pipe.ts"
 
 test("takeLast - uncurried", t => {
   t.deepEqual(

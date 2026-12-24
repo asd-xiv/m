@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { mergeBy } from "./merge-by.js"
-import { definedWins } from "../defined-wins/defined-wins.js"
+import { mergeBy } from "./merge-by.ts"
+import { definedWins } from "../defined-wins/defined-wins.ts"
 
 // An app can freeze Object.prototype to stop pollution. An assignment to a key
 // the prototype has, eg. `constructor`, then throws. This file runs in its own

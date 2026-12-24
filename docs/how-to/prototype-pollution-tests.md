@@ -34,8 +34,8 @@ every function that copies the keys of an object.
 // write.test.ts
 import test from "tape"
 
-import { write } from "./write.js"
-import { read } from "../read/read.js"
+import { write } from "./write.ts"
+import { read } from "../read/read.ts"
 
 test("write - prototype pollution", t => {
   {
@@ -103,8 +103,8 @@ in a file of its own, next to the function:
 // set-own.frozen-prototype.test.ts
 import test from "tape"
 
-import { _setOwn } from "./set-own.js"
-import type { PlainObject } from "../../types/object.js"
+import { _setOwn } from "./set-own.ts"
+import type { PlainObject } from "../../types/object.ts"
 
 // An app can freeze Object.prototype to stop pollution. An assignment to a key
 // the prototype has, eg. `constructor`, then throws. This file runs in its own

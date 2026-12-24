@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { distinct } from "../distinct.js"
+import { distinct } from "../distinct.ts"
 
 test("distinct - valid", t => {
   t.deepEqual(

@@ -1,12 +1,12 @@
 import test from "tape"
 
-import { splitInGroupsWhen } from "./split-in-groups-when.js"
-import { flatten } from "../flatten/flatten.js"
-import { isEqual } from "../is-equal/is-equal.js"
-import { join } from "../join/join.js"
-import { map } from "../map/map.js"
-import { pipe } from "../pipe/pipe.js"
-import { read } from "../read/read.js"
+import { splitInGroupsWhen } from "./split-in-groups-when.ts"
+import { flatten } from "../flatten/flatten.ts"
+import { isEqual } from "../is-equal/is-equal.ts"
+import { join } from "../join/join.ts"
+import { map } from "../map/map.ts"
+import { pipe } from "../pipe/pipe.ts"
+import { read } from "../read/read.ts"
 
 const isOdd = (input: number): boolean => input % 2 !== 0
 const isTagLine = (line: string): boolean => line.startsWith("@")

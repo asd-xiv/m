@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { count, length, size } from "./count.js"
+import { count, length, size } from "./count.ts"
 
 test("count - uncurried", t => {
   t.equal(

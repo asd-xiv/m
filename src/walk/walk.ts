@@ -1,10 +1,10 @@
-import { _readCycle } from "./_utils/read-cycle.js"
-import type { Primitive } from "../../types/basic.js"
-import type { MorphismPipe } from "../../types/function.js"
-import type { PlainObject } from "../../types/object.js"
+import { _readCycle } from "./_utils/read-cycle.ts"
+import type { Primitive } from "../../types/basic.ts"
+import type { MorphismPipe } from "../../types/function.ts"
+import type { PlainObject } from "../../types/object.ts"
 
-import { isPlainObject } from "../is/is.js"
-import { type } from "../type/type.js"
+import { isPlainObject } from "../is/is.ts"
+import { type } from "../type/type.ts"
 import { _toFunction } from "#self/_utils/to-function.ts"
 import { _walk } from "#self/_utils/walk.ts"
 

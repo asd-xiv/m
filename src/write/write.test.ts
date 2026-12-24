@@ -1,8 +1,8 @@
 import test from "tape"
 
-import { write } from "./write.js"
-import { pipe } from "../pipe/pipe.js"
-import { read } from "../read/read.js"
+import { write } from "./write.ts"
+import { pipe } from "../pipe/pipe.ts"
+import { read } from "../read/read.ts"
 
 test("write - uncurried", t => {
   t.deepEqual(

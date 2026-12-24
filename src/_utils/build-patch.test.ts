@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { _buildPatch } from "./build-patch.js"
+import { _buildPatch } from "./build-patch.ts"
 
 const update = { fnName: "update", inputName: "input", isTransformOnly: false }
 const evolve = { fnName: "evolve", inputName: "input", isTransformOnly: true }

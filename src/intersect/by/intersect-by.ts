@@ -1,6 +1,6 @@
-import type { EqualityFn } from "../../distinct/by/distinct-by.js"
+import type { EqualityFn } from "../../distinct/by/distinct-by.ts"
 
-import { type } from "../../type/type.js"
+import { type } from "../../type/type.ts"
 
 type IntersectByFn = {
   <T>(fn: EqualityFn<T>, a: readonly T[], b: readonly T[]): T[]

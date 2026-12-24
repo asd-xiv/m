@@ -1,5 +1,5 @@
-import { distinct } from "../distinct/distinct.js"
-import { type } from "../type/type.js"
+import { distinct } from "../distinct/distinct.ts"
+import { type } from "../type/type.ts"
 
 type UniteFn = {
   <T>(a: readonly T[], b: readonly T[]): T[]

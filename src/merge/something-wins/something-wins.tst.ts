@@ -1,7 +1,7 @@
 import { expect, test, describe } from "tstyche"
 
-import { somethingWins } from "./something-wins.js"
-import type { PickStrategy } from "../types/strategy.js"
+import { somethingWins } from "./something-wins.ts"
+import type { PickStrategy } from "../types/strategy.ts"
 
 describe("somethingWins", () => {
   test("somethingWins - uncurried", () => {

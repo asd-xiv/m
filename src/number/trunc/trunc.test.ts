@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { trunc } from "./trunc.js"
+import { trunc } from "./trunc.ts"
 
 test("trunc - valid", t => {
   t.equal(trunc(2.7), 2, "given [a positive number] should [drop its decimals]")

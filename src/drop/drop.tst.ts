@@ -1,11 +1,11 @@
 import { expect, test, describe } from "tstyche"
 
-import { drop } from "./drop.js"
-import { join } from "../join/join.js"
-import { map } from "../map/map.js"
-import { pipe } from "../pipe/pipe.js"
-import { trimEnd } from "../trim/end/trim-end.js"
-import { trim } from "../trim/trim.js"
+import { drop } from "./drop.ts"
+import { join } from "../join/join.ts"
+import { map } from "../map/map.ts"
+import { pipe } from "../pipe/pipe.ts"
+import { trimEnd } from "../trim/end/trim-end.ts"
+import { trim } from "../trim/trim.ts"
 
 describe("drop", () => {
   test("drop - uncurried", () => {

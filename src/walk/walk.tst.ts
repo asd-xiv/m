@@ -1,12 +1,12 @@
 import { describe, expect, test } from "tstyche"
 
-import { walk } from "./walk.js"
-import type { WalkPath } from "./walk.js"
-import { isNumber, isString } from "../is/is.js"
-import { pipe } from "../pipe/pipe.js"
-import { read } from "../read/read.js"
-import { trim } from "../trim/trim.js"
-import { when } from "../when/when.js"
+import { walk } from "./walk.ts"
+import type { WalkPath } from "./walk.ts"
+import { isNumber, isString } from "../is/is.ts"
+import { pipe } from "../pipe/pipe.ts"
+import { read } from "../read/read.ts"
+import { trim } from "../trim/trim.ts"
+import { when } from "../when/when.ts"
 
 type Todo = { title: string; tags: string[] }
 

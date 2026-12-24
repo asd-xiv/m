@@ -1,7 +1,7 @@
 import { describe, expect, test } from "tstyche"
 
-import { trim } from "./trim.js"
-import { map } from "../map/map.js"
+import { trim } from "./trim.ts"
+import { map } from "../map/map.ts"
 
 describe("trim", () => {
   test("trim - uncurried", () => {

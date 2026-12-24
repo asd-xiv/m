@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { definedWins } from "../defined-wins.js"
+import { definedWins } from "../defined-wins.ts"
 
 test("definedWins - edge", t => {
   t.equal(

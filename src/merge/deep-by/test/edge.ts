@@ -1,9 +1,9 @@
 import test from "tape"
 
-import { definedWins } from "../../defined-wins/defined-wins.js"
-import { rightWins } from "../../right-wins/right-wins.js"
-import type { PickStrategy } from "../../types/strategy.js"
-import { mergeDeepBy } from "../merge-deep-by.js"
+import { definedWins } from "../../defined-wins/defined-wins.ts"
+import { rightWins } from "../../right-wins/right-wins.ts"
+import type { PickStrategy } from "../../types/strategy.ts"
+import { mergeDeepBy } from "../merge-deep-by.ts"
 
 test("mergeDeepBy - edge", t => {
   t.deepEqual(

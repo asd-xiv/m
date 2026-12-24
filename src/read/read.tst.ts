@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { read, get } from "./read.js"
+import { read, get } from "./read.ts"
 
 type User = { name: string; age: number }
 type Nested = { a: { b: { c: string } } }

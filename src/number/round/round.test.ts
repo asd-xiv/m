@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { round } from "./round.js"
+import { round } from "./round.ts"
 
 test("round - valid", t => {
   t.equal(round(2.5), 3, "given [a half] should [round it toward +Infinity]")

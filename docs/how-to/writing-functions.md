@@ -16,9 +16,9 @@ helper, `_fn`, that guards the input and does the work.
 
 ```ts
 // partition.ts
-import type { AnyMorphism, UnaryPredicate } from "../../types/function.js"
+import type { AnyMorphism, UnaryPredicate } from "../../types/function.ts"
 
-import { type } from "../type/type.js"
+import { type } from "../type/type.ts"
 import { _toFunction } from "#self/_utils/to-function.ts"
 
 // --- Types ---

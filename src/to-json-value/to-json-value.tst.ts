@@ -1,8 +1,8 @@
 import { describe, expect, test } from "tstyche"
 
-import { toJsonValue } from "./to-json-value.js"
-import { pipe } from "../pipe/pipe.js"
-import { read } from "../read/read.js"
+import { toJsonValue } from "./to-json-value.ts"
+import { pipe } from "../pipe/pipe.ts"
+import { read } from "../read/read.ts"
 
 type LogEntry = { level: string; tags: string[] }
 

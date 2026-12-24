@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { _toFunction } from "./to-function.js"
+import { _toFunction } from "./to-function.ts"
 
 const options = { fnName: "filter", paramName: "fn" }
 const increment = (input: number): number => input + 1

@@ -1,7 +1,7 @@
 import { runInNewContext } from "node:vm"
 import test from "tape"
 
-import { toJsonNode } from "../to-json-node.js"
+import { toJsonNode } from "../to-json-node.ts"
 
 test("toJsonNode - edge", t => {
   {

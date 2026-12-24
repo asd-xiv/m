@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { any, has } from "./any.js"
+import { any, has } from "./any.ts"
 
 const isEven = (input: number): boolean => input % 2 === 0
 

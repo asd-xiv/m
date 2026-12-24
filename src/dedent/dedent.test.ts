@@ -1,9 +1,9 @@
 import test from "tape"
 
-import { dedent } from "./dedent.js"
-import { map } from "../map/map.js"
-import { pipe } from "../pipe/pipe.js"
-import { trim } from "../trim/trim.js"
+import { dedent } from "./dedent.ts"
+import { map } from "../map/map.ts"
+import { pipe } from "../pipe/pipe.ts"
+import { trim } from "../trim/trim.ts"
 
 test("dedent - valid", t => {
   t.equal(

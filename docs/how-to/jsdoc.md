@@ -149,10 +149,10 @@ under the namespace its most likely to be in:
 - Export the function from the entry file of each `@tag`:
   ```ts
   // src/index.array.ts, imported as @asd14/m/array
-  export * from "./take/take.js"
+  export * from "./take/take.ts"
 
   // src/index.string.ts, imported as @asd14/m/string
-  export * from "./take/take.js"
+  export * from "./take/take.ts"
   ```
 - An entry file takes its tag in kebab case, eg. `src/index.any-value.ts` for
   `@tag AnyValue`. `src/index.ts` re-exports all 7

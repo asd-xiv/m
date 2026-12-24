@@ -1,8 +1,8 @@
 import { describe, expect, test } from "tstyche"
 
-import { evolveWith } from "./evolve-with.js"
-import { isEmpty } from "../../is-empty/is-empty.js"
-import { not } from "../../not/not.js"
+import { evolveWith } from "./evolve-with.ts"
+import { isEmpty } from "../../is-empty/is-empty.ts"
+import { not } from "../../not/not.ts"
 
 describe("evolveWith", () => {
   test("evolveWith - uncurried", () => {

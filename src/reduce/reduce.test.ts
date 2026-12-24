@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { reduce } from "./reduce.js"
+import { reduce } from "./reduce.ts"
 
 const sum = (acc: number, item: number): number => acc + item
 

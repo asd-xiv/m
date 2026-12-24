@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { sortBy } from "./sort-by.js"
+import { sortBy } from "./sort-by.ts"
 
 describe("sortBy", () => {
   test("sortBy - uncurried", () => {

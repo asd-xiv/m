@@ -1,6 +1,6 @@
 import { describe, expect, test } from "tstyche"
 
-import { throttle } from "./throttle.js"
+import { throttle } from "./throttle.ts"
 
 describe("throttle", () => {
   test("throttle - uncurried", () => {

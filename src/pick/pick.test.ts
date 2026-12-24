@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { pick } from "./pick.js"
+import { pick } from "./pick.ts"
 
 test("pick - uncurried", t => {
   t.deepEqual(

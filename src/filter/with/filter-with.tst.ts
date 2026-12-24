@@ -1,10 +1,10 @@
 import { expect, test, describe } from "tstyche"
 
-import { filterWith } from "./filter-with.js"
-import { isSomething } from "../../is/is.js"
-import { map } from "../../map/map.js"
-import { pipe } from "../../pipe/pipe.js"
-import { read } from "../../read/read.js"
+import { filterWith } from "./filter-with.ts"
+import { isSomething } from "../../is/is.ts"
+import { map } from "../../map/map.ts"
+import { pipe } from "../../pipe/pipe.ts"
+import { read } from "../../read/read.ts"
 
 describe("filterWith", () => {
   test("filterWith - uncurried", () => {

@@ -1,11 +1,11 @@
 import { expect, test, describe } from "tstyche"
 
-import { pipe } from "./pipe.js"
-import { flatten } from "../flatten/flatten.js"
-import { isEqual } from "../is-equal/is-equal.js"
-import { map } from "../map/map.js"
-import { read } from "../read/read.js"
-import { take } from "../take/take.js"
+import { pipe } from "./pipe.ts"
+import { flatten } from "../flatten/flatten.ts"
+import { isEqual } from "../is-equal/is-equal.ts"
+import { map } from "../map/map.ts"
+import { read } from "../read/read.ts"
+import { take } from "../take/take.ts"
 
 type Todo = { id: number; tags: number[][] }
 

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "tstyche"
 
-import { endsWith } from "./ends-with.js"
-import { filter } from "../filter/filter.js"
+import { endsWith } from "./ends-with.ts"
+import { filter } from "../filter/filter.ts"
 
 describe("endsWith", () => {
   test("endsWith - uncurried", () => {

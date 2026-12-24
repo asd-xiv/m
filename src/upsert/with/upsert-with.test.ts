@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { upsertWith } from "./upsert-with.js"
-import { isNothing } from "../../is/is.js"
+import { upsertWith } from "./upsert-with.ts"
+import { isNothing } from "../../is/is.ts"
 
 test("upsertWith - uncurried", t => {
   t.deepEqual(

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "tstyche"
 
-import { evolveMany } from "./evolve-many.js"
+import { evolveMany } from "./evolve-many.ts"
 
 describe("evolveMany", () => {
   test("evolveMany - uncurried", () => {

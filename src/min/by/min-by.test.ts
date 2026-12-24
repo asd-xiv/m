@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { minBy } from "./min-by.js"
+import { minBy } from "./min-by.ts"
 
 type User = { id: number; age: number }
 

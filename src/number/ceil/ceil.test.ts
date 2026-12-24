@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { ceil } from "./ceil.js"
+import { ceil } from "./ceil.ts"
 
 test("ceil - valid", t => {
   t.equal(ceil(2.1), 3, "given [a positive number] should [round it up]")

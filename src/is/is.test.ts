@@ -12,7 +12,7 @@ import {
   isBoolean,
   isArray,
   isFunction,
-} from "./is.js"
+} from "./is.ts"
 
 test("isSomething - uncurried", t => {
   t.equal(isSomething(false), true, "given [false] should [return true]")

@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { toString } from "./to-string.js"
+import { toString } from "./to-string.ts"
 
 test("toString - valid input", t => {
   t.equal(

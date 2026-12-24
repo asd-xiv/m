@@ -1,7 +1,7 @@
 import { expect, test, describe } from "tstyche"
 
-import { groupBy } from "./group-by.js"
-import { read } from "../read/read.js"
+import { groupBy } from "./group-by.ts"
+import { read } from "../read/read.ts"
 
 type Item = { name: string; role: string }
 

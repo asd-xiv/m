@@ -1,1 +1,1 @@
-export * from "./is/is.js"
+export * from "./is/is.ts"

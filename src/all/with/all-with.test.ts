@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { allWith } from "./all-with.js"
-import { isSomething } from "../../is/is.js"
+import { allWith } from "./all-with.ts"
+import { isSomething } from "../../is/is.ts"
 
 class Item {
   id = 1

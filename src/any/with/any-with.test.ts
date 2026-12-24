@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { anyWith, hasWith } from "./any-with.js"
-import { isSomething } from "../../is/is.js"
+import { anyWith, hasWith } from "./any-with.ts"
+import { isSomething } from "../../is/is.ts"
 
 const isNumber = (input: unknown): boolean => Number.isFinite(input)
 

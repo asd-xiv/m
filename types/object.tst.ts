@@ -6,7 +6,7 @@ import type {
   DeepValues,
   Merge,
   PlainObject,
-} from "./object.js"
+} from "./object.ts"
 
 describe("PlainObject", () => {
   test("PlainObject - valid input", () => {

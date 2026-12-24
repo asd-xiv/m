@@ -1,13 +1,13 @@
 import { expect, test, describe } from "tstyche"
 
-import { isMatch } from "./is-match.js"
-import { filter } from "../filter/filter.js"
-import { isSomething } from "../is/is.js"
-import { isEqual } from "../is-equal/is-equal.js"
-import { map } from "../map/map.js"
-import { not } from "../not/not.js"
-import { pipe } from "../pipe/pipe.js"
-import { read } from "../read/read.js"
+import { isMatch } from "./is-match.ts"
+import { filter } from "../filter/filter.ts"
+import { isSomething } from "../is/is.ts"
+import { isEqual } from "../is-equal/is-equal.ts"
+import { map } from "../map/map.ts"
+import { not } from "../not/not.ts"
+import { pipe } from "../pipe/pipe.ts"
+import { read } from "../read/read.ts"
 
 describe("isMatch", () => {
   test("isMatch - uncurried", () => {

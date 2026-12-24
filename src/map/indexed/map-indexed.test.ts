@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { mapIndexed } from "./map-indexed.js"
+import { mapIndexed } from "./map-indexed.ts"
 
 const multiplyByIndex = (item: number, index: number): number => item * index
 

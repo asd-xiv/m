@@ -1,7 +1,7 @@
 import { describe, expect, test } from "tstyche"
 
-import { startsWith } from "./starts-with.js"
-import { filter } from "../filter/filter.js"
+import { startsWith } from "./starts-with.ts"
+import { filter } from "../filter/filter.ts"
 
 describe("startsWith", () => {
   test("startsWith - uncurried", () => {

@@ -1,8 +1,8 @@
 import test from "tape"
 
-import { walked } from "./walked.js"
-import { isPlainObject } from "../../is/is.js"
-import { walk } from "../walk.js"
+import { walked } from "./walked.ts"
+import { isPlainObject } from "../../is/is.ts"
+import { walk } from "../walk.ts"
 
 test("walked - valid", t => {
   const cut = (value: unknown): unknown => {

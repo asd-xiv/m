@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { remove } from "./remove.js"
+import { remove } from "./remove.ts"
 
 describe("remove", () => {
   test("remove - uncurried", () => {

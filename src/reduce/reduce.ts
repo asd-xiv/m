@@ -1,6 +1,6 @@
-import type { Morphism } from "../../types/function.js"
+import type { Morphism } from "../../types/function.ts"
 
-import { type } from "../type/type.js"
+import { type } from "../type/type.ts"
 
 type ReduceMorphism<T, TAcc> = Morphism<[acc: TAcc, item: T], TAcc>
 

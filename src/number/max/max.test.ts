@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { max } from "./max.js"
+import { max } from "./max.ts"
 
 test("max - uncurried", t => {
   t.equal(

@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { unflatten } from "./unflatten.js"
+import { unflatten } from "./unflatten.ts"
 
 test("unflatten - uncurried", t => {
   t.deepEqual(

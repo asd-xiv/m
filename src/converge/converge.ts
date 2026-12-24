@@ -1,6 +1,6 @@
-import type { AnyMorphism } from "../../types/function.js"
+import type { AnyMorphism } from "../../types/function.ts"
 
-import { type } from "../type/type.js"
+import { type } from "../type/type.ts"
 
 type ConvergeFn = {
   // 5 branch functions - uncurried

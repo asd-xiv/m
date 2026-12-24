@@ -1,7 +1,7 @@
 import { describe, expect, test } from "tstyche"
 
-import { toJsonNode } from "./to-json-node.js"
-import type { WalkStep } from "../../walk/walk.js"
+import { toJsonNode } from "./to-json-node.ts"
+import type { WalkStep } from "../../walk/walk.ts"
 
 describe("toJsonNode", () => {
   test("toJsonNode - uncurried", () => {

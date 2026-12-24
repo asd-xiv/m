@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { map } from "./map.js"
-import { sum } from "../number/sum/sum.js"
+import { map } from "./map.ts"
+import { sum } from "../number/sum/sum.ts"
 
 const square = (input: number): number => input * input
 const inc = (input: number): number => input + 1

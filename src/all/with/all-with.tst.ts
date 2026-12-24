@@ -1,7 +1,7 @@
 import { expect, test, describe } from "tstyche"
 
-import { allWith } from "./all-with.js"
-import { isSomething } from "../../is/is.js"
+import { allWith } from "./all-with.ts"
+import { isSomething } from "../../is/is.ts"
 
 describe("allWith", () => {
   test("allWith - uncurried", () => {

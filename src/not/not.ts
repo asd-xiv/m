@@ -1,6 +1,6 @@
-import type { PredicatePipe, UnaryPredicate } from "../../types/function.js"
+import type { PredicatePipe, UnaryPredicate } from "../../types/function.ts"
 
-import { type } from "../type/type.js"
+import { type } from "../type/type.ts"
 import { _toFunction } from "#self/_utils/to-function.ts"
 
 // The members of T that a generic type guard F narrows to `never`, checked one

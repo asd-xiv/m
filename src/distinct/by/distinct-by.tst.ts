@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { distinctBy } from "./distinct-by.js"
+import { distinctBy } from "./distinct-by.ts"
 
 type User = { id: number; name: string }
 

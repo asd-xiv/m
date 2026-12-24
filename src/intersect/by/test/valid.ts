@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { intersectBy } from "../intersect-by.js"
+import { intersectBy } from "../intersect-by.ts"
 
 type Item = { id: number; v: string }
 

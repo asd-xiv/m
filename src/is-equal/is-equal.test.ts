@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { isEqual } from "./is-equal.js"
+import { isEqual } from "./is-equal.ts"
 
 test("isEqual - uncurried", t => {
   t.equal(

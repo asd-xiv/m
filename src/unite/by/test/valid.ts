@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { uniteBy } from "../unite-by.js"
+import { uniteBy } from "../unite-by.ts"
 
 type Item = { id: number; v: string }
 

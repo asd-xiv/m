@@ -2,9 +2,9 @@ import type {
   AnyMorphism,
   MaybePromise,
   UnaryMorphism,
-} from "../../../types/function.js"
+} from "../../../types/function.ts"
 
-import { type } from "../../type/type.js"
+import { type } from "../../type/type.ts"
 
 type PipePFn = {
   // All-unary: every function takes one input, may return sync or async.

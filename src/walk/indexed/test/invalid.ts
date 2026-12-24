@@ -1,7 +1,7 @@
 import test from "tape"
 
-import type { WalkPath } from "../../walk.js"
-import { walkIndexed } from "../walk-indexed.js"
+import type { WalkPath } from "../../walk.ts"
+import { walkIndexed } from "../walk-indexed.ts"
 
 const hidePassword = (value: unknown, path: WalkPath): unknown =>
   path.at(-1) === "password" ? "[Hidden]" : value

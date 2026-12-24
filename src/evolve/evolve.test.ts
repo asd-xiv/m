@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { evolve } from "./evolve.js"
-import { inc } from "../number/inc/inc.js"
+import { evolve } from "./evolve.ts"
+import { inc } from "../number/inc/inc.ts"
 
 test("evolve - uncurried", t => {
   t.deepEqual(

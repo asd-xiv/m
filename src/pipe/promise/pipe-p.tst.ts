@@ -1,7 +1,7 @@
 import { expect, test, describe } from "tstyche"
 
-import { pipeP } from "./pipe-p.js"
-import { read } from "../../read/read.js"
+import { pipeP } from "./pipe-p.ts"
+import { read } from "../../read/read.ts"
 
 type Todo = { id: number; title: string }
 

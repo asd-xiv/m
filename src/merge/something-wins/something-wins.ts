@@ -1,5 +1,5 @@
-import { isSomething } from "../../is/is.js"
-import type { PickStrategy } from "../types/strategy.js"
+import { isSomething } from "../../is/is.ts"
+import type { PickStrategy } from "../types/strategy.ts"
 
 /**
  * Pick `right`, or `left` when `right` is `null`, `undefined` or `NaN`. A merge

@@ -1,4 +1,4 @@
-import { type } from "../type/type.js"
+import { type } from "../type/type.ts"
 
 const _push = <E, T>(
   elements: readonly E[],

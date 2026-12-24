@@ -1,6 +1,6 @@
 import { describe, expect, test } from "tstyche"
 
-import { escape } from "./escape.js"
+import { escape } from "./escape.ts"
 
 describe("escape", () => {
   test("escape - uncurried", () => {

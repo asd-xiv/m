@@ -1,4 +1,4 @@
-import type { AnyMorphism, UnaryMorphism } from "../../../types/function.js"
+import type { AnyMorphism, UnaryMorphism } from "../../../types/function.ts"
 import type {
   PipeMorphisms1,
   PipeMorphisms2,
@@ -10,9 +10,9 @@ import type {
   PipeMorphisms8,
   PipeMorphisms9,
   PipeMorphisms10,
-} from "../../pipe/pipe.js"
+} from "../../pipe/pipe.ts"
 
-import { type } from "../../type/type.js"
+import { type } from "../../type/type.ts"
 import { _toFunction } from "#self/_utils/to-function.ts"
 
 type MaxByFn = {

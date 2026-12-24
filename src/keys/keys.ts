@@ -1,5 +1,5 @@
-import { isPlainObject } from "../is/is.js"
-import { type } from "../type/type.js"
+import { isPlainObject } from "../is/is.ts"
+import { type } from "../type/type.ts"
 
 type KeysFn = (input: readonly unknown[] | Record<string, unknown>) => string[]
 

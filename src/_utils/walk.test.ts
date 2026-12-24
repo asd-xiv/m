@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { _walk, _Walked } from "./walk.js"
-import { isPlainObject } from "../is/is.js"
+import { _walk, _Walked } from "./walk.ts"
+import { isPlainObject } from "../is/is.ts"
 
 const trimString = (value: unknown): unknown =>
   typeof value === "string" ? value.trim() : value

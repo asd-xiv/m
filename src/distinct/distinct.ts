@@ -1,4 +1,4 @@
-import { type } from "../type/type.js"
+import { type } from "../type/type.ts"
 
 /**
  * Remove duplicate values from an array. Compares with SameValueZero, as

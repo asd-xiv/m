@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { partition } from "./partition.js"
-import { isSomething } from "../is/is.js"
+import { partition } from "./partition.ts"
+import { isSomething } from "../is/is.ts"
 
 const isEven = (input: number): boolean => input % 2 === 0
 

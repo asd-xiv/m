@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { filter } from "../../filter/filter.js"
-import { isURI } from "../is-uri.js"
+import { filter } from "../../filter/filter.ts"
+import { isURI } from "../is-uri.ts"
 
 test("isURI - valid", t => {
   t.equal(

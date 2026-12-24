@@ -1,4 +1,4 @@
-import type { AnyMorphism } from "../../types/function.js"
+import type { AnyMorphism } from "../../types/function.ts"
 
 /**
  * Compose functions left to right, without a check. For a caller that checked

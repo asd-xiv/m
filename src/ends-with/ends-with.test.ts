@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { endsWith } from "./ends-with.js"
-import { filter } from "../filter/filter.js"
+import { endsWith } from "./ends-with.ts"
+import { filter } from "../filter/filter.ts"
 
 test("endsWith - valid", t => {
   t.equal(

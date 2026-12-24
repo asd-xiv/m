@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { all } from "./all.js"
+import { all } from "./all.ts"
 
 const isEven = (input: number): boolean => input % 2 === 0
 

@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { merge } from "../merge.js"
+import { merge } from "../merge.ts"
 
 test("merge - invalid", t => {
   t.throws(

@@ -21,7 +21,7 @@ when I use this?". The reader should learn:
 // partition.tst.ts
 import { describe, expect, test } from "tstyche"
 
-import { partition } from "./partition.js"
+import { partition } from "./partition.ts"
 
 const isEven = (input: number): boolean => input % 2 === 0
 

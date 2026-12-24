@@ -1,4 +1,4 @@
-import { type } from "../../type/type.js"
+import { type } from "../../type/type.ts"
 
 /**
  * Subtract one from a number.

@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { split } from "./split.js"
+import { split } from "./split.ts"
 
 test("split - uncurried", t => {
   t.deepEqual(

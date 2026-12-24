@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { sort } from "./sort.js"
+import { sort } from "./sort.ts"
 
 test("sort - uncurried", t => {
   t.deepEqual(

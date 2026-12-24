@@ -1,7 +1,7 @@
 import { describe, expect, test } from "tstyche"
 
-import { pick } from "./pick.js"
-import type { PlainObject } from "../../types/object.js"
+import { pick } from "./pick.ts"
+import type { PlainObject } from "../../types/object.ts"
 
 describe("pick", () => {
   test("pick - uncurried", () => {

@@ -1,7 +1,7 @@
-import type { PlainObject } from "../../../types/object.js"
-import type { Matcher } from "../../../types/object.matcher.js"
-import type { AnyPatcher, Patcher } from "../../../types/object.patcher.js"
-import { type } from "../../type/type.js"
+import type { Matcher } from "../../../types/object.matcher.ts"
+import type { AnyPatcher, Patcher } from "../../../types/object.patcher.ts"
+import type { PlainObject } from "../../../types/object.ts"
+import { type } from "../../type/type.ts"
 import { _buildMatch } from "#self/_utils/build-match.ts"
 import { _buildPatch } from "#self/_utils/build-patch.ts"
 

@@ -1,6 +1,6 @@
-import type { FirstItem, Sequence } from "../../types/array.js"
+import type { FirstItem, Sequence } from "../../types/array.ts"
 
-import { type } from "../type/type.js"
+import { type } from "../type/type.ts"
 
 // One generic signature, no overloads: TypeScript types a function passed as a
 // value from its one signature, eg. the `first` of

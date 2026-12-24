@@ -1,11 +1,11 @@
-import type { Primitive } from "../../types/basic.js"
+import type { Primitive } from "../../types/basic.ts"
 import type {
   AnyMorphism,
   UnaryMorphism,
   UnaryPredicate,
-} from "../../types/function.js"
+} from "../../types/function.ts"
 
-import { i } from "../i/i.js"
+import { i } from "../i/i.ts"
 import { _toFunction } from "#self/_utils/to-function.ts"
 
 // A type guard as the predicate, eg. `isString`, narrows the input of thenFn to

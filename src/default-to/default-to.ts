@@ -1,4 +1,4 @@
-import { isNothing } from "../is/is.js"
+import { isNothing } from "../is/is.ts"
 
 type DefaultToFn = {
   <T>(defaultValue: T, input: T | null | undefined): T

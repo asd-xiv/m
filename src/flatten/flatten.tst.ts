@@ -1,10 +1,10 @@
 import { expect, test, describe } from "tstyche"
 
-import { flatten } from "./flatten.js"
-import type { PlainObject } from "../../types/object.js"
-import { map } from "../map/map.js"
-import { pipe } from "../pipe/pipe.js"
-import { read } from "../read/read.js"
+import { flatten } from "./flatten.ts"
+import type { PlainObject } from "../../types/object.ts"
+import { map } from "../map/map.ts"
+import { pipe } from "../pipe/pipe.ts"
+import { read } from "../read/read.ts"
 
 describe("flatten", () => {
   test("flatten - uncurried", () => {

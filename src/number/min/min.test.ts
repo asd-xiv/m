@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { min } from "./min.js"
+import { min } from "./min.ts"
 
 test("min - uncurried", t => {
   t.equal(

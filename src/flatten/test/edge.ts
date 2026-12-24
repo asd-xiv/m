@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { flatten } from "../flatten.js"
+import { flatten } from "../flatten.ts"
 
 // An object nested `depth` levels deep: { a: { a: … { a: 1 } } }
 const nest = (depth: number): Record<string, unknown> => {

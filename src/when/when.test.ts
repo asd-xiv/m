@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { when } from "./when.js"
+import { when } from "./when.ts"
 
 const isOdd = (input: number) => input % 2 !== 0
 const inc = (input: number) => input + 1

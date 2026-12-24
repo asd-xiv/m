@@ -1,7 +1,7 @@
 import { expect, test, describe } from "tstyche"
 
-import { values } from "./values.js"
-import { map } from "../map/map.js"
+import { values } from "./values.ts"
+import { map } from "../map/map.ts"
 
 describe("values", () => {
   test("values - uncurried", () => {

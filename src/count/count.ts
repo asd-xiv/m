@@ -1,4 +1,4 @@
-import { type } from "../type/type.js"
+import { type } from "../type/type.ts"
 
 // One signature, so a bare `count` types both kinds, eg. `map(count, inputs)`
 type CountFn = (input: readonly unknown[] | string) => number

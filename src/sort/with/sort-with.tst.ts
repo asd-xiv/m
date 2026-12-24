@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { sortWith } from "./sort-with.js"
+import { sortWith } from "./sort-with.ts"
 
 type Item = {
   id: number

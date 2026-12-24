@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { defaultTo } from "./default-to.js"
+import { defaultTo } from "./default-to.ts"
 
 test("defaultTo - uncurried", t => {
   t.equal(

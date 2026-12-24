@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { uniteBy } from "./unite-by.js"
+import { uniteBy } from "./unite-by.ts"
 
 type User = { id: number; name: string }
 

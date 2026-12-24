@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { toJsonNode } from "../to-json-node.js"
+import { toJsonNode } from "../to-json-node.ts"
 
 test("toJsonNode - valid", t => {
   t.deepEqual(

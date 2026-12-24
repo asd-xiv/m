@@ -11,7 +11,7 @@ import {
   isBoolean,
   isArray,
   isFunction,
-} from "./is.js"
+} from "./is.ts"
 
 describe("isSomething", () => {
   test("isSomething - uncurried", () => {

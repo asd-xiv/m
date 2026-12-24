@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { throttle } from "../throttle.js"
+import { throttle } from "../throttle.ts"
 
 test("throttle - invalid", t => {
   t.throws(

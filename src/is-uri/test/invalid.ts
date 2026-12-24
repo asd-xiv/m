@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { isURI } from "../is-uri.js"
+import { isURI } from "../is-uri.ts"
 
 test("isURI - invalid", t => {
   t.throws(

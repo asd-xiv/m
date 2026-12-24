@@ -1,5 +1,5 @@
-import type { PredicatePipe, UnaryPredicate } from "./function.js"
-import type { PlainObject } from "./object.js"
+import type { PredicatePipe, UnaryPredicate } from "./function.ts"
+import type { PlainObject } from "./object.ts"
 
 /**
  * A match condition applied to a single object key. Either:

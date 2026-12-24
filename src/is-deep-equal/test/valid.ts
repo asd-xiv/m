@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { isDeepEqual } from "../is-deep-equal.js"
+import { isDeepEqual } from "../is-deep-equal.ts"
 
 // A stand-in for a React element: `$$typeof` marks it, `_owner` is circular
 const createElement = (

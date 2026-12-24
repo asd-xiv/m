@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { findIndex } from "./find-index.js"
-import { isSomething } from "../../is/is.js"
+import { findIndex } from "./find-index.ts"
+import { isSomething } from "../../is/is.ts"
 
 const isEven = (input: number): boolean => input % 2 === 0
 

@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { fuzzyMatch } from "../fuzzy-match.js"
-import type { FuzzyMatch } from "../fuzzy-match.js"
+import { fuzzyMatch } from "../fuzzy-match.ts"
+import type { FuzzyMatch } from "../fuzzy-match.ts"
 
 /** The page names of the docs sandbox, in its order */
 const SANDBOX_PAGES = [

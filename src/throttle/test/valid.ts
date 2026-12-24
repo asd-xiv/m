@@ -1,7 +1,7 @@
 import { mock } from "node:test"
 import test from "tape"
 
-import { throttle } from "../throttle.js"
+import { throttle } from "../throttle.ts"
 
 test("throttle - valid", t => {
   mock.timers.enable({ apis: ["setTimeout", "Date"] })

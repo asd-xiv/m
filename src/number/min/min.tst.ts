@@ -1,6 +1,6 @@
 import { describe, expect, test } from "tstyche"
 
-import { min } from "./min.js"
+import { min } from "./min.ts"
 
 describe("min", () => {
   test("min - uncurried", () => {

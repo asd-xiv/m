@@ -1,10 +1,10 @@
 import { describe, expect, test } from "tstyche"
 
-import { splitInGroupsWhen } from "./split-in-groups-when.js"
-import { filter } from "../filter/filter.js"
-import { isEqual } from "../is-equal/is-equal.js"
-import { pipe } from "../pipe/pipe.js"
-import { read } from "../read/read.js"
+import { splitInGroupsWhen } from "./split-in-groups-when.ts"
+import { filter } from "../filter/filter.ts"
+import { isEqual } from "../is-equal/is-equal.ts"
+import { pipe } from "../pipe/pipe.ts"
+import { read } from "../read/read.ts"
 
 const isOdd = (input: number): boolean => input % 2 !== 0
 

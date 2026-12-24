@@ -1,5 +1,5 @@
-import { isPlainObject } from "../is/is.js"
-import { type } from "../type/type.js"
+import { isPlainObject } from "../is/is.ts"
+import { type } from "../type/type.ts"
 
 // One signature, so a bare `values` types both kinds, eg. `map(values, inputs)`
 type ValuesFn = <I extends readonly unknown[] | Record<string, unknown>>(

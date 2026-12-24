@@ -1,9 +1,9 @@
 import test from "tape"
 
-import { drop } from "./drop.js"
-import { join } from "../join/join.js"
-import { map } from "../map/map.js"
-import { pipe } from "../pipe/pipe.js"
+import { drop } from "./drop.ts"
+import { join } from "../join/join.ts"
+import { map } from "../map/map.ts"
+import { pipe } from "../pipe/pipe.ts"
 
 test("drop - uncurried", t => {
   t.deepEqual(

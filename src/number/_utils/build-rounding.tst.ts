@@ -1,9 +1,9 @@
 import { describe, expect, test } from "tstyche"
 
-import { _buildRounding } from "./build-rounding.js"
-import { map } from "../../map/map.js"
-import { pipe } from "../../pipe/pipe.js"
-import { read } from "../../read/read.js"
+import { _buildRounding } from "./build-rounding.ts"
+import { map } from "../../map/map.ts"
+import { pipe } from "../../pipe/pipe.ts"
+import { read } from "../../read/read.ts"
 
 const round = _buildRounding({ name: "round", mode: Math.round })
 

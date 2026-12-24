@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-confusing-void-expression, @typescript-eslint/no-invalid-void-type */
 import { expect, test, describe } from "tstyche"
 
-import { forEach } from "./for-each.js"
+import { forEach } from "./for-each.ts"
 
 describe("forEach", () => {
   test("forEach - uncurried", () => {

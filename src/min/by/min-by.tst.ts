@@ -1,6 +1,6 @@
 import { describe, expect, test } from "tstyche"
 
-import { minBy } from "./min-by.js"
+import { minBy } from "./min-by.ts"
 
 type User = { id: number; age: number }
 

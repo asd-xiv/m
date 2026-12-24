@@ -1,4 +1,4 @@
-import { type } from "../type/type.js"
+import { type } from "../type/type.ts"
 import { _parseTimerOptions } from "#self/_utils/parse-timer-options.ts"
 
 type DebounceOptions = {

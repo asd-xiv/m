@@ -1,6 +1,6 @@
-import type { Cut, Sequence } from "../../../types/array.js"
+import type { Cut, Sequence } from "../../../types/array.ts"
 
-import { type } from "../../type/type.js"
+import { type } from "../../type/type.ts"
 
 type TakeLastFn = {
   // Uncurried: take `count` items from the end

@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { findWith } from "./find-with.js"
-import { isSomething } from "../../is/is.js"
+import { findWith } from "./find-with.ts"
+import { isSomething } from "../../is/is.ts"
 
 const COMMENTS = [
   { id: 1, body: "" },

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "tstyche"
 
-import { max } from "./max.js"
+import { max } from "./max.ts"
 
 describe("max", () => {
   test("max - uncurried", () => {

@@ -1,11 +1,11 @@
-import type { PlainObject } from "../../../../types/object.js"
 import type {
   MatcherFor,
   MatcherInput,
-} from "../../../../types/object.matcher.js"
+} from "../../../../types/object.matcher.ts"
+import type { PlainObject } from "../../../../types/object.ts"
 
-import { type } from "../../../type/type.js"
-import { findIndex } from "../find-index.js"
+import { type } from "../../../type/type.ts"
+import { findIndex } from "../find-index.ts"
 import { _buildMatch } from "#self/_utils/build-match.ts"
 
 // What a call returns: the result for the input, or a step without it. A step

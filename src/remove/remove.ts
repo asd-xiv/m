@@ -1,5 +1,5 @@
-import { isEqual } from "../is-equal/is-equal.js"
-import { type } from "../type/type.js"
+import { isEqual } from "../is-equal/is-equal.ts"
+import { type } from "../type/type.ts"
 
 type RemoveFn = {
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters -- V constrains value to be subtype of T for mixed-type arrays

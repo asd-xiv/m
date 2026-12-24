@@ -1,6 +1,6 @@
 import { describe, expect, test } from "tstyche"
 
-import { split } from "./split.js"
+import { split } from "./split.ts"
 
 describe("split", () => {
   test("split - uncurried", () => {

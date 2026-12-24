@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { keys } from "./keys.js"
+import { keys } from "./keys.ts"
 
 test("keys - uncurried", t => {
   t.deepEqual(

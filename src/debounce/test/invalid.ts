@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { debounce } from "../debounce.js"
+import { debounce } from "../debounce.ts"
 
 test("debounce - invalid", t => {
   t.throws(

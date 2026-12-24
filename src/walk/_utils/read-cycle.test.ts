@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { _readCycle } from "./read-cycle.js"
+import { _readCycle } from "./read-cycle.ts"
 
 test("_readCycle - valid", t => {
   t.equal(

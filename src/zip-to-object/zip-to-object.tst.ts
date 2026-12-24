@@ -2,7 +2,7 @@
 
 import { describe, expect, test } from "tstyche"
 
-import { zipToObject, zipToObj } from "./zip-to-object.js"
+import { zipToObject, zipToObj } from "./zip-to-object.ts"
 
 describe("zipToObject", () => {
   test("zipToObject - uncurried", () => {

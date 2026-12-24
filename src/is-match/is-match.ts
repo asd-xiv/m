@@ -1,7 +1,7 @@
-import type { AnyMorphism } from "../../types/function.js"
-import type { PlainObject } from "../../types/object.js"
-import type { KeyMatcher, Matcher } from "../../types/object.matcher.js"
-import type { Simplify } from "../../types/simplify.js"
+import type { AnyMorphism } from "../../types/function.ts"
+import type { KeyMatcher, Matcher } from "../../types/object.matcher.ts"
+import type { PlainObject } from "../../types/object.ts"
+import type { Simplify } from "../../types/simplify.ts"
 
 import { _buildMatch } from "#self/_utils/build-match.ts"
 

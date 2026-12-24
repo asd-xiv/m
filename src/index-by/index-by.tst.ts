@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { indexBy } from "./index-by.js"
+import { indexBy } from "./index-by.ts"
 
 type Item = { id: number; name: string }
 

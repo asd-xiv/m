@@ -1,7 +1,7 @@
-import { isPlainObject } from "../../is/is.js"
-import { type } from "../../type/type.js"
-import { _readCycle } from "../_utils/read-cycle.js"
-import type { WalkCycle, WalkPath } from "../walk.js"
+import { isPlainObject } from "../../is/is.ts"
+import { type } from "../../type/type.ts"
+import { _readCycle } from "../_utils/read-cycle.ts"
+import type { WalkCycle, WalkPath } from "../walk.ts"
 import { _walk } from "#self/_utils/walk.ts"
 
 /**

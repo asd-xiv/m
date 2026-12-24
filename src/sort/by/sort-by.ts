@@ -1,4 +1,4 @@
-import { type } from "../../type/type.js"
+import { type } from "../../type/type.ts"
 
 type CompareFn<T> = (a: T, b: T) => number
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "tstyche"
 
-import { debounce } from "./debounce.js"
+import { debounce } from "./debounce.ts"
 
 describe("debounce", () => {
   test("debounce - uncurried", () => {

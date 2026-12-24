@@ -1,6 +1,6 @@
 import { describe, expect, test } from "tstyche"
 
-import { mapIndexed } from "./map-indexed.js"
+import { mapIndexed } from "./map-indexed.ts"
 
 describe("mapIndexed", () => {
   test("mapIndexed - uncurried", () => {

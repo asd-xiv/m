@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { _formatPath } from "./format-path.js"
+import { _formatPath } from "./format-path.ts"
 
 test("_formatPath - valid", t => {
   t.equal(

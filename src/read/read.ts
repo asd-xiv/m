@@ -1,7 +1,7 @@
-import type { DeepValue } from "../../types/object.js"
+import type { DeepValue } from "../../types/object.ts"
 
-import { isSomething } from "../is/is.js"
-import { type } from "../type/type.js"
+import { isSomething } from "../is/is.ts"
+import { type } from "../type/type.ts"
 
 type ReadFn = {
   // Deep path, uncurried

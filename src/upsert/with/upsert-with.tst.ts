@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { upsertWith } from "./upsert-with.js"
+import { upsertWith } from "./upsert-with.ts"
 
 describe("upsertWith", () => {
   test("upsertWith - uncurried", () => {

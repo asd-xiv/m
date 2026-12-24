@@ -1,10 +1,10 @@
 import { expect, test, describe } from "tstyche"
 
-import { splitInGroupsOf } from "./split-in-groups-of.js"
-import { join } from "../join/join.js"
-import { map } from "../map/map.js"
-import { pipe } from "../pipe/pipe.js"
-import { trim } from "../trim/trim.js"
+import { splitInGroupsOf } from "./split-in-groups-of.ts"
+import { join } from "../join/join.ts"
+import { map } from "../map/map.ts"
+import { pipe } from "../pipe/pipe.ts"
+import { trim } from "../trim/trim.ts"
 
 describe("splitInGroupsOf", () => {
   test("splitInGroupsOf - uncurried", () => {

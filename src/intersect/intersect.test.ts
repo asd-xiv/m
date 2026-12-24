@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { intersect } from "./intersect.js"
+import { intersect } from "./intersect.ts"
 
 test("intersect - uncurried", t => {
   t.deepEqual(

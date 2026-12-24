@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { countWith } from "./count-with.js"
-import { isSomething } from "../../is/is.js"
+import { countWith } from "./count-with.ts"
+import { isSomething } from "../../is/is.ts"
 
 const SCORES = [
   { name: "Bob", score: 1, subject: "CS" },

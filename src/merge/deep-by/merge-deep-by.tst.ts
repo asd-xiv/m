@@ -1,12 +1,12 @@
 import { describe, expect, test } from "tstyche"
 
-import { mergeDeepBy } from "./merge-deep-by.js"
-import type { MergeDeepByFields, MergeDeepByPatch } from "./merge-deep-by.js"
-import type { PlainObject } from "../../../types/object.js"
-import { defaultTo } from "../../default-to/default-to.js"
-import { definedWins } from "../defined-wins/defined-wins.js"
-import { rightWins } from "../right-wins/right-wins.js"
-import type { PickStrategy } from "../types/strategy.js"
+import { mergeDeepBy } from "./merge-deep-by.ts"
+import type { MergeDeepByFields, MergeDeepByPatch } from "./merge-deep-by.ts"
+import type { PlainObject } from "../../../types/object.ts"
+import { defaultTo } from "../../default-to/default-to.ts"
+import { definedWins } from "../defined-wins/defined-wins.ts"
+import { rightWins } from "../right-wins/right-wins.ts"
+import type { PickStrategy } from "../types/strategy.ts"
 
 type Camera = { x: number; y: number; zoom: number }
 type Layer = { id: string; color?: string }

@@ -3,7 +3,7 @@ import { isDeepStrictEqual } from "node:util"
 import isEqualLodash from "lodash/isEqual.js"
 import underscore from "underscore"
 
-import { isDeepEqual } from "../is-deep-equal.js"
+import { isDeepEqual } from "../is-deep-equal.ts"
 
 type Compare = (left: unknown, right: unknown) => boolean
 

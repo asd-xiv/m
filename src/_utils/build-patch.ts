@@ -1,10 +1,10 @@
-import { _setOwn } from "./set-own.js"
-import { _toFunction } from "./to-function.js"
-import type { AnyMorphism } from "../../types/function.js"
-import type { PlainObject } from "../../types/object.js"
+import { _setOwn } from "./set-own.ts"
+import { _toFunction } from "./to-function.ts"
+import type { AnyMorphism } from "../../types/function.ts"
+import type { PlainObject } from "../../types/object.ts"
 
-import { isPlainObject } from "../is/is.js"
-import { type } from "../type/type.js"
+import { isPlainObject } from "../is/is.ts"
+import { type } from "../type/type.ts"
 
 type BuildPatchOptions = {
   /** The public function to name in the error, eg. `evolveMany` */

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "tstyche"
 
-import { push } from "./push.js"
+import { push } from "./push.ts"
 
 describe("push", () => {
   test("push - curried", () => {

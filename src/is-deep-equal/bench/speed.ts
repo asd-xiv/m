@@ -1,6 +1,6 @@
 import { Bench } from "tinybench"
 
-import { CANDIDATES } from "./_candidates.js"
+import { CANDIDATES } from "./_candidates.ts"
 
 // A payload as an API returns it: 100 users with nested fields
 const USERS = Array.from({ length: 100 }, (_, index) => ({

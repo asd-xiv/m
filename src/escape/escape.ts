@@ -1,4 +1,4 @@
-import { type } from "../type/type.js"
+import { type } from "../type/type.ts"
 
 type EscapeFn = {
   (match: string | RegExp, input: string): string

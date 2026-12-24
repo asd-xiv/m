@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { countBy } from "./count-by.js"
+import { countBy } from "./count-by.ts"
 
 const isEven = (input: number): boolean => input % 2 === 0
 

@@ -1,7 +1,7 @@
 import { expect, test, describe } from "tstyche"
 
-import { count, length, size } from "./count.js"
-import { map } from "../map/map.js"
+import { count, length, size } from "./count.ts"
+import { map } from "../map/map.ts"
 
 describe("count", () => {
   test("count - uncurried", () => {

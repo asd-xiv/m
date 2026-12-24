@@ -1,8 +1,8 @@
 import test from "tape"
 
-import { definedWins } from "../../defined-wins/defined-wins.js"
-import { rightWins } from "../../right-wins/right-wins.js"
-import { mergeDeepBy } from "../merge-deep-by.js"
+import { definedWins } from "../../defined-wins/defined-wins.ts"
+import { rightWins } from "../../right-wins/right-wins.ts"
+import { mergeDeepBy } from "../merge-deep-by.ts"
 
 type Layer = { id: string; color?: string }
 

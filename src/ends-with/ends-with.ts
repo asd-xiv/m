@@ -1,6 +1,6 @@
-import type { SameKind } from "../../types/array.js"
-import { isEqual } from "../is-equal/is-equal.js"
-import { type } from "../type/type.js"
+import type { SameKind } from "../../types/array.ts"
+import { isEqual } from "../is-equal/is-equal.ts"
+import { type } from "../type/type.ts"
 
 type EndsWithFn = {
   // The item type comes from the input, so the suffix `[]` takes any array

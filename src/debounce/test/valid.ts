@@ -1,7 +1,7 @@
 import { mock } from "node:test"
 import test from "tape"
 
-import { debounce } from "../debounce.js"
+import { debounce } from "../debounce.ts"
 
 test("debounce - valid", t => {
   mock.timers.enable({ apis: ["setTimeout", "Date"] })

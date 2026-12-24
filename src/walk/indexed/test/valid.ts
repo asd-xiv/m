@@ -1,10 +1,10 @@
 import test from "tape"
 
-import { isArray, isPlainObject } from "../../../is/is.js"
-import { pipe } from "../../../pipe/pipe.js"
-import { read } from "../../../read/read.js"
-import type { WalkPath } from "../../walk.js"
-import { walkIndexed } from "../walk-indexed.js"
+import { isArray, isPlainObject } from "../../../is/is.ts"
+import { pipe } from "../../../pipe/pipe.ts"
+import { read } from "../../../read/read.ts"
+import type { WalkPath } from "../../walk.ts"
+import { walkIndexed } from "../walk-indexed.ts"
 
 const hidePassword = (value: unknown, path: WalkPath): unknown =>
   path.at(-1) === "password" ? "[Hidden]" : value

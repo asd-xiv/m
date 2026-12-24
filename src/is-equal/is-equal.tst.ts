@@ -1,8 +1,8 @@
 import { expect, test, describe } from "tstyche"
 
-import { isEqual } from "./is-equal.js"
-import { filterWith } from "../filter/with/filter-with.js"
-import { not } from "../not/not.js"
+import { isEqual } from "./is-equal.ts"
+import { filterWith } from "../filter/with/filter-with.ts"
+import { not } from "../not/not.ts"
 
 describe("isEqual", () => {
   test("isEqual - uncurried", () => {

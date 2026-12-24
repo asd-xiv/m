@@ -1,9 +1,9 @@
 import test from "tape"
 
-import { removeWith } from "./remove-with.js"
-import { isSomething } from "../../is/is.js"
-import { isEqual } from "../../is-equal/is-equal.js"
-import { not } from "../../not/not.js"
+import { removeWith } from "./remove-with.ts"
+import { isSomething } from "../../is/is.ts"
+import { isEqual } from "../../is-equal/is-equal.ts"
+import { not } from "../../not/not.ts"
 
 test("removeWith - uncurried", t => {
   t.deepEqual(

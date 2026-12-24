@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { _getChars, _trim } from "./trim.js"
+import { _getChars, _trim } from "./trim.ts"
 
 test("_trim - valid", t => {
   t.deepEqual(

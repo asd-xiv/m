@@ -2,9 +2,9 @@ import type {
   AnyMorphism,
   UnaryMorphism,
   UnaryPredicate,
-} from "../../types/function.js"
+} from "../../types/function.ts"
 
-import { type } from "../type/type.js"
+import { type } from "../type/type.ts"
 import { _pipe } from "#self/_utils/pipe.ts"
 
 // -- Reusable pipe tuple types ------------------------------------------------

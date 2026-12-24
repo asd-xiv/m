@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { mapMatrix } from "./map-matrix.js"
+import { mapMatrix } from "./map-matrix.ts"
 
 const double = (input: number): number => input * 2
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "tstyche"
 
-import type { MaybePromise } from "./function.js"
+import type { MaybePromise } from "./function.ts"
 
 describe("MaybePromise", () => {
   test("MaybePromise - valid input", () => {

@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { isDeepEqual } from "../is-deep-equal.js"
+import { isDeepEqual } from "../is-deep-equal.ts"
 
 test("isDeepEqual - invalid", t => {
   t.equal(

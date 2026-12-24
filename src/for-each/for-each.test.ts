@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { forEach } from "./for-each.js"
-import { inc } from "../number/inc/inc.js"
+import { forEach } from "./for-each.ts"
+import { inc } from "../number/inc/inc.ts"
 
 test("forEach - uncurried", t => {
   {

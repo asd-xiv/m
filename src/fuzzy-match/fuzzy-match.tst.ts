@@ -1,7 +1,7 @@
 import { describe, expect, test } from "tstyche"
 
-import { fuzzyMatch } from "./fuzzy-match.js"
-import type { FuzzyMatch } from "./fuzzy-match.js"
+import { fuzzyMatch } from "./fuzzy-match.ts"
+import type { FuzzyMatch } from "./fuzzy-match.ts"
 
 describe("fuzzyMatch", () => {
   test("fuzzyMatch - uncurried", () => {

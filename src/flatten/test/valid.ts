@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { flatten } from "../flatten.js"
+import { flatten } from "../flatten.ts"
 
 test("flatten - valid", t => {
   t.deepEqual(

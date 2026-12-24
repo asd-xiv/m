@@ -1,7 +1,7 @@
-import { _toFunction } from "./to-function.js"
-import { isPlainObject } from "../is/is.js"
-import { isEqual } from "../is-equal/is-equal.js"
-import { type } from "../type/type.js"
+import { _toFunction } from "./to-function.ts"
+import { isPlainObject } from "../is/is.ts"
+import { isEqual } from "../is-equal/is-equal.ts"
+import { type } from "../type/type.ts"
 
 type BuildMatchOptions = {
   /** The public function to name in the error, eg. `filterWith` */

@@ -1,9 +1,9 @@
 import { expect, test, describe } from "tstyche"
 
-import { when } from "./when.js"
-import { isNothing, isString } from "../is/is.js"
-import { map } from "../map/map.js"
-import { trim } from "../trim/trim.js"
+import { when } from "./when.ts"
+import { isNothing, isString } from "../is/is.ts"
+import { map } from "../map/map.ts"
+import { trim } from "../trim/trim.ts"
 
 const isOdd = (input: number): boolean => input % 2 !== 0
 const inc = (input: number): number => input + 1

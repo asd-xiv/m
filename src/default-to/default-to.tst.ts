@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { defaultTo } from "./default-to.js"
+import { defaultTo } from "./default-to.ts"
 
 describe("defaultTo", () => {
   test("defaultTo - uncurried", () => {

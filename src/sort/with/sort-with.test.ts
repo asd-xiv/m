@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { sortWith } from "./sort-with.js"
+import { sortWith } from "./sort-with.ts"
 
 test("sortWith - uncurried", t => {
   t.deepEqual(

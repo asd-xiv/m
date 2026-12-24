@@ -1,7 +1,7 @@
 import { createContext, runInContext } from "node:vm"
 import test from "tape"
 
-import { isDeepEqual } from "../is-deep-equal.js"
+import { isDeepEqual } from "../is-deep-equal.ts"
 
 // An object nested `depth` levels deep: { a: { a: … { a: 1 } } }
 const nest = (depth: number): Record<string, unknown> => {

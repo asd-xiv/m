@@ -1,6 +1,6 @@
 import { describe, expect, test } from "tstyche"
 
-import { isDeepEqual } from "./is-deep-equal.js"
+import { isDeepEqual } from "./is-deep-equal.ts"
 
 describe("isDeepEqual", () => {
   test("isDeepEqual - uncurried", () => {

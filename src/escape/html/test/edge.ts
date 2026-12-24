@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { escapeHTML } from "../escape-html.js"
+import { escapeHTML } from "../escape-html.ts"
 
 // escapeHTML escapes HTML only, for text in element content. Spaces, code and
 // URLs are not HTML, so they come back unchanged

@@ -1,4 +1,4 @@
-import type { PlainObject } from "../../../types/object.js"
+import type { PlainObject } from "../../../types/object.ts"
 
 import { _toFunction } from "#self/_utils/to-function.ts"
 

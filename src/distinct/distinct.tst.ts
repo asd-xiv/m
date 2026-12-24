@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { distinct } from "./distinct.js"
+import { distinct } from "./distinct.ts"
 
 describe("distinct", () => {
   test("distinct - uncurried", () => {

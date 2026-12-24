@@ -1,12 +1,12 @@
 import test from "tape"
 
-import { formatDuration } from "./format-duration.js"
-import { map } from "../../map/map.js"
-import { pipe } from "../../pipe/pipe.js"
-import { read } from "../../read/read.js"
-import { ceil } from "../ceil/ceil.js"
-import { round } from "../round/round.js"
-import { trunc } from "../trunc/trunc.js"
+import { formatDuration } from "./format-duration.ts"
+import { map } from "../../map/map.ts"
+import { pipe } from "../../pipe/pipe.ts"
+import { read } from "../../read/read.ts"
+import { ceil } from "../ceil/ceil.ts"
+import { round } from "../round/round.ts"
+import { trunc } from "../trunc/trunc.ts"
 
 test("formatDuration - valid", t => {
   t.equal(

@@ -1,9 +1,9 @@
 import { expect, test, describe } from "tstyche"
 
-import { updateWith } from "./update-with.js"
-import { isSomething } from "../../is/is.js"
-import { isEmpty } from "../../is-empty/is-empty.js"
-import { not } from "../../not/not.js"
+import { updateWith } from "./update-with.ts"
+import { isSomething } from "../../is/is.ts"
+import { isEmpty } from "../../is-empty/is-empty.ts"
+import { not } from "../../not/not.ts"
 
 describe("updateWith", () => {
   test("updateWith - uncurried", () => {

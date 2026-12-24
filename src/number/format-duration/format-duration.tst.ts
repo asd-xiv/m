@@ -1,12 +1,12 @@
 import { describe, expect, test } from "tstyche"
 
-import { formatDuration } from "./format-duration.js"
-import type { Rounding } from "./format-duration.js"
-import { map } from "../../map/map.js"
-import { pipe } from "../../pipe/pipe.js"
-import { read } from "../../read/read.js"
-import type { RoundFn } from "../_utils/build-rounding.js"
-import { trunc } from "../trunc/trunc.js"
+import { formatDuration } from "./format-duration.ts"
+import type { Rounding } from "./format-duration.ts"
+import { map } from "../../map/map.ts"
+import { pipe } from "../../pipe/pipe.ts"
+import { read } from "../../read/read.ts"
+import type { RoundFn } from "../_utils/build-rounding.ts"
+import { trunc } from "../trunc/trunc.ts"
 
 describe("formatDuration", () => {
   test("formatDuration - uncurried", () => {

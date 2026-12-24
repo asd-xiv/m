@@ -4,7 +4,7 @@ import { runInNewContext } from "node:vm"
 
 import test from "tape"
 
-import { debounce } from "../debounce.js"
+import { debounce } from "../debounce.ts"
 
 // The test runner starts Node without --expose-gc, so the flag is set here
 setFlagsFromString("--expose-gc")

@@ -1,9 +1,9 @@
 import { expect, test, describe } from "tstyche"
 
-import { sort } from "./sort.js"
-import { map } from "../map/map.js"
-import { pipe } from "../pipe/pipe.js"
-import { read } from "../read/read.js"
+import { sort } from "./sort.ts"
+import { map } from "../map/map.ts"
+import { pipe } from "../pipe/pipe.ts"
+import { read } from "../read/read.ts"
 
 describe("sort", () => {
   test("sort - uncurried", () => {

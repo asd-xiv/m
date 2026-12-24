@@ -1,8 +1,8 @@
-import type { ToArray } from "../../types/array.js"
-import type { DeepWrite, PlainObject } from "../../types/object.js"
+import type { ToArray } from "../../types/array.ts"
+import type { DeepWrite, PlainObject } from "../../types/object.ts"
 
-import { isPlainObject } from "../is/is.js"
-import { type } from "../type/type.js"
+import { isPlainObject } from "../is/is.ts"
+import { type } from "../type/type.ts"
 import { _setOwn } from "#self/_utils/set-own.ts"
 
 type WritePath = readonly [string | number, ...(string | number)[]]

@@ -1,10 +1,10 @@
 import { expect, test, describe } from "tstyche"
 
-import { mergeBy } from "./merge-by.js"
-import type { PlainObject } from "../../../types/object.js"
-import { defaultTo } from "../../default-to/default-to.js"
-import { isSomething } from "../../is/is.js"
-import { definedWins } from "../defined-wins/defined-wins.js"
+import { mergeBy } from "./merge-by.ts"
+import type { PlainObject } from "../../../types/object.ts"
+import { defaultTo } from "../../default-to/default-to.ts"
+import { isSomething } from "../../is/is.ts"
+import { definedWins } from "../defined-wins/defined-wins.ts"
 
 // Typed `(left: unknown, right: unknown) => unknown`, not as a PickStrategy
 const untypedWins = (left: unknown, right: unknown) =>

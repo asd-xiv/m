@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { intersectBy } from "./intersect-by.js"
+import { intersectBy } from "./intersect-by.ts"
 
 type User = { id: number; name: string }
 

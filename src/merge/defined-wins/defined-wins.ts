@@ -1,4 +1,4 @@
-import type { PickStrategy } from "../types/strategy.js"
+import type { PickStrategy } from "../types/strategy.ts"
 
 /**
  * Pick `right`, or `left` when `right` is `undefined`. A merge strategy for

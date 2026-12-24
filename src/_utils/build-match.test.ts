@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { _buildMatch } from "./build-match.js"
+import { _buildMatch } from "./build-match.ts"
 
 const options = { fnName: "filterWith", inputName: "input[*]" }
 const isAdult = (age: number): boolean => age >= 18

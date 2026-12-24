@@ -1,6 +1,6 @@
 import { Bench } from "tinybench"
 
-import { fuzzyMatch } from "../fuzzy-match.js"
+import { fuzzyMatch } from "../fuzzy-match.ts"
 
 // A list of file names, as a picker searches it
 const FILES = Array.from(

@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { pipe } from "./pipe.js"
+import { pipe } from "./pipe.ts"
 
 const inc = (input: number): number => input + 1
 const double = (input: number): number => input * 2

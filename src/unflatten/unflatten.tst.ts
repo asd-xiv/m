@@ -1,8 +1,8 @@
 import { expect, test, describe } from "tstyche"
 
-import { unflatten } from "./unflatten.js"
-import type { PlainObject } from "../../types/object.js"
-import { map } from "../map/map.js"
+import { unflatten } from "./unflatten.ts"
+import type { PlainObject } from "../../types/object.ts"
+import { map } from "../map/map.ts"
 
 describe("unflatten", () => {
   test("unflatten - uncurried", () => {

@@ -1,4 +1,4 @@
-import type { PlainObject } from "../../types/object.js"
+import type { PlainObject } from "../../types/object.ts"
 
 /**
  * Set an own key on an object that the caller is building.

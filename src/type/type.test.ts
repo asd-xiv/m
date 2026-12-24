@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { type } from "./type.js"
+import { type } from "./type.ts"
 
 test("type - uncurried", t => {
   t.equal(type(null), "Null", "given [null] should [return Null]")

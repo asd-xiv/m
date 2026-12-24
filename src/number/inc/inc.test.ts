@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { inc } from "./inc.js"
+import { inc } from "./inc.ts"
 
 test("inc - uncurried", t => {
   t.equal(inc(0), 1, "given [0] should [return 1]")

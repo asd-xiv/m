@@ -1,7 +1,7 @@
 import test from "tape"
 
 // eslint-disable-next-line unicorn/prevent-abbreviations -- testing the zipToObj alias
-import { zipToObject, zipToObj } from "./zip-to-object.js"
+import { zipToObject, zipToObj } from "./zip-to-object.ts"
 
 test("zipToObject - uncurried", t => {
   t.deepEqual(

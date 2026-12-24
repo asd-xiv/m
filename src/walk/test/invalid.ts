@@ -1,9 +1,9 @@
 import test from "tape"
 
-import { isString } from "../../is/is.js"
-import { trim } from "../../trim/trim.js"
-import { when } from "../../when/when.js"
-import { walk } from "../walk.js"
+import { isString } from "../../is/is.ts"
+import { trim } from "../../trim/trim.ts"
+import { when } from "../../when/when.ts"
+import { walk } from "../walk.ts"
 
 const trimStrings = when(isString, trim)
 

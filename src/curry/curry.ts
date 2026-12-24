@@ -1,6 +1,6 @@
 /* eslint-disable unicorn/prevent-abbreviations */
 
-import { type } from "../type/type.js"
+import { type } from "../type/type.ts"
 
 type CurryFn = {
   // 0-ary: nothing to curry, return as-is

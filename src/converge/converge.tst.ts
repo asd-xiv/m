@@ -1,9 +1,9 @@
 import { expect, test, describe } from "tstyche"
 
-import { converge } from "./converge.js"
-import { count } from "../count/count.js"
-import { inc } from "../number/inc/inc.js"
-import { sum } from "../number/sum/sum.js"
+import { converge } from "./converge.ts"
+import { count } from "../count/count.ts"
+import { inc } from "../number/inc/inc.ts"
+import { sum } from "../number/sum/sum.ts"
 
 const add = (a: number, b: number): number => a + b
 const double = (x: number): number => x * 2

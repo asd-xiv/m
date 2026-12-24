@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { mapMatrix } from "./map-matrix.js"
+import { mapMatrix } from "./map-matrix.ts"
 
 const square = (x: number): number => x * x
 

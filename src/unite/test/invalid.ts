@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { unite } from "../unite.js"
+import { unite } from "../unite.ts"
 
 test("unite - invalid", t => {
   t.throws(

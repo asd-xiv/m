@@ -1,9 +1,9 @@
 import { describe, expect, test } from "tstyche"
 
-import { isEmpty } from "./is-empty.js"
-import { filter } from "../filter/filter.js"
-import { filterWith } from "../filter/with/filter-with.js"
-import { not } from "../not/not.js"
+import { isEmpty } from "./is-empty.ts"
+import { filter } from "../filter/filter.ts"
+import { filterWith } from "../filter/with/filter-with.ts"
+import { not } from "../not/not.ts"
 
 describe("isEmpty", () => {
   test("isEmpty - valid input", () => {

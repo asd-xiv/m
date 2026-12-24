@@ -1,7 +1,7 @@
 import { describe, expect, test } from "tstyche"
 
-import { walked } from "./walked.js"
-import type { Walked } from "./walked.js"
+import { walked } from "./walked.ts"
+import type { Walked } from "./walked.ts"
 
 describe("walked", () => {
   test("walked - uncurried", () => {

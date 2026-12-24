@@ -1,6 +1,6 @@
 import { describe, expect, test } from "tstyche"
 
-import { escapeHTML } from "./escape-html.js"
+import { escapeHTML } from "./escape-html.ts"
 
 describe("escapeHTML", () => {
   test("escapeHTML - uncurried", () => {

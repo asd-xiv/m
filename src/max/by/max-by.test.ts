@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { maxBy } from "./max-by.js"
+import { maxBy } from "./max-by.ts"
 
 type User = { id: number; age: number }
 

@@ -1,7 +1,7 @@
-import type { PlainObject } from "../../../types/object.js"
-import type { MatcherFor, MatcherInput } from "../../../types/object.matcher.js"
-import { isPlainObject } from "../../is/is.js"
-import { type } from "../../type/type.js"
+import type { MatcherFor, MatcherInput } from "../../../types/object.matcher.ts"
+import type { PlainObject } from "../../../types/object.ts"
+import { isPlainObject } from "../../is/is.ts"
+import { type } from "../../type/type.ts"
 import { _buildMatch } from "#self/_utils/build-match.ts"
 
 // The item to insert, of the item type the matcher is checked against

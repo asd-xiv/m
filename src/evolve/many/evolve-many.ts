@@ -1,10 +1,10 @@
-import type { PlainObject } from "../../../types/object.js"
 import type {
   AnyEvolver,
   Evolved,
   Evolver,
-} from "../../../types/object.patcher.js"
-import { type } from "../../type/type.js"
+} from "../../../types/object.patcher.ts"
+import type { PlainObject } from "../../../types/object.ts"
+import { type } from "../../type/type.ts"
 import { _buildPatch } from "#self/_utils/build-patch.ts"
 
 type EvolveManyFn = {

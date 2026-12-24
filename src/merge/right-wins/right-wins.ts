@@ -1,4 +1,4 @@
-import type { ReplaceStrategy } from "../types/strategy.js"
+import type { ReplaceStrategy } from "../types/strategy.ts"
 
 /**
  * Return `right`, `undefined` included. A merge strategy for `mergeBy`, and

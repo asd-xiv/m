@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { mergeBy } from "./merge-by.js"
-import { somethingWins } from "../something-wins/something-wins.js"
+import { mergeBy } from "./merge-by.ts"
+import { somethingWins } from "../something-wins/something-wins.ts"
 
 test("mergeBy - uncurried", t => {
   t.deepEqual(

@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { intersect } from "./intersect.js"
+import { intersect } from "./intersect.ts"
 
 describe("intersect", () => {
   test("intersect - uncurried", () => {

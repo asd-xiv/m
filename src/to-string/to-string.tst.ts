@@ -1,6 +1,6 @@
 import { describe, expect, test } from "tstyche"
 
-import { toString } from "./to-string.js"
+import { toString } from "./to-string.ts"
 
 describe("toString", () => {
   test("toString - valid input", () => {

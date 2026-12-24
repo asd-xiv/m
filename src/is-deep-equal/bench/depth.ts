@@ -1,5 +1,5 @@
-import { CANDIDATES } from "./_candidates.js"
-import type { Compare } from "./_candidates.js"
+import { CANDIDATES } from "./_candidates.ts"
+import type { Compare } from "./_candidates.ts"
 
 // The search stops here: about 4 times the deepest warm limit measured. A
 // candidate that reaches it is reported as "≥ 30,000"

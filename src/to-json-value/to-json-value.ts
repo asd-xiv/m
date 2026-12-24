@@ -1,4 +1,4 @@
-import { toJsonNode } from "./node/to-json-node.js"
+import { toJsonNode } from "./node/to-json-node.ts"
 import { _formatPath } from "#self/_utils/format-path.ts"
 import { _walk } from "#self/_utils/walk.ts"
 

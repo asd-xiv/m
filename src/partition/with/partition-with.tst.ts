@@ -1,7 +1,7 @@
 import { expect, test, describe } from "tstyche"
 
-import { partitionWith } from "./partition-with.js"
-import { isSomething } from "../../is/is.js"
+import { partitionWith } from "./partition-with.ts"
+import { isSomething } from "../../is/is.ts"
 
 describe("partitionWith", () => {
   test("partitionWith - uncurried", () => {

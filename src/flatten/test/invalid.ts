@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { flatten } from "../flatten.js"
+import { flatten } from "../flatten.ts"
 
 test("flatten - invalid", t => {
   // A request body can hold both "user.role" and { user: { role } }. Both

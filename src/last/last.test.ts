@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { last, tail } from "./last.js"
+import { last, tail } from "./last.ts"
 
 test("last - uncurried", t => {
   t.equal(

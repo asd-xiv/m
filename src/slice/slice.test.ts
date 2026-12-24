@@ -1,10 +1,10 @@
 import test from "tape"
 
-import { slice } from "./slice.js"
-import { join } from "../join/join.js"
-import { map } from "../map/map.js"
-import { pipe } from "../pipe/pipe.js"
-import { split } from "../split/split.js"
+import { slice } from "./slice.ts"
+import { join } from "../join/join.ts"
+import { map } from "../map/map.ts"
+import { pipe } from "../pipe/pipe.ts"
+import { split } from "../split/split.ts"
 
 test("slice - uncurried", t => {
   t.equal(

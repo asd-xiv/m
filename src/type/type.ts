@@ -1,4 +1,4 @@
-import { isPlainObject } from "../is/is.js"
+import { isPlainObject } from "../is/is.ts"
 
 type TypeFn = (input?: unknown) => string
 

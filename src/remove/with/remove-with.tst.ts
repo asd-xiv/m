@@ -1,7 +1,7 @@
 import { expect, test, describe } from "tstyche"
 
-import { removeWith } from "./remove-with.js"
-import { isSomething } from "../../is/is.js"
+import { removeWith } from "./remove-with.ts"
+import { isSomething } from "../../is/is.ts"
 
 describe("removeWith", () => {
   test("removeWith - uncurried", () => {

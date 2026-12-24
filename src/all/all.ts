@@ -1,4 +1,4 @@
-import type { AnyMorphism, UnaryPredicate } from "../../types/function.js"
+import type { AnyMorphism, UnaryPredicate } from "../../types/function.ts"
 import type {
   PipePredicates1,
   PipePredicates2,
@@ -10,8 +10,8 @@ import type {
   PipePredicates8,
   PipePredicates9,
   PipePredicates10,
-} from "../pipe/pipe.js"
-import { type } from "../type/type.js"
+} from "../pipe/pipe.ts"
+import { type } from "../type/type.ts"
 import { _toFunction } from "#self/_utils/to-function.ts"
 
 type AllFn = {

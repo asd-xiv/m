@@ -1,5 +1,5 @@
-import type { Property } from "./basic.js"
-import type { Simplify } from "./simplify.js"
+import type { Property } from "./basic.ts"
+import type { Simplify } from "./simplify.ts"
 
 /**
  * Widen a literal type, as a `let` does: `"done"` to `string`, `0` to

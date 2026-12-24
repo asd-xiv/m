@@ -4,7 +4,7 @@
  * MIT License, Copyright (c) 2015 David Pate
  */
 
-import { type } from "../type/type.js"
+import { type } from "../type/type.ts"
 
 // --- Regular expression, built once at module load ---
 

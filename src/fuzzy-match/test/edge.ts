@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { fuzzyMatch } from "../fuzzy-match.js"
+import { fuzzyMatch } from "../fuzzy-match.ts"
 
 test("fuzzyMatch - edge", t => {
   t.deepEqual(

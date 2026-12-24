@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { curry } from "./curry.js"
+import { curry } from "./curry.ts"
 
 describe("curry", () => {
   test("curry - uncurried", () => {

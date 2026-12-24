@@ -1,4 +1,4 @@
-import { type } from "../type/type.js"
+import { type } from "../type/type.ts"
 
 type FuzzyMatch = {
   /** How well the query matches the text. Higher is better */

@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { escape } from "./escape.js"
+import { escape } from "./escape.ts"
 
 test("escape - uncurried", t => {
   t.equal(

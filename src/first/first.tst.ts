@@ -1,12 +1,12 @@
 import { describe, expect, test } from "tstyche"
 
-import { first, head } from "./first.js"
-import type { FirstItem } from "../../types/array.js"
-import { filter } from "../filter/filter.js"
-import { isSomething } from "../is/is.js"
-import { map } from "../map/map.js"
-import { pipe } from "../pipe/pipe.js"
-import { split } from "../split/split.js"
+import { first, head } from "./first.ts"
+import type { FirstItem } from "../../types/array.ts"
+import { filter } from "../filter/filter.ts"
+import { isSomething } from "../is/is.ts"
+import { map } from "../map/map.ts"
+import { pipe } from "../pipe/pipe.ts"
+import { split } from "../split/split.ts"
 
 describe("first", () => {
   test("first - uncurried", () => {

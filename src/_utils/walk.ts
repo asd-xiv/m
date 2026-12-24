@@ -1,8 +1,8 @@
-import { _formatPath } from "./format-path.js"
-import { _setOwn } from "./set-own.js"
-import type { PlainObject } from "../../types/object.js"
+import { _formatPath } from "./format-path.ts"
+import { _setOwn } from "./set-own.ts"
+import type { PlainObject } from "../../types/object.ts"
 
-import { isPlainObject } from "../is/is.js"
+import { isPlainObject } from "../is/is.ts"
 
 type Path = readonly (string | number)[]
 

@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { pipeP } from "./pipe-p.js"
+import { pipeP } from "./pipe-p.ts"
 
 const inc = (input: number): number => input + 1
 const incP = (input: number): Promise<number> =>

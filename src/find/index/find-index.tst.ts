@@ -1,6 +1,6 @@
 import { expect, test, describe } from "tstyche"
 
-import { findIndex } from "./find-index.js"
+import { findIndex } from "./find-index.ts"
 
 const isEven = (input: number): boolean => input % 2 === 0
 

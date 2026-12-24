@@ -1,7 +1,7 @@
 import { expect, test, describe } from "tstyche"
 
-import { countWith } from "./count-with.js"
-import { isSomething } from "../../is/is.js"
+import { countWith } from "./count-with.ts"
+import { isSomething } from "../../is/is.ts"
 
 describe("countWith", () => {
   test("countWith - uncurried", () => {

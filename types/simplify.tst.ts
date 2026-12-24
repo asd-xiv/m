@@ -1,6 +1,6 @@
 import { describe, expect, test } from "tstyche"
 
-import type { Simplify } from "./simplify.js"
+import type { Simplify } from "./simplify.ts"
 
 describe("Simplify", () => {
   test("Simplify - valid input", () => {

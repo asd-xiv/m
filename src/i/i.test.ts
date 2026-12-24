@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { i } from "./i.js"
+import { i } from "./i.ts"
 
 test("i - uncurried", t => {
   t.equal(i(42), 42, "given [a number] should [return the same number]")

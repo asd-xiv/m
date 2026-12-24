@@ -1,6 +1,6 @@
 import { describe, expect, test } from "tstyche"
 
-import { join } from "./join.js"
+import { join } from "./join.ts"
 
 describe("join", () => {
   test("join - uncurried", () => {

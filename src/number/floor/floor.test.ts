@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { floor } from "./floor.js"
+import { floor } from "./floor.ts"
 
 test("floor - valid", t => {
   t.equal(floor(2.9), 2, "given [a positive number] should [round it down]")

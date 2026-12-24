@@ -1,6 +1,6 @@
-import type { Merge, PlainObject } from "../../types/object.js"
-import { isPlainObject } from "../is/is.js"
-import { type } from "../type/type.js"
+import type { Merge, PlainObject } from "../../types/object.ts"
+import { isPlainObject } from "../is/is.ts"
+import { type } from "../type/type.ts"
 import { _setOwn } from "#self/_utils/set-own.ts"
 
 type MergeAll<T extends readonly PlainObject[]> = T extends readonly [

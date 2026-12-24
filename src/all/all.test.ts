@@ -1,7 +1,7 @@
 import test from "tape"
 
-import { all } from "./all.js"
-import { isSomething } from "../is/is.js"
+import { all } from "./all.ts"
+import { isSomething } from "../is/is.ts"
 
 const isEven = (input: number) => input % 2 === 0
 

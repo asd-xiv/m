@@ -1,10 +1,10 @@
 import { runInNewContext } from "node:vm"
 import test from "tape"
 
-import { isEmpty } from "./is-empty.js"
-import { filter } from "../filter/filter.js"
-import { filterWith } from "../filter/with/filter-with.js"
-import { not } from "../not/not.js"
+import { isEmpty } from "./is-empty.ts"
+import { filter } from "../filter/filter.ts"
+import { filterWith } from "../filter/with/filter-with.ts"
+import { not } from "../not/not.ts"
 
 test("isEmpty - valid input", t => {
   t.equal(isEmpty(""), true, "given [an empty string] should [return true]")

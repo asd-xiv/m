@@ -1,9 +1,9 @@
 import test from "tape"
 
-import { isMatch } from "./is-match.js"
-import { isSomething } from "../is/is.js"
-import { isEqual } from "../is-equal/is-equal.js"
-import { not } from "../not/not.js"
+import { isMatch } from "./is-match.ts"
+import { isSomething } from "../is/is.ts"
+import { isEqual } from "../is-equal/is-equal.ts"
+import { not } from "../not/not.ts"
 
 test("isMatch - uncurried", t => {
   t.equal(

@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { first, head } from "./first.js"
+import { first, head } from "./first.ts"
 
 test("first - uncurried", t => {
   t.equal(

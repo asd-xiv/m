@@ -1,7 +1,7 @@
-import type { PlainObject } from "../../../types/object.js"
-import { isPlainObject } from "../../is/is.js"
-import { type } from "../../type/type.js"
-import type { IsPickStrategy } from "../types/strategy.js"
+import type { PlainObject } from "../../../types/object.ts"
+import { isPlainObject } from "../../is/is.ts"
+import { type } from "../../type/type.ts"
+import type { IsPickStrategy } from "../types/strategy.ts"
 import { _setOwn } from "#self/_utils/set-own.ts"
 
 type MergeStrategy = (left: unknown, right: unknown) => unknown

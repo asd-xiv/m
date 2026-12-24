@@ -1,5 +1,5 @@
-import type { KeyMorphism, MorphismPipe } from "./function.js"
-import type { PlainObject } from "./object.js"
+import type { KeyMorphism, MorphismPipe } from "./function.ts"
+import type { PlainObject } from "./object.ts"
 
 // -- update: write keys of T, keep T ------------------------------------------
 

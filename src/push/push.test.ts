@@ -1,6 +1,6 @@
 import test from "tape"
 
-import { push } from "./push.js"
+import { push } from "./push.ts"
 
 test("push - curried", t => {
   t.deepEqual(
