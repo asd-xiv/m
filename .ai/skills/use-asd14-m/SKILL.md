@@ -194,3 +194,7 @@ in a project.
 - `01.use-manual-currying.md`
 - `02.add-runtime-type-checks.md`
 - `05.read-an-array-as-a-pipe.md`
+
+**`docs/migrations/`**:
+
+- `v<major>.md`: what a major version breaks, and how to update your code
