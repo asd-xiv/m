@@ -115,9 +115,9 @@
     "----TEST": "",
     "unit-test": "node --conditions=@asd14/m/source --test 'src/**/*.test.ts' 'src/**/test/*.ts' 'bin/**/*.test.js'",
     "type-test": "tstyche",
-    "bench": "for file in $(find src -path '*/bench/*.ts' ! -name '_*'); do echo \"# $file\"; node --import tsx \"$file\"; done",
+    "bench": "for file in $(find src -path '*/bench/*.ts' ! -name '_*'); do echo \"# $file\"; node --conditions=@asd14/m/source \"$file\"; done",
     "tdd": "nodemon --watch src --exec 'npm run unit-test && npm run type-test'",
-    "coverage": "c8 --100 --exclude='src/**/*.test.ts' --exclude='src/**/test/**' --exclude='bin/**' npm run unit-test",
+    "coverage": "node --conditions=@asd14/m/source --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-coverage-exclude='src/**/*.test.ts' --test-coverage-exclude='src/**/test/**' --test-coverage-exclude='bin/**' 'src/**/*.test.ts' 'src/**/test/*.ts' 'bin/**/*.test.js'",
     "----PUBLISH": "",
     "release": "semantic-release"
   },
@@ -132,7 +132,6 @@
     "@types/ramda": "^0.32.0",
     "@types/tape": "^5.8.1",
     "@types/underscore": "^1.13.0",
-    "c8": "^12.0.0",
     "chi-squared-test": "^1.1.0",
     "documentation": "^14.0.3",
     "eslint": "^9.39.5",
@@ -146,7 +145,6 @@
     "tape": "^5.11.0",
     "tinybench": "^6.2.5",
     "tstyche": "^8.0.0-rc.0",
-    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "underscore": "^1.13.8"
   },

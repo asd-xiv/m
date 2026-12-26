@@ -193,7 +193,7 @@ src/
 
 - The `@tag`s of a function pick its entry files, see
   [`@name` and `@tag`](docs/how-to/jsdoc.md#name-and-tag)
-- 100% coverage, enforced by `c8 --100`
+- 100% coverage, enforced by `npm run coverage`
 
 **Tools**:
 
@@ -208,10 +208,10 @@ npm run tdd             # watch mode
 Or targeted:
 
 ```bash
-npx tsx src/all/all.test.ts      # runtime test
-npx tstyche src/all/all.tst.ts   # type test
-npx eslint src/all/all.ts        # lint
-npx tsc --noEmit src/all/all.ts  # typecheck
+node --conditions=@asd14/m/source src/all/all.test.ts  # runtime test
+npx tstyche src/all/all.tst.ts                         # type test
+npx eslint src/all/all.ts                              # lint
+npx tsc --noEmit src/all/all.ts                        # typecheck
 ```
 
 ## Contributors
