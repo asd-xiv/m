@@ -60,6 +60,7 @@ toc:
   - minBy
   - partition
   - partitionWith
+  - pluck
   - push
   - reduce
   - remove

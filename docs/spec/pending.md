@@ -51,7 +51,7 @@
   `filter` over a `Set`, or `keys(map)`. In 9.0 an object is a plain object, so
   `keys(new Map())` throws. `isDeepEqual` already compares both
 - 9.0 removed these functions of m 8. Which ones should m add again?
-  - Object: `hasKey`, `pluck`, `protoChain`, `rename`, `renameMany`
+  - Object: `hasKey`, `protoChain`, `rename`, `renameMany`
   - Array: `append`, `contains`, `move`, `prepend`, `replace`, `replaceWith`,
     `toggle`
   - Number: `gt`, `hist`, `isBetween`, `lt`, `random`

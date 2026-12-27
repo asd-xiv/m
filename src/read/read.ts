@@ -1,6 +1,7 @@
 import type { DeepValue } from "../../types/object.ts"
 
 import { type } from "../type/type.ts"
+import { _readPath } from "#self/_utils/read-path.ts"
 
 type ReadFn = {
   // Deep path, uncurried
@@ -24,31 +25,6 @@ type ReadFn = {
 
   // Fallback: plain string
   (path: string): (input: unknown) => unknown
-}
-
-const _read = (
-  path: string | readonly (string | number)[],
-  input: unknown
-): unknown => {
-  const segments: readonly (string | number)[] = Array.isArray(path)
-    ? (path as readonly (string | number)[])
-    : [path as string]
-  let result: unknown = input
-
-  for (let i = 0, length = segments.length; i < length; i++) {
-    if (result === null || typeof result !== "object") {
-      return undefined
-    }
-
-    const segment = segments[i]!
-
-    // Own keys only: `read("constructor")({})` is undefined, not `Object`
-    result = Object.hasOwn(result, segment)
-      ? (result as Record<string | number, unknown>)[segment]
-      : undefined
-  }
-
-  return result
 }
 
 /**
@@ -95,6 +71,7 @@ const _read = (
  *
  * @see {@link defaultTo} to read with a default
  * @see {@link pick}
+ * @see {@link pluck} to read one key of each object in an array
  * @see {@link update}
  * @see {@link write}
  */
@@ -107,13 +84,15 @@ const read = ((...params: unknown[]) => {
     )
   }
 
+  const segments = Array.isArray(path) ? path : [path]
+
   // @signature (path) => (input)
   if (params.length === 1) {
-    return (input: unknown) => _read(path, input)
+    return (input: unknown) => _readPath(segments, input)
   }
 
   // @signature (path, input)
-  return _read(path, params[1])
+  return _readPath(segments, params[1])
 }) as ReadFn
 
 export { read, read as get }
