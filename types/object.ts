@@ -1,3 +1,4 @@
+import type { DeclaredKey } from "./_declared-key.ts"
 import type { Primitive, Property } from "./basic.ts"
 import type { Simplify } from "./simplify.ts"
 
@@ -18,13 +19,6 @@ type Widen<V> = V extends string
  * value fits it, else the value's widened type.
  */
 type Fit<Current, V> = [V] extends [Current] ? Current : Widen<V>
-
-// The keys T declares by name. An empty object has every key of an index
-// signature, and lacks a declared one
-type DeclaredKey<T> = keyof {
-  // eslint-disable-next-line @typescript-eslint/no-generated-empty-object-type -- only an empty object tells the two apart
-  [K in keyof T as Record<never, never> extends Record<K, 1> ? never : K]: 1
-}
 
 // The value at one segment of a path. An index into an array, or a key of a
 // `Record`, may miss, so its value includes `undefined`, as with
