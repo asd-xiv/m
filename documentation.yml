@@ -86,6 +86,7 @@ toc:
   - merge
   - mergeBy
   - mergeDeepBy
+  - omit
   - pick
   - read
   - unflatten

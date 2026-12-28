@@ -1,31 +1,14 @@
 import type { DeclaredKey } from "../../types/_declared-key.ts"
+import type { KeyList } from "../../types/_key-list.ts"
+import type { StringKeys } from "../../types/_string-keys.ts"
+import type { UncertainKey } from "../../types/_uncertain-key.ts"
 import type { PlainObject } from "../../types/object.ts"
 import type { Simplify } from "../../types/simplify.ts"
 
 import { isPlainObject } from "../is/is.ts"
 import { type } from "../type/type.ts"
+import { _guardKeys } from "#self/_utils/guard-keys.ts"
 import { _setOwn } from "#self/_utils/set-own.ts"
-
-// The fields of T under the keys `pick` accepts, which are strings: `1` is "1"
-type StringKeys<T> = { [K in keyof T as `${K & (string | number)}`]: T[K] }
-
-// The keys of K that a list of type P can lack:
-// - any key of an array, eg. `("id" | "name")[]`, which can be empty
-// - "name" in `["id", "name" | "password"]`, where the item can be "password"
-// - "name" in `["id", string]` and `["id", any]`, where the item can be any
-//   string
-// - "name" in `["id", "name"] | ["id"]`
-type UncertainKey<P extends readonly string[], K> = P extends unknown
-  ? K extends unknown
-    ? number extends P["length"]
-      ? K
-      : true extends {
-            [I in keyof P]: [Exclude<P[I], K>] extends [never] ? true : false
-          }[number]
-        ? never
-        : K
-    : never
-  : never
 
 // A field is required when the list has its key and T declares it as required,
 // else optional. With an item typed `string`, any string can also read the
@@ -57,14 +40,9 @@ type PickFn = {
     input: T & Record<Exclude<P[number], keyof StringKeys<T>>, unknown>
   ) => PickResult<T, P>
 
-  // Uncurried. TypeScript checks `keys` against the keys of T, so its error
-  // suggests the closest one. A list with an item typed `string` passes: its
-  // type does not say which keys to check. `P &` also checks `keys` against a P
-  // that the caller sets, so the result has no field its type leaves out
+  // Uncurried. A mistyped key is an error on `keys`
   <T extends PlainObject, const P extends readonly string[]>(
-    keys: string extends P[number]
-      ? P
-      : P & readonly NoInfer<keyof StringKeys<T>>[],
+    keys: KeyList<T, P>,
     input: T
   ): PickResult<T, P>
 }
@@ -140,35 +118,22 @@ const _pick = <T extends PlainObject, K extends keyof T>(
  * @name pick
  * @tag Object
  *
+ * @see {@link omit} to list the keys to leave out
  * @see {@link read} to read one key that comes from outside. It returns
  * `undefined` for "constructor", which the result of `pick` inherits
  */
 const pick = ((...params: unknown[]) => {
   const keys = params[0]
 
-  if (!Array.isArray(keys)) {
-    throw new TypeError(
-      `@asd14/m/pick: expected 'keys' to be 'Array', got '${type(keys)}'`
-    )
-  }
-
-  // A key that is not a string passes the check of _setOwn, then the
-  // assignment turns it into one, eg. ["__proto__"] into "__proto__"
-  for (let i = 0, length = keys.length; i < length; i++) {
-    if (typeof keys[i] !== "string") {
-      throw new TypeError(
-        `@asd14/m/pick: expected 'keys[${i}]' to be 'String', got '${type(keys[i])}'`
-      )
-    }
-  }
+  _guardKeys(keys, { fnName: "pick" })
 
   // @signature (keys) => (input)
   if (params.length === 1) {
-    return (input: unknown) => _pick(keys as string[], input as PlainObject)
+    return (input: unknown) => _pick(keys, input as PlainObject)
   }
 
   // @signature (keys, input)
-  return _pick(keys as string[], params[1] as PlainObject)
+  return _pick(keys, params[1] as PlainObject)
 }) as PickFn
 
 export { pick }

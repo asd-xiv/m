@@ -99,8 +99,8 @@ Four exceptions:
 - **`src/_utils/`** — the private primitives every function shares:
   `_toFunction` turns a function slot into one function, a pipe array included
   (see [pipe arrays](./pipe-arrays.md)). `_buildMatch` and `_buildPatch` check a
-  matcher or a patcher once. `_readPath` reads a path of own keys, and `_setOwn`
-  writes an own key
+  matcher or a patcher once, and `_guardKeys` a list of keys. `_readPath` reads
+  a path of own keys, and `_setOwn` writes an own key
 - **`isEqual`** — every value comparison uses SameValueZero, so `NaN` equals
   `NaN` everywhere. A copied comparison drifts
 - **`type` and the type guards**, eg. `isPlainObject` — `type` names the wrong

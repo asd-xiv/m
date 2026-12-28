@@ -1,4 +1,5 @@
 import { type } from "../type/type.ts"
+import { _guardKeys } from "#self/_utils/guard-keys.ts"
 import { _setOwn } from "#self/_utils/set-own.ts"
 
 type ZipToObjectFn = {
@@ -64,29 +65,15 @@ const _zipToObject = <K extends string, V>(
 const zipToObject = ((...params: unknown[]) => {
   const keys = params[0]
 
-  if (!Array.isArray(keys)) {
-    throw new TypeError(
-      `@asd14/m/zipToObject: expected 'keys' to be 'Array', got '${type(keys)}'`
-    )
-  }
-
-  // A key that is not a string passes the check of _setOwn, then the
-  // assignment turns it into one, eg. ["__proto__"] into "__proto__"
-  for (let i = 0, length = keys.length; i < length; i++) {
-    if (typeof keys[i] !== "string") {
-      throw new TypeError(
-        `@asd14/m/zipToObject: expected 'keys[${i}]' to be 'String', got '${type(keys[i])}'`
-      )
-    }
-  }
+  _guardKeys(keys, { fnName: "zipToObject" })
 
   // @signature (keys) => (values)
   if (params.length === 1) {
-    return <V>(values: readonly V[]) => _zipToObject(keys as string[], values)
+    return <V>(values: readonly V[]) => _zipToObject(keys, values)
   }
 
   // @signature (keys, values)
-  return _zipToObject(keys as string[], params[1] as unknown[])
+  return _zipToObject(keys, params[1] as unknown[])
 }) as ZipToObjectFn
 
 export { zipToObject, zipToObject as zipToObj }
