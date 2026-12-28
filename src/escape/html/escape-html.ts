@@ -50,7 +50,7 @@ const HTML_SPECIAL = /["&'/<>]/g
  *
  * @see {@link escapeRegExp}
  */
-const escapeHTML: EscapeHTMLFn = (input: string): string => {
+const escapeHTML: EscapeHTMLFn = (input): string => {
   if (typeof input !== "string") {
     throw new TypeError(
       `@asd14/m/escapeHTML: expected 'input' to be 'String', got '${type(input)}'`

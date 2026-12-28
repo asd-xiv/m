@@ -51,7 +51,7 @@ import type { RoundFn, RoundOptions } from "../_utils/build-rounding.ts"
  * @see {@link floor} to round down
  * @see {@link formatDuration} to format milliseconds as text
  */
-const round: RoundFn = _buildRounding({ name: "round", mode: Math.round })
+const round = _buildRounding({ name: "round", mode: Math.round })
 
 export { round }
 export type { RoundFn, RoundOptions }

@@ -14,7 +14,7 @@ const _readPath = (
   path: readonly (string | number)[],
   input: unknown
 ): unknown => {
-  let result: unknown = input
+  let result = input
 
   for (let i = 0, length = path.length; i < length; i++) {
     if (result === null || typeof result !== "object") {

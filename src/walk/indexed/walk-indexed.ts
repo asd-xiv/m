@@ -104,7 +104,7 @@ type WalkIndexedFn = {
  */
 const walkIndexed = ((...params: unknown[]) => {
   const options = params[0]
-  let callback: unknown = options
+  let callback = options
   let cycle: unknown
 
   if (isPlainObject(options)) {

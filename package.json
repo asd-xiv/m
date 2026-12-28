@@ -123,7 +123,7 @@
   },
   "devDependencies": {
     "@asd14/eslint-config": "^20.1.0",
-    "@asd14/eslint-plugin": "^4.1.0",
+    "@asd14/eslint-plugin": "^4.4.0",
     "@asd14/prettier-config": "^1.10.0",
     "@asd14/release-config": "^1.2.0",
     "@asd14/ts-config": "^5.0.0",

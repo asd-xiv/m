@@ -40,7 +40,7 @@ const _toHex = (char: string): string =>
  *
  * @see {@link escapeHTML}
  */
-const escapeRegExp: EscapeRegExpFn = (input: string): string => {
+const escapeRegExp: EscapeRegExpFn = (input): string => {
   if (typeof input !== "string") {
     throw new TypeError(
       `@asd14/m/escapeRegExp: expected 'input' to be 'String', got '${type(input)}'`

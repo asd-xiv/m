@@ -17,7 +17,7 @@ const _intersect = (a: readonly unknown[], b: unknown): unknown[] => {
   const result: unknown[] = []
 
   for (let index = 0, length = a.length; index < length; index++) {
-    const item: unknown = a[index]
+    const item = a[index]
 
     if (inB.has(item) && !seen.has(item)) {
       seen.add(item)

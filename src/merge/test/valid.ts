@@ -61,7 +61,7 @@ test("merge - valid", t => {
   }
 
   {
-    const polluted: Record<string, unknown> = JSON.parse(
+    const polluted = JSON.parse(
       '{ "__proto__": { "polluted": true } }'
     ) as Record<string, unknown>
     const merged = merge({ a: 1 }, polluted)

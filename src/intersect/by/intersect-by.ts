@@ -32,7 +32,7 @@ const _intersectBy = (
   const result: unknown[] = []
 
   for (let index = 0, length = a.length; index < length; index++) {
-    const item: unknown = a[index]
+    const item = a[index]
 
     if (
       other.some(candidate => _isEqualPair(fn, item, candidate)) &&
