@@ -1,5 +1,6 @@
 import type { DeclaredKey } from "../../types/_declared-key.ts"
 import type { KeyList } from "../../types/_key-list.ts"
+import type { ListedKey } from "../../types/_listed-key.ts"
 import type { StringKeys } from "../../types/_string-keys.ts"
 import type { UncertainKey } from "../../types/_uncertain-key.ts"
 import type { PlainObject } from "../../types/object.ts"
@@ -10,6 +11,19 @@ import { type } from "../type/type.ts"
 import { _guardKeys } from "#self/_utils/guard-keys.ts"
 import { _setOwn } from "#self/_utils/set-own.ts"
 
+// The plain key of an item, eg. "password" of `Field.Password`. With a brand, it
+// is `string`, because TypeScript finds no field by such a key:
+// `Pick<T, "password" & { __brand: "Secret" }>` is `{}`
+type PlainKey<K> = K extends `${infer Name}` ? Name : string
+
+// The keys of a list of type P that T has only through an index signature, eg.
+// "8" of a `Record<string, User>`. `PickResult` keeps them apart from the
+// declared ones, because TypeScript reduces `"id" | string` to `string`
+type IndexedKey<T, P extends readonly string[]> = PlainKey<
+  Exclude<P[number], DeclaredKey<T>>
+> &
+  Exclude<keyof T, DeclaredKey<T>>
+
 // A field is required when the list has its key and T declares it as required,
 // else optional. With an item typed `string`, any string can also read the
 // result.
@@ -18,7 +32,8 @@ import { _setOwn } from "#self/_utils/set-own.ts"
 // of its T declares, eg. `id` of `T extends { id: number }`
 type PickResult<T, P extends readonly string[]> = T extends unknown
   ? Simplify<
-      Partial<Pick<StringKeys<T>, P[number] & keyof StringKeys<T>>> &
+      Partial<Pick<StringKeys<T>, ListedKey<StringKeys<T>, P>>> &
+        Partial<Pick<StringKeys<T>, IndexedKey<StringKeys<T>, P>>> &
         Pick<
           StringKeys<T>,
           Exclude<

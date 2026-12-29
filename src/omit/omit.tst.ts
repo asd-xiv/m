@@ -169,6 +169,18 @@ describe("omit", () => {
       expect(omit(["id", key], user)).type.toBe<Partial<Omit<User, "id">>>()
       expect(omit(["id", key])(user)).type.toBe<Partial<Omit<User, "id">>>()
     }
+
+    // An `any` item can be any string too
+    {
+      const text = '"name"'
+
+      expect(omit(["id", JSON.parse(text)], user)).type.toBe<
+        Partial<Omit<User, "id">>
+      >()
+      expect(omit(["id", JSON.parse(text)])(user)).type.toBe<
+        Partial<Omit<User, "id">>
+      >()
+    }
   })
 
   test("omit - keys from an enum", () => {
@@ -196,6 +208,26 @@ describe("omit", () => {
       expect(omit(fields)(user)).type.toBe<{
         id: number
         name?: string
+        password?: string
+        token?: string
+      }>()
+    }
+
+    // With a brand too
+    {
+      const secrets = [Field.Password] as (Field.Password & {
+        __brand: "Secret"
+      })[]
+
+      expect(omit(secrets, user)).type.toBe<{
+        id: number
+        name: string
+        password?: string
+        token?: string
+      }>()
+      expect(omit(secrets)(user)).type.toBe<{
+        id: number
+        name: string
         password?: string
         token?: string
       }>()

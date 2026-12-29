@@ -1,5 +1,5 @@
-import type { DeclaredKey } from "../../types/_declared-key.ts"
 import type { KeyList } from "../../types/_key-list.ts"
+import type { ListedKey } from "../../types/_listed-key.ts"
 import type { StringKeys } from "../../types/_string-keys.ts"
 import type { UncertainKey } from "../../types/_uncertain-key.ts"
 import type { PlainObject } from "../../types/object.ts"
@@ -9,20 +9,6 @@ import { isPlainObject } from "../is/is.ts"
 import { type } from "../type/type.ts"
 import { _guardKeys } from "#self/_utils/guard-keys.ts"
 import { _setOwn } from "#self/_utils/set-own.ts"
-
-// The declared keys of T that a list of type P can have. A `Record` declares no
-// key, so it stays a `Record`.
-//
-// `P[number]` finds the key of an item with a brand, eg.
-// `string & { __brand: "Column" }`, and `${P[number]}` the key of an enum
-// member, eg. `Field.Password`. On TypeScript 6 and 7.0, each one alone misses
-// the other, because its intersection with `"password"` is `never`
-type ListedKey<T, P extends readonly string[], K = DeclaredKey<T>> = K extends
-  string | number
-  ? [`${K}` & (P[number] | `${P[number]}`)] extends [never]
-    ? never
-    : K
-  : never
 
 // A field leaves the type only when the list has its key for sure. When the
 // list can lack the key, the field can still be in the result, so it stays as

@@ -9,6 +9,20 @@ import { pipe } from "../pipe/pipe.ts"
 
 type User = { id: number; name: string; password: string; nickname?: string }
 
+// eslint-disable-next-line no-restricted-syntax -- an app, or a library it uses, can have an enum
+declare enum Field {
+  Name = "name",
+  Password = "password",
+}
+
+// eslint-disable-next-line no-restricted-syntax -- a second enum can have the same key
+declare enum SecretField {
+  Password = "password",
+  Token = "token",
+}
+
+type Column = string & { __brand: "Column" }
+
 describe("pick", () => {
   test("pick - uncurried", () => {
     const input = { name: "Alice", age: 30, role: "admin" }
@@ -141,6 +155,12 @@ describe("pick", () => {
         name: string
       }>()
       expect(pick(["id", JSON.parse(text)], user).id).type.toBe<number>()
+      expect(pick(["id", JSON.parse(text)], user).name).type.toBe<
+        string | undefined
+      >()
+      expect(pick(["id", JSON.parse(text)])(user).name).type.toBe<
+        string | undefined
+      >()
     }
   })
 
@@ -201,6 +221,62 @@ describe("pick", () => {
     }
   })
 
+  // The result has a field that the list can name, so its type shows it
+  test("pick - keys from an enum", () => {
+    const user: User = { id: 1, name: "Alice", password: "secret" }
+
+    expect(pick([Field.Password], user)).type.toBe<{ password: string }>()
+    expect(pick([Field.Password])(user)).type.toBe<{ password: string }>()
+
+    {
+      const fields: Field[] = [Field.Password]
+
+      expect(pick(fields, user)).type.toBe<{
+        name?: string
+        password?: string
+      }>()
+      expect(pick(fields)(user)).type.toBe<{
+        name?: string
+        password?: string
+      }>()
+    }
+
+    // "id" is always there. The enum can be either key
+    {
+      const pickWithId = (field: Field) => {
+        expect(pick(["id", field], user)).type.toBe<{
+          id: number
+          name?: string
+          password?: string
+        }>()
+        expect(pick(["id", field])(user)).type.toBe<{
+          id: number
+          name?: string
+          password?: string
+        }>()
+      }
+
+      pickWithId(Field.Name)
+    }
+  })
+
+  test("pick - keys with a brand", () => {
+    const user: User = { id: 1, name: "Alice", password: "secret" }
+    const columns = ["password"] as Column[]
+
+    // A brand does not say which key it is, so any field can be there
+    expect(pick(columns)(user)).type.toBe<{
+      [key: Column]: unknown
+      id?: number
+      name?: string
+      password?: string
+      nickname?: string
+    }>()
+
+    // @ts-expect-error Type 'Column' is not assignable to type 'keyof User'.
+    pick(columns, user)
+  })
+
   test("pick - key of a Record", () => {
     const usersById: Record<string, User> = {}
     const usersByNumber: Record<number, User> = {}
@@ -223,6 +299,68 @@ describe("pick", () => {
         id: number
         name?: unknown
       }>()
+
+      // The declared key keeps its type when the list can lack it
+      const keys: string[] = ["id"]
+
+      expect(pick(keys, user)).type.toBe<{
+        [key: string]: unknown
+        id?: number
+      }>()
+      expect(pick(keys)(user)).type.toBe<{
+        [key: string]: unknown
+        id?: number
+      }>()
+    }
+  })
+
+  // A `Record` declares no key, so only the list says which fields can be there
+  test("pick - key of a Record, from an enum or with a brand", () => {
+    const settings: Record<string, string> = { password: "x1" }
+
+    // Two types of the same key
+    {
+      const keys: (Field | SecretField)[] = [Field.Password]
+
+      type Fields = { name?: string; password?: string; token?: string }
+
+      expect(pick(keys, settings)).type.toBe<Fields>()
+      expect(pick(keys)(settings)).type.toBe<Fields>()
+
+      const passwordKeys: (Field.Password | "password")[] = ["password"]
+
+      expect(pick(passwordKeys, settings)).type.toBe<{ password?: string }>()
+      expect(pick(passwordKeys)(settings)).type.toBe<{ password?: string }>()
+    }
+
+    // With a brand, the item can be any key
+    {
+      const keys = ["password"] as ("password" & { __brand: "Secret" })[]
+
+      expect(pick(keys, settings)).type.toBe<{
+        [key: string]: string | undefined
+      }>()
+      expect(pick(keys)(settings)).type.toBe<{
+        [key: string]: string | undefined
+      }>()
+
+      const columns = ["password"] as Column[]
+
+      expect(pick(columns, settings)).type.toBe<{
+        [key: string]: string | undefined
+      }>()
+      expect(pick(columns)(settings)).type.toBe<{
+        [key: string]: string | undefined
+      }>()
+    }
+
+    // A declared key is still the only field
+    {
+      const user: { id: number; [key: string]: unknown } = { id: 1 }
+      const key = "id" as "id" & { __brand: "Column" }
+
+      expect(pick([key], user)).type.toBe<{ id: number }>()
+      expect(pick([key])(user)).type.toBe<{ id: number }>()
     }
   })
 
