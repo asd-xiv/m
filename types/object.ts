@@ -247,3 +247,5 @@ export type DeepValues<
             : Value
         : never
     }[keyof T]
+
+export type { DeclaredKey } from "./_declared-key.ts"
